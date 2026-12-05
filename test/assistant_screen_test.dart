@@ -116,6 +116,22 @@ void main() {
     );
   });
 
+  testWidgets('signing out leaves no conversation on the phone', (
+    tester,
+  ) async {
+    final app = await home(tester, 'mom');
+    await openChat(tester);
+    await say(tester, 'hello');
+    final prefs = await SharedPreferences.getInstance();
+    expect(
+      prefs.getKeys().where((k) => k.startsWith('assistant:')),
+      isNotEmpty,
+    );
+    await app.auth.signOut();
+    await tester.pumpAndSettle();
+    expect(prefs.getKeys().where((k) => k.startsWith('assistant:')), isEmpty);
+  });
+
   for (final lang in ['en', 'zh']) {
     testWidgets('$lang: long reply at 200% text fits', (tester) async {
       final semantics = tester.ensureSemantics();

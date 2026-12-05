@@ -63,6 +63,19 @@ class _FamilyFlowAppState extends State<FamilyFlowApp> {
   late final GoRouter _router = createRouter(_session);
 
   @override
+  void initState() {
+    super.initState();
+    _session.addListener(_clearChatsOnSignOut);
+  }
+
+  /// A shared phone must not show the previous user's Assistant chat.
+  void _clearChatsOnSignOut() {
+    if (_session.status == SessionStatus.signedOut) {
+      widget.assistant.clearAll();
+    }
+  }
+
+  @override
   void dispose() {
     _router.dispose();
     _reminderSync.dispose();
