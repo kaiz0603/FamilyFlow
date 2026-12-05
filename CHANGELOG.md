@@ -2,6 +2,11 @@
 
 Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up by one with every release.
 
+## Unreleased
+
+- Assistant (users 18 and over): a private chat that helps a parent or an adult child see the other side and find the words, using the family's Compare results. Powered by Google Gemini (free tier) through Firebase AI Logic; conversations stay on the phone and are cleared on sign-out.
+- Privacy policy: new AI Assistant section.
+
 ## 1.0.1 — unreleased
 
 - New app icon (replaces the Flutter default).
