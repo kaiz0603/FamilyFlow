@@ -67,7 +67,7 @@ class AssessmentRepository {
       'assessment_done',
       refId: ref.id,
     );
-    await batch.commit();
+    queueWrite(batch.commit());
     return ref.id;
   });
 

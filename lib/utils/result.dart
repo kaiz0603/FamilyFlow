@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // firebase_auth re-exports FirebaseException from firebase_core.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -76,3 +78,14 @@ Future<Result<T>> guard<T>(Future<T> Function() op) async {
     return Err(error);
   }
 }
+
+/// Starts a Firestore write without waiting for the server. Offline, a write's
+/// Future completes only once the server acknowledges it, but the local cache
+/// already shows it, so the UI treats it as done (PRD principle 5).
+/// shortcut: a later rejection by the rules is only logged; surface it if
+/// rejected writes are ever seen in practice.
+void queueWrite(Future<void> write) => unawaited(
+  write.catchError((Object e) {
+    if (kDebugMode) debugPrint('Queued write failed: $e');
+  }),
+);
