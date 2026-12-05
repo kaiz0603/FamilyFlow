@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../app/reminder_sync.dart';
 import '../../../../app/session.dart';
+import '../../../../data/repositories/assessment_repository.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../data/repositories/family_repository.dart';
 import '../../../../data/repositories/profile_repository.dart';
@@ -18,6 +19,7 @@ class SettingsViewModel extends ChangeNotifier {
     required this._families,
     required this._reminders,
     required this._reminderSync,
+    required this._assessments,
   }) {
     _loadReminders();
   }
@@ -28,6 +30,7 @@ class SettingsViewModel extends ChangeNotifier {
   final FamilyRepository _families;
   final ReminderRepository _reminders;
   final ReminderSync _reminderSync;
+  final AssessmentRepository _assessments;
 
   UserProfile? get profile => _session.profile;
   String? get email => _auth.currentEmail;
@@ -108,7 +111,6 @@ class SettingsViewModel extends ChangeNotifier {
   /// Re-authenticate first (password, or Google when [password] is null), so a
   /// wrong password or a closed Google picker deletes nothing. Then leave
   /// the Family (or withdraw a request) before the profile goes.
-  /// M3 adds private answers (docs/PRIVACY.md).
   Future<bool> deleteAccount(String? password) async {
     final p = profile;
     if (p == null) return false;
@@ -140,6 +142,7 @@ class SettingsViewModel extends ChangeNotifier {
       }
       if (await _profiles.delete(p.uid) case final Err<void> e) return e;
       await _reminders.clear(p.uid);
+      await _assessments.clearDrafts(p.uid);
       return _auth.deleteCurrentUser();
     });
     return done && !cancelled;

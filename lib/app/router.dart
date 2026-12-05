@@ -236,6 +236,7 @@ GoRouter createRouter(Session session) => GoRouter(
                   families: c.read(),
                   reminders: c.read(),
                   reminderSync: c.read(),
+                  assessments: c.read(),
                 ),
                 child: const SettingsScreen(),
               ),

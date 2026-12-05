@@ -108,6 +108,16 @@ void main() {
     },
   );
 
+  test('clearDrafts removes the drafts of one user only', () async {
+    await repo.saveDraft('kid', 'mom', {'q1': 3});
+    await repo.saveDraft('kid', 'dad', {'q1': 4});
+    await repo.saveDraft('other', 'mom', {'q1': 2});
+    await repo.clearDrafts('kid');
+    expect(await repo.loadDraft('kid', 'mom'), isEmpty);
+    expect(await repo.loadDraft('kid', 'dad'), isEmpty);
+    expect(await repo.loadDraft('other', 'mom'), {'q1': 2});
+  });
+
   test('a half-finished assessment resumes from the device draft', () async {
     final first = await runFor('kid', 'mom', 'Mom');
     first.start();
