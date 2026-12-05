@@ -95,7 +95,7 @@ service cloud.firestore {
           && request.resource.data.answers.size() == 24
           && request.resource.data.contentVersion is string
           && request.resource.data.createdAt == request.time;
-        allow update: if isReplay();
+        allow update: if isOwner(uid) && isReplay();
       }
     }
 

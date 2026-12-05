@@ -118,3 +118,13 @@ test('answers need all 24 items and cannot be written for someone else', async (
   await assertFails(setDoc(doc(db('kid'), 'users/kid/answers/a1'), data(23)));
   await assertFails(setDoc(doc(db('mom'), 'users/kid/answers/a2'), data(24)));
 });
+
+test('only the owner can replay their answers', async () => {
+  await seedFamily();
+  const data = { familyId: 'f1', answers: answers(), contentVersion: '1.0', createdAt: serverTimestamp() };
+  await assertSucceeds(setDoc(doc(db('kid'), 'users/kid/answers/a1'), data));
+  await assertSucceeds(setDoc(doc(db('kid'), 'users/kid/answers/a1'), data));
+  await assertFails(updateDoc(doc(db('mom'), 'users/kid/answers/a1'), { createdAt: serverTimestamp() }));
+  const anon = env.unauthenticatedContext().firestore();
+  await assertFails(updateDoc(doc(anon, 'users/kid/answers/a1'), { createdAt: serverTimestamp() }));
+});
