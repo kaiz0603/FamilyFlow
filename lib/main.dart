@@ -9,12 +9,14 @@ import 'app/app.dart';
 import 'config/env.dart';
 import 'config/firebase_options.dart';
 import 'data/repositories/assessment_repository.dart';
+import 'data/repositories/assistant_repository.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/challenge_repository.dart';
 import 'data/repositories/content_repository.dart';
 import 'data/repositories/family_repository.dart';
 import 'data/repositories/profile_repository.dart';
 import 'data/repositories/reminder_repository.dart';
+import 'data/services/assistant_service.dart';
 import 'data/services/notification_service.dart';
 
 Future<void> main() async {
@@ -50,6 +52,11 @@ Future<void> main() async {
       challenges: ChallengeRepository(FirebaseFirestore.instance),
       content: ContentRepository(),
       reminders: ReminderRepository(LocalNotificationService()),
+      assistant: AssistantRepository(
+        GeminiAssistantService(
+          available: !(Env.current == Env.dev && Env.useEmulator),
+        ),
+      ),
     ),
   );
 }

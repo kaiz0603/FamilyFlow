@@ -9,6 +9,9 @@ const assistantModel = 'gemini-3.5-flash-lite';
 
 /// Streams one Assistant reply. Fails with an [AppException].
 abstract interface class AssistantService {
+  /// False on the emulators (demo project): AI Logic needs a real project.
+  bool get available;
+
   Stream<String> reply({
     required String systemInstruction,
     required List<ChatMessage> history,
@@ -18,6 +21,11 @@ abstract interface class AssistantService {
 
 /// The only file that imports `firebase_ai`.
 class GeminiAssistantService implements AssistantService {
+  const GeminiAssistantService({required this.available});
+
+  @override
+  final bool available;
+
   @override
   Stream<String> reply({
     required String systemInstruction,

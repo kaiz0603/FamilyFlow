@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../data/repositories/assistant_repository.dart';
 import '../data/repositories/assessment_repository.dart';
 import '../data/repositories/auth_repository.dart';
 import '../data/repositories/challenge_repository.dart';
@@ -29,6 +30,7 @@ class FamilyFlowApp extends StatefulWidget {
     required this.challenges,
     required this.content,
     required this.reminders,
+    required this.assistant,
     this.locale,
   });
 
@@ -39,6 +41,7 @@ class FamilyFlowApp extends StatefulWidget {
   final ChallengeRepository challenges;
   final ContentRepository content;
   final ReminderRepository reminders;
+  final AssistantRepository assistant;
 
   /// Forces a locale (tests). Otherwise: the profile's language, else the device's.
   final Locale? locale;
@@ -78,6 +81,7 @@ class _FamilyFlowAppState extends State<FamilyFlowApp> {
         Provider.value(value: widget.challenges),
         Provider.value(value: widget.content),
         Provider.value(value: widget.reminders),
+        Provider.value(value: widget.assistant),
         Provider.value(value: _reminderSync),
         ChangeNotifierProvider.value(value: _session),
       ],

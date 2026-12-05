@@ -30,7 +30,7 @@ void main() {
     repo = AssistantRepository(service);
   });
 
-  Future<AssistantViewModel> vmFor(String uid, {bool emulator = false}) async {
+  Future<AssistantViewModel> vmFor(String uid) async {
     final session = Session(
       auth: AuthRepository(
         MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: uid)),
@@ -47,7 +47,6 @@ void main() {
       session: session,
       repo: repo,
       compare: compare,
-      emulator: emulator,
     );
     await pumpEventQueue();
     return vm;
@@ -59,7 +58,8 @@ void main() {
   });
 
   test('emulator mode never calls Gemini', () async {
-    final vm = await vmFor('mom', emulator: true);
+    service.available = false;
+    final vm = await vmFor('mom');
     expect(vm.access, AssistantAccess.emulator);
     await vm.send('hi');
     expect(service.calls, isEmpty);

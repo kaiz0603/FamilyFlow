@@ -8,6 +8,7 @@ import '../../../../domain/assessment/compare.dart';
 import '../../../../domain/assessment/scoring.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../domain/models/family.dart';
+import '../../../../domain/models/user_profile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/assessment_labels.dart';
 import '../view_models/compare_view_model.dart';
@@ -122,6 +123,20 @@ class _ParentCard extends StatelessWidget {
             _Legend([for (final p in points) p.$1]),
             if (self != null)
               for (final v in c.views) ..._gapLines(l, self, v),
+            if (assistantAllowed(vm.me!.birthYear))
+              for (final (focus, name)
+                  in vm.isParent
+                      ? [
+                          for (final (i, ch) in vm.children.indexed)
+                            if (c.views.any((v) => v.child.uid == ch.uid))
+                              (i + 1, ch.displayName),
+                        ]
+                      : [(vm.cards.indexOf(c) + 1, c.parent.displayName)])
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.forum_outlined),
+                  label: Text('${l.assistantAskAbout} · $name'),
+                  onPressed: () => context.push(Routes.assistant(focus)),
+                ),
             if (vm.isParent && self == null) ...[
               Text(l.compareInviteSelf),
               FilledButton.tonal(

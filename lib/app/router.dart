@@ -7,6 +7,8 @@ import '../domain/models/assessment.dart';
 import '../ui/core/splash_screen.dart';
 import '../ui/features/advice/view_models/advice_view_model.dart';
 import '../ui/features/advice/views/advice_screen.dart';
+import '../ui/features/assistant/view_models/assistant_view_model.dart';
+import '../ui/features/assistant/views/assistant_screen.dart';
 import '../ui/features/assessment/view_models/assessment_view_model.dart';
 import '../ui/features/assessment/views/assessment_screen.dart';
 import '../ui/features/challenge/view_models/challenge_view_model.dart';
@@ -35,6 +37,8 @@ abstract final class Routes {
   static const compare = '/compare';
   static const advice = '/advice';
   static const settings = '/settings';
+  static String assistant([int? focus]) =>
+      focus == null ? '/assistant' : '/assistant?focus=$focus';
 
   /// `/assessment/<subjectParentId>?name=<display name>`
   static String assessment(String subjectParentId, String name) =>
@@ -114,6 +118,31 @@ GoRouter createRouter(Session session) => GoRouter(
           subjectName: state.uri.queryParameters['name'] ?? '',
         ),
         child: const AssessmentScreen(),
+      ),
+    ),
+    GoRoute(
+      path: '/assistant',
+      builder: (context, state) => MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (c) => CompareViewModel(
+              session: c.read(),
+              families: c.read(),
+              assessmentRepo: c.read(),
+            ),
+          ),
+          ChangeNotifierProvider(
+            create: (c) => AssistantViewModel(
+              session: c.read(),
+              repo: c.read(),
+              compare: c.read(),
+              focusIndex: int.tryParse(
+                state.uri.queryParameters['focus'] ?? '',
+              ),
+            ),
+          ),
+        ],
+        child: const AssistantScreen(),
       ),
     ),
     GoRoute(

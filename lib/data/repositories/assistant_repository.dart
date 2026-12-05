@@ -14,6 +14,8 @@ class AssistantRepository {
   final AssistantService _service;
   final Future<SharedPreferences> _prefs;
 
+  bool get available => _service.available;
+
   static const maxMessages = 50;
   static const _prefix = 'assistant:';
 

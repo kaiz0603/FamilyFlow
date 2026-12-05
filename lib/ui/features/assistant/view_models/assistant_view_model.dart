@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/session.dart';
-import '../../../../config/env.dart';
 import '../../../../data/repositories/assistant_repository.dart';
 import '../../../../data/services/assistant_instruction.dart';
 import '../../../../domain/assistant/assistant_context.dart';
@@ -21,8 +20,7 @@ class AssistantViewModel extends ChangeNotifier {
     required this._repo,
     required this._compare,
     this.focusIndex,
-    bool? emulator,
-  }) : _emulator = emulator ?? (Env.current == Env.dev && Env.useEmulator) {
+  }) {
     if (_session.uid case final uid?) {
       _repo.load(uid).then((h) {
         if (_disposed || _messages.isNotEmpty) return;
@@ -35,14 +33,13 @@ class AssistantViewModel extends ChangeNotifier {
   final Session _session;
   final AssistantRepository _repo;
   final CompareViewModel _compare;
-  final bool _emulator;
 
   /// 1-based label of the Member opened from Compare.
   final int? focusIndex;
   bool _disposed = false;
 
   AssistantAccess get access {
-    if (_emulator) return AssistantAccess.emulator;
+    if (!_repo.available) return AssistantAccess.emulator;
     final p = _session.profile;
     return p != null && assistantAllowed(p.birthYear)
         ? AssistantAccess.allowed

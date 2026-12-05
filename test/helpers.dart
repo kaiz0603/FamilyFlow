@@ -1,5 +1,6 @@
 import 'package:familyflow/app/app.dart';
 import 'package:familyflow/data/repositories/assessment_repository.dart';
+import 'package:familyflow/data/repositories/assistant_repository.dart';
 import 'package:familyflow/data/services/assistant_service.dart';
 import 'package:familyflow/domain/assistant/chat_message.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
@@ -62,6 +63,8 @@ class FakeNotificationService implements NotificationService {
 
 /// Replies with [chunks], or fails with [error]; records each call.
 class FakeAssistantService implements AssistantService {
+  @override
+  bool available = true;
   List<String> chunks = ['OK'];
   Object? error;
   final calls =
@@ -130,6 +133,7 @@ class TestApp {
   final FakeFirebaseFirestore db;
   final notifications = FakeNotificationService();
   final google = FakeGoogleAuthService();
+  final assistant = FakeAssistantService();
 
   Widget widget({Locale? locale}) => FamilyFlowApp(
     auth: AuthRepository(auth, google),
@@ -139,6 +143,7 @@ class TestApp {
     challenges: ChallengeRepository(db),
     content: ContentRepository(),
     reminders: ReminderRepository(notifications),
+    assistant: AssistantRepository(assistant),
     locale: locale,
   );
 }
