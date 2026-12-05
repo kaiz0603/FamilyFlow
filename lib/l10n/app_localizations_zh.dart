@@ -645,4 +645,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errAssistantBlocked => '助手无法回答这个问题，换个说法试试。';
+
+  @override
+  String get assistantTitle => '助手';
+
+  @override
+  String get assistantNotice =>
+      '你的消息会发送给 Google 的 Gemini 服务，可能被用于改进其产品，也可能由人工审阅。请不要输入真实姓名、地址等个人信息。助手是 AI，不是真人，也不是专业人士。';
+
+  @override
+  String get assistantHint => '想聊点什么？';
+
+  @override
+  String get assistantSend => '发送';
+
+  @override
+  String get assistantClear => '清空对话';
+
+  @override
+  String get assistantClearConfirm => '要从这部手机上删除这段对话吗？';
+
+  @override
+  String get assistantUnderAge => '助手只对 18 岁以上的用户开放。';
+
+  @override
+  String get assistantEmulator => '模拟器模式下无法使用助手。';
+
+  @override
+  String get assistantEntryTitle => '聊一聊';
+
+  @override
+  String get assistantEntryBody => '私密的对话，帮你理解对方的想法，找到合适的话。';
+
+  @override
+  String get assistantAskAbout => '问问助手';
+
+  @override
+  String get assistantThinking => '思考中…';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get delete => '删除';
 }
