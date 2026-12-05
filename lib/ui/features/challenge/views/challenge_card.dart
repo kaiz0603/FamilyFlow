@@ -40,7 +40,10 @@ class ChallengeCard extends StatelessWidget {
               Text(c.title, style: text.bodyLarge),
               if (!over)
                 Text(
-                  l.challengeDay(c.days.indexOf(vm.today) + 1),
+                  // Clamped: a Member in an earlier time zone can be a day before the start.
+                  l.challengeDay(
+                    (c.days.indexOf(vm.today) + 1).clamp(1, c.days.length),
+                  ),
                   style: text.bodySmall,
                 ),
               const SizedBox(height: 12),

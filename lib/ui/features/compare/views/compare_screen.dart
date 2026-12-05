@@ -351,7 +351,7 @@ class _HistoryChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t0 = history.first.createdAt;
-    double x(Assessment a) => a.createdAt.difference(t0).inHours / 24;
+    double x(Assessment a) => a.createdAt.difference(t0).inMinutes / 1440;
     int value(Assessment a) =>
         dimension == Dimension.warmth ? a.warmth : a.demandingness;
     final lines = [

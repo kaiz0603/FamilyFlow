@@ -99,12 +99,19 @@ class AssessmentViewModel extends ChangeNotifier {
 
   Future<void> submit() async {
     final profile = _session.profile!;
+    final fid = profile.familyId;
+    // Removed from the Family while answering.
+    if (fid == null) {
+      _error = AppError.permissionDenied;
+      notifyListeners();
+      return;
+    }
     final scores = score(_items, _answers);
     _step = AssessmentStep.saving;
     _error = null;
     notifyListeners();
     final result = await _assessments.save(
-      fid: profile.familyId!,
+      fid: fid,
       uid: profile.uid,
       perspective: perspective,
       subjectParentId: subjectParentId,
