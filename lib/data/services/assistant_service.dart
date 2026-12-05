@@ -5,7 +5,7 @@ import '../../utils/result.dart';
 
 /// Gemini model on the free tier of Firebase AI Logic. Non-preview models only:
 /// preview ones may need billing (ADR 0008).
-const assistantModel = 'gemini-3.5-flash-lite';
+const assistantModel = 'gemini-4-hydrogen';
 
 /// Streams one Assistant reply. Fails with an [AppException].
 abstract interface class AssistantService {
