@@ -35,6 +35,7 @@ String buildAssistantContext({
   if (isParent) {
     final card = cards.where((c) => c.parent.uid == viewerUid).firstOrNull;
     out.add('${t.yourSelf}: ${scores(card?.self)}');
+    if (children.isEmpty) out.add(t.noChildren);
     for (final (i, child) in children.indexed) {
       final view = card?.views
           .where((v) => v.child.uid == child.uid)
@@ -87,6 +88,7 @@ class _Words {
     required this.gap,
     required this.focus,
     required this.challenge,
+    required this.noChildren,
     required this.notIn,
     required this.checkedIn,
     required this.styles,
@@ -97,6 +99,7 @@ class _Words {
 
   final String youParent, youChild, yourSelf, viewOfYou, selfOf, yourViewOf;
   final String none, warmth, demandingness, gap, focus, challenge, notIn;
+  final String noChildren;
   final String Function(int) checkedIn;
 
   /// In [ParentingStyle] / [GapBand] order.
@@ -117,6 +120,7 @@ final _en = _Words(
   gap: 'Perception Gap',
   focus: 'The user wants to talk about: ',
   challenge: "This week's family Challenge: ",
+  noChildren: 'There are no children in the family yet.',
   notIn: '(the user is not taking part)',
   checkedIn: (n) => '(the user has checked in $n of 7 days)',
   styles: const ['Authoritative', 'Authoritarian', 'Permissive', 'Neglectful'],
@@ -138,6 +142,7 @@ final _zh = _Words(
   gap: '看法差距',
   focus: '用户想聊的是：',
   challenge: '本周的家庭挑战：',
+  noChildren: '家庭里还没有孩子。',
   notIn: '（用户没有参加）',
   checkedIn: (n) => '（用户已打卡 $n/7 天）',
   styles: const ['民主权威型', '独断专权型', '宽松溺爱型', '忽视冷漠型'],

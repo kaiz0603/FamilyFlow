@@ -152,6 +152,23 @@ void main() {
     expect(text, contains('2 of 7'));
   });
 
+  test('a Parent without Children is told so, in both languages', () {
+    for (final (locale, words) in [
+      ('en', 'no children in the family yet'),
+      ('zh', '家庭里还没有孩子'),
+    ]) {
+      final text = buildAssistantContext(
+        role: Role.parent,
+        viewerUid: 'mom',
+        cards: const [],
+        children: const [],
+        locale: locale,
+      );
+      expect(text, contains(words));
+      expect(text, isNot(contains(locale == 'en' ? 'your child' : '你的孩子')));
+    }
+  });
+
   test('ChatMessage survives JSON', () {
     const m = ChatMessage(fromUser: true, text: 'hi');
     expect(ChatMessage.fromJson(m.toJson()), m);
