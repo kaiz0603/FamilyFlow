@@ -12,6 +12,11 @@ enum Role {
 int ageInYear(int birthYear, [int? year]) =>
     (year ?? DateTime.now().year) - birthYear;
 
+/// The Assistant follows the Gemini API terms (18+). Year-based ages can be
+/// one year high, so 19 by year means certainly 18 (ADR 0008).
+bool assistantAllowed(int birthYear, [int? year]) =>
+    ageInYear(birthYear, year) >= 19;
+
 class UserProfile {
   const UserProfile({
     required this.uid,
