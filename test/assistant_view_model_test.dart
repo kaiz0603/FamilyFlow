@@ -105,6 +105,16 @@ void main() {
     expect(vm.messages.map((m) => m.fromUser), [true, false]);
   });
 
+  test('a new question replaces a failed one, so turns alternate', () async {
+    service.error = const AppException(AppError.assistantBusy);
+    final vm = await vmFor('mom');
+    await vm.send('first');
+    service.error = null;
+    await vm.send('second');
+    expect(service.calls.last.history, isEmpty);
+    expect(vm.messages.map((m) => m.text), ['second', 'OK']);
+  });
+
   test('a reply that ends after the screen closed is not saved', () async {
     service.gate = Completer<void>();
     final vm = await vmFor('mom');

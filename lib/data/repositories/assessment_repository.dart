@@ -67,7 +67,7 @@ class AssessmentRepository {
       'assessment_done',
       refId: ref.id,
     );
-    await batch.commit();
+    queueWrite(batch.commit());
     return ref.id;
   });
 
@@ -93,6 +93,14 @@ class AssessmentRepository {
 
   Future<void> clearDraft(String uid, String subjectParentId) async =>
       (await _prefs).remove(_draftKey(uid, subjectParentId));
+
+  /// Every draft of [uid], on account deletion.
+  Future<void> clearDrafts(String uid) async {
+    final p = await _prefs;
+    for (final k in p.getKeys().where((k) => k.startsWith('draft:$uid:'))) {
+      await p.remove(k);
+    }
+  }
 
   static Assessment _fromDoc(QueryDocumentSnapshot<Map<String, dynamic>> d) {
     final j = d.data();

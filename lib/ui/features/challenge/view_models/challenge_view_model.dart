@@ -78,7 +78,7 @@ class ChallengeViewModel extends ChangeNotifier {
         ..add(
           _challenges.watchCurrent(fid).listen((c) {
             _challenge = c;
-            _finishIfOver(fid, me.uid);
+            unawaited(_finishIfOver(fid, me.uid));
             notifyListeners();
           }),
         )
@@ -93,12 +93,13 @@ class ChallengeViewModel extends ChangeNotifier {
   }
 
   /// The week has passed: the first Participant to see it writes the close.
-  void _finishIfOver(String fid, String uid) {
+  Future<void> _finishIfOver(String fid, String uid) async {
     final c = _challenge;
     if (c == null || c.finished || !c.isOver(today)) return;
     if (!c.participants.contains(uid) || _finishing == c.id) return;
     _finishing = c.id;
-    _challenges.finish(fid, c.id, uid);
+    // Failed (offline): the next update of the Challenge tries again.
+    if (await _challenges.finish(fid, c.id, uid) is Err) _finishing = null;
   }
 
   // ---- commands ----
@@ -123,6 +124,12 @@ class ChallengeViewModel extends ChangeNotifier {
   );
 
   Future<bool> _run<T>(Future<Result<T>> Function() op) async {
+    // Removed from the Family while this screen was open.
+    if (me?.familyId == null) {
+      _error = AppError.permissionDenied;
+      notifyListeners();
+      return false;
+    }
     _busy = true;
     _error = null;
     notifyListeners();

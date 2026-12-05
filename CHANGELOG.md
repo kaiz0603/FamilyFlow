@@ -6,8 +6,10 @@ Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up 
 
 - Assistant (users 18 and over): a private chat that helps a parent or an adult child see the other side and find the words, using the family's Compare results. Powered by Google Gemini (free tier) through Firebase AI Logic; conversations stay on the phone and are cleared on sign-out.
 - Privacy policy: new AI Assistant section.
+- Answering an Assessment and checking in no longer wait for the network.
+- Deleting the account also clears unfinished Assessment drafts on the phone.
 
-## 1.0.1 — unreleased
+## 1.0.1 — 2026-11-26
 
 - New app icon (replaces the Flutter default).
 - Privacy policy: activity entries are kept until the family is deleted.

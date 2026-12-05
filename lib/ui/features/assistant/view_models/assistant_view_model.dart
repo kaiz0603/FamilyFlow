@@ -76,7 +76,11 @@ class AssistantViewModel extends ChangeNotifier {
   Future<void> send(String text) async {
     final t = text.trim();
     if (t.isEmpty || _sending || access != AssistantAccess.allowed) return;
-    _messages = [..._messages, ChatMessage(fromUser: true, text: t)];
+    // A failed question not retried is replaced, so turns keep alternating.
+    final kept = _messages.lastOrNull?.fromUser == true
+        ? _messages.sublist(0, _messages.length - 1)
+        : _messages;
+    _messages = [...kept, ChatMessage(fromUser: true, text: t)];
     await _ask();
   }
 

@@ -98,11 +98,13 @@ class ChallengeRepository {
     String challengeId,
     String uid,
     String today,
-  ) => guard(
-    () => _challenges(fid).doc(challengeId).update({
-      'checkIns.$uid': FieldValue.arrayUnion([today]),
-    }),
-  );
+  ) => guard(() async {
+    queueWrite(
+      _challenges(fid).doc(challengeId).update({
+        'checkIns.$uid': FieldValue.arrayUnion([today]),
+      }),
+    );
+  });
 
   /// Closes the week once; a second Participant finishing it is a no-op.
   Future<Result<void>> finish(String fid, String challengeId, String uid) =>
