@@ -187,5 +187,21 @@
   "remindersPermissionDenied": "本应用的通知被关闭了。请在系统设置里允许通知,才能收到提醒。",
   "reminderWeeklyBody": "花一分钟,和家人聊聊近况吧。",
   "reminderDailyBody": "别忘了今天的挑战打卡。",
-  "privacyPolicy": "隐私政策"
+  "privacyPolicy": "隐私政策",
+  "errAssistantBusy": "助手现在有点忙，请过一会儿再试。",
+  "errAssistantBlocked": "助手无法回答这个问题，换个说法试试。",
+  "assistantTitle": "助手",
+  "assistantNotice": "你的消息会发送给 Google 的 Gemini 服务，可能被用于改进其产品，也可能由人工审阅。请不要输入真实姓名、地址等个人信息。助手是 AI，不是真人，也不是专业人士。",
+  "assistantHint": "想聊点什么？",
+  "assistantSend": "发送",
+  "assistantClear": "清空对话",
+  "assistantClearConfirm": "要从这部手机上删除这段对话吗？",
+  "assistantUnderAge": "助手只对 18 岁以上的用户开放。",
+  "assistantEmulator": "模拟器模式下无法使用助手。",
+  "assistantEntryTitle": "聊一聊",
+  "assistantEntryBody": "私密的对话，帮你理解对方的想法，找到合适的话。",
+  "assistantAskAbout": "问问助手",
+  "assistantThinking": "思考中…",
+  "retry": "重试",
+  "delete": "删除"
 }

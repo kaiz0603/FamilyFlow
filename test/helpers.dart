@@ -1,5 +1,10 @@
+import 'dart:async';
+
 import 'package:familyflow/app/app.dart';
 import 'package:familyflow/data/repositories/assessment_repository.dart';
+import 'package:familyflow/data/repositories/assistant_repository.dart';
+import 'package:familyflow/data/services/assistant_service.dart';
+import 'package:familyflow/domain/assistant/chat_message.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
 import 'package:familyflow/data/repositories/challenge_repository.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
@@ -58,7 +63,38 @@ class FakeNotificationService implements NotificationService {
   }
 }
 
-/// The Google picker: returns [token] (null = the user closed it) or throws [error].
+/// Replies with [chunks], or fails with [error]; records each call.
+class FakeAssistantService implements AssistantService {
+  @override
+  bool available = true;
+  List<String> chunks = ['OK'];
+  Object? error;
+
+  /// When set, the reply waits for it.
+  Completer<void>? gate;
+  final calls =
+      <
+        ({String systemInstruction, List<ChatMessage> history, String message})
+      >[];
+
+  @override
+  Stream<String> reply({
+    required String systemInstruction,
+    required List<ChatMessage> history,
+    required String message,
+  }) async* {
+    calls.add((
+      systemInstruction: systemInstruction,
+      history: history,
+      message: message,
+    ));
+    if (error case final e?) throw e;
+    if (gate case final g?) await g.future;
+    yield* Stream.fromIterable(chunks);
+  }
+}
+
+/// The Google picker:returns [token] (null = the user closed it) or throws [error].
 class FakeGoogleAuthService implements GoogleAuthService {
   String? token = 'google-id-token';
   Object? error;
@@ -103,6 +139,7 @@ class TestApp {
   final FakeFirebaseFirestore db;
   final notifications = FakeNotificationService();
   final google = FakeGoogleAuthService();
+  final assistant = FakeAssistantService();
 
   Widget widget({Locale? locale}) => FamilyFlowApp(
     auth: AuthRepository(auth, google),
@@ -112,6 +149,7 @@ class TestApp {
     challenges: ChallengeRepository(db),
     content: ContentRepository(),
     reminders: ReminderRepository(notifications),
+    assistant: AssistantRepository(assistant),
     locale: locale,
   );
 }

@@ -201,6 +201,8 @@ class _FamilyView extends StatelessWidget {
         const SizedBox(height: 16),
         const _AssessmentCard(),
         const SizedBox(height: 16),
+        const _AssistantCard(),
+        const SizedBox(height: 16),
         if (vm.isParent) const _InviteCard(),
         if (vm.isParent && vm.pendingRequests.isNotEmpty) ...[
           const SizedBox(height: 16),
@@ -348,6 +350,27 @@ class _InviteCard extends StatelessWidget {
 }
 
 /// Parent: their self-check. Child: one row per Parent to rate.
+class _AssistantCard extends StatelessWidget {
+  const _AssistantCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final allowed = assistantAllowed(
+      context.watch<HomeViewModel>().me!.birthYear,
+    );
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.forum_outlined),
+        title: Text(l.assistantEntryTitle),
+        subtitle: Text(allowed ? l.assistantEntryBody : l.assistantUnderAge),
+        trailing: allowed ? const Icon(Icons.chevron_right) : null,
+        onTap: allowed ? () => context.push(Routes.assistant()) : null,
+      ),
+    );
+  }
+}
+
 class _AssessmentCard extends StatelessWidget {
   const _AssessmentCard();
 

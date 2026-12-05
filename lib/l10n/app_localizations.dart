@@ -1231,6 +1231,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy'**
   String get privacyPolicy;
+
+  /// No description provided for @errAssistantBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant is busy right now. Please try again in a minute.'**
+  String get errAssistantBusy;
+
+  /// No description provided for @errAssistantBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant can\'t answer that. Try saying it another way.'**
+  String get errAssistantBlocked;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages are sent to Google\'s Gemini service, which may use them to improve its products, and human reviewers may read them. Don\'t enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.'**
+  String get assistantNotice;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s on your mind?'**
+  String get assistantHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get assistantSend;
+
+  /// No description provided for @assistantClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation'**
+  String get assistantClear;
+
+  /// No description provided for @assistantClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this conversation from this phone?'**
+  String get assistantClearConfirm;
+
+  /// No description provided for @assistantUnderAge.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant is for users 18 and over.'**
+  String get assistantUnderAge;
+
+  /// No description provided for @assistantEmulator.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant is not available in emulator mode.'**
+  String get assistantEmulator;
+
+  /// No description provided for @assistantEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk it through'**
+  String get assistantEntryTitle;
+
+  /// No description provided for @assistantEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A private chat that helps you see the other side and find the words.'**
+  String get assistantEntryBody;
+
+  /// No description provided for @assistantAskAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the Assistant'**
+  String get assistantAskAbout;
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get assistantThinking;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
 }
 
 class _AppLocalizationsDelegate

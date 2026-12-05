@@ -29,6 +29,8 @@ enum AppError {
   permissionDenied,
   invalidInviteCode,
   challengeActive,
+  assistantBusy,
+  assistantBlocked,
   unknown;
 
   static AppError from(Object e) => switch (e) {

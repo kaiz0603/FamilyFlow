@@ -4,9 +4,9 @@ title: FamilyFlow Privacy Policy
 
 # FamilyFlow Privacy Policy
 
-[中文](privacy-policy-zh.html) · Last updated: 26 November 2026
+[中文](privacy-policy-zh.html) · Last updated: 5 December 2026
 
-FamilyFlow is a free app for parents and for children aged 13 and over. It has no ads, and we do not sell or share your data.
+FamilyFlow is a free app for parents and for children aged 13 and over. It has no ads. We do not sell your data, and we share it only as described below.
 
 ## What we store
 - Your email address and how you sign in (email and password, or Google).
@@ -17,9 +17,17 @@ FamilyFlow is a free app for parents and for children aged 13 and over. It has n
 - Family challenges, daily check-ins and the family activity list.
 - Crash reports from release builds: the error, device model, Android version and app version. They contain no names, emails or answers.
 
-On your phone only: your reminder settings and an unfinished questionnaire.
+On your phone only: your reminder settings, an unfinished questionnaire and your Assistant conversation.
 
 We do not collect your location, contacts, photos, phone number, full birth date or advertising ID, and we use no analytics or advertising services.
+
+## AI Assistant
+The Assistant is a private chat for users aged 18 and over. It is not shown to younger users.
+- When you send a message, the message, the earlier messages of the conversation and a short summary of your family's scores and styles (the ones you can already see on the Compare screen) are sent to Google's Gemini API through Firebase AI Logic. Other family members appear only as labels such as "your child 1"; no names, emails or individual answers are sent.
+- We use Gemini's free tier. Under Google's terms, Google may use these messages and replies to provide, improve and develop its products, and human reviewers may read them. Do not enter real names, addresses or other personal details.
+- If you are a child and a parent in your family (or another adult member) uses the Assistant, your scores and style about that parent are part of the summary sent to Google. Your individual answers and your name are never sent.
+- The conversation is kept only on your phone. Nobody in your family can see it. It is deleted when you clear it, sign out or delete your account.
+- The Assistant is an AI. It is not a counsellor, doctor or other professional.
 
 ## Who can see it
 Members of your family see your display name, role, scores, style, challenges and check-ins. Nobody else can see your individual answers, including your parents or children in the app. We, as the operator, can technically access the stored data and look at it only to keep the app running or when the law requires it.

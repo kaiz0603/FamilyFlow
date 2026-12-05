@@ -53,7 +53,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC9fxp5dIEYImzxcDez5q3kcIM2jn1clwM',
+    apiKey: 'AIzaSyCE5J-akdkXy7ehu2UWraDoUm4Al8UdcJI',
     appId: '1:522938354376:android:e7e247f02e945adb06f3fd',
     messagingSenderId: '522938354376',
     projectId: 'familyflow-dev-kz',

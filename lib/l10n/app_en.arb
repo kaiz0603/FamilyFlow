@@ -402,5 +402,21 @@
   "remindersPermissionDenied": "Notifications are blocked for this app. Allow them in the system settings to get Reminders.",
   "reminderWeeklyBody": "Take a minute to check in with your family.",
   "reminderDailyBody": "Don't forget today's Challenge check-in.",
-  "privacyPolicy": "Privacy policy"
+  "privacyPolicy": "Privacy policy",
+  "errAssistantBusy": "The Assistant is busy right now. Please try again in a minute.",
+  "errAssistantBlocked": "The Assistant can't answer that. Try saying it another way.",
+  "assistantTitle": "Assistant",
+  "assistantNotice": "Your messages are sent to Google's Gemini service, which may use them to improve its products, and human reviewers may read them. Don't enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.",
+  "assistantHint": "What's on your mind?",
+  "assistantSend": "Send",
+  "assistantClear": "Clear conversation",
+  "assistantClearConfirm": "Delete this conversation from this phone?",
+  "assistantUnderAge": "The Assistant is for users 18 and over.",
+  "assistantEmulator": "The Assistant is not available in emulator mode.",
+  "assistantEntryTitle": "Talk it through",
+  "assistantEntryBody": "A private chat that helps you see the other side and find the words.",
+  "assistantAskAbout": "Ask the Assistant",
+  "assistantThinking": "Thinking…",
+  "retry": "Retry",
+  "delete": "Delete"
 }

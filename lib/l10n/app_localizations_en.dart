@@ -679,4 +679,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get errAssistantBusy =>
+      'The Assistant is busy right now. Please try again in a minute.';
+
+  @override
+  String get errAssistantBlocked =>
+      'The Assistant can\'t answer that. Try saying it another way.';
+
+  @override
+  String get assistantTitle => 'Assistant';
+
+  @override
+  String get assistantNotice =>
+      'Your messages are sent to Google\'s Gemini service, which may use them to improve its products, and human reviewers may read them. Don\'t enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.';
+
+  @override
+  String get assistantHint => 'What\'s on your mind?';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantClear => 'Clear conversation';
+
+  @override
+  String get assistantClearConfirm =>
+      'Delete this conversation from this phone?';
+
+  @override
+  String get assistantUnderAge => 'The Assistant is for users 18 and over.';
+
+  @override
+  String get assistantEmulator =>
+      'The Assistant is not available in emulator mode.';
+
+  @override
+  String get assistantEntryTitle => 'Talk it through';
+
+  @override
+  String get assistantEntryBody =>
+      'A private chat that helps you see the other side and find the words.';
+
+  @override
+  String get assistantAskAbout => 'Ask the Assistant';
+
+  @override
+  String get assistantThinking => 'Thinking…';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get delete => 'Delete';
 }
