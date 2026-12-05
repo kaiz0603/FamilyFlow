@@ -1,5 +1,7 @@
 import 'package:familyflow/app/app.dart';
 import 'package:familyflow/data/repositories/assessment_repository.dart';
+import 'package:familyflow/data/services/assistant_service.dart';
+import 'package:familyflow/domain/assistant/chat_message.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
 import 'package:familyflow/data/repositories/challenge_repository.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
@@ -58,7 +60,32 @@ class FakeNotificationService implements NotificationService {
   }
 }
 
-/// The Google picker: returns [token] (null = the user closed it) or throws [error].
+/// Replies with [chunks], or fails with [error]; records each call.
+class FakeAssistantService implements AssistantService {
+  List<String> chunks = ['OK'];
+  Object? error;
+  final calls =
+      <
+        ({String systemInstruction, List<ChatMessage> history, String message})
+      >[];
+
+  @override
+  Stream<String> reply({
+    required String systemInstruction,
+    required List<ChatMessage> history,
+    required String message,
+  }) async* {
+    calls.add((
+      systemInstruction: systemInstruction,
+      history: history,
+      message: message,
+    ));
+    if (error case final e?) throw e;
+    yield* Stream.fromIterable(chunks);
+  }
+}
+
+/// The Google picker:returns [token] (null = the user closed it) or throws [error].
 class FakeGoogleAuthService implements GoogleAuthService {
   String? token = 'google-id-token';
   Object? error;

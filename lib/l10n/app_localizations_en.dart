@@ -679,4 +679,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get errAssistantBusy =>
+      'The Assistant is busy right now. Please try again in a minute.';
+
+  @override
+  String get errAssistantBlocked =>
+      'The Assistant can\'t answer that. Try saying it another way.';
 }

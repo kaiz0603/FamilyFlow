@@ -639,4 +639,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyPolicy => '隐私政策';
+
+  @override
+  String get errAssistantBusy => '助手现在有点忙，请过一会儿再试。';
+
+  @override
+  String get errAssistantBlocked => '助手无法回答这个问题，换个说法试试。';
 }

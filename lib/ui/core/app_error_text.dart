@@ -13,6 +13,8 @@ extension AppErrorText on AppError {
     AppError.permissionDenied => l.errPermissionDenied,
     AppError.invalidInviteCode => l.errInvalidInviteCode,
     AppError.challengeActive => l.errChallengeActive,
+    AppError.assistantBusy => l.errAssistantBusy,
+    AppError.assistantBlocked => l.errAssistantBlocked,
     AppError.unknown => l.errUnknown,
   };
 }

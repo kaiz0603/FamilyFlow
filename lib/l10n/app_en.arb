@@ -402,5 +402,7 @@
   "remindersPermissionDenied": "Notifications are blocked for this app. Allow them in the system settings to get Reminders.",
   "reminderWeeklyBody": "Take a minute to check in with your family.",
   "reminderDailyBody": "Don't forget today's Challenge check-in.",
-  "privacyPolicy": "Privacy policy"
+  "privacyPolicy": "Privacy policy",
+  "errAssistantBusy": "The Assistant is busy right now. Please try again in a minute.",
+  "errAssistantBlocked": "The Assistant can't answer that. Try saying it another way."
 }

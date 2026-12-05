@@ -1231,6 +1231,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy'**
   String get privacyPolicy;
+
+  /// No description provided for @errAssistantBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant is busy right now. Please try again in a minute.'**
+  String get errAssistantBusy;
+
+  /// No description provided for @errAssistantBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant can\'t answer that. Try saying it another way.'**
+  String get errAssistantBlocked;
 }
 
 class _AppLocalizationsDelegate
