@@ -1,6 +1,7 @@
 import '../assessment/compare.dart';
 import '../assessment/scoring.dart';
 import '../models/assessment.dart';
+import '../models/challenge.dart';
 import '../models/family.dart';
 import '../models/user_profile.dart';
 
@@ -13,6 +14,7 @@ String buildAssistantContext({
   required List<Member> children,
   required String locale,
   int? focusIndex,
+  Challenge? challenge,
 }) {
   final t = locale == 'zh' ? _zh : _en;
   final isParent = role == Role.parent;
@@ -57,6 +59,12 @@ String buildAssistantContext({
         );
     }
   }
+  if (challenge != null && !challenge.finished) {
+    final mine = challenge.participants.contains(viewerUid)
+        ? t.checkedIn(challenge.checkIns[viewerUid]?.length ?? 0)
+        : t.notIn;
+    out.add('${t.challenge}"${challenge.title}" $mine');
+  }
   if (focusIndex != null) {
     out.add(
       '${t.focus}${isParent ? t.child(focusIndex) : t.parent(focusIndex)}',
@@ -78,6 +86,9 @@ class _Words {
     required this.demandingness,
     required this.gap,
     required this.focus,
+    required this.challenge,
+    required this.notIn,
+    required this.checkedIn,
     required this.styles,
     required this.bands,
     required this.child,
@@ -85,7 +96,8 @@ class _Words {
   });
 
   final String youParent, youChild, yourSelf, viewOfYou, selfOf, yourViewOf;
-  final String none, warmth, demandingness, gap, focus;
+  final String none, warmth, demandingness, gap, focus, challenge, notIn;
+  final String Function(int) checkedIn;
 
   /// In [ParentingStyle] / [GapBand] order.
   final List<String> styles, bands;
@@ -104,6 +116,9 @@ final _en = _Words(
   demandingness: 'Demandingness',
   gap: 'Perception Gap',
   focus: 'The user wants to talk about: ',
+  challenge: "This week's family Challenge: ",
+  notIn: '(the user is not taking part)',
+  checkedIn: (n) => '(the user has checked in $n of 7 days)',
   styles: const ['Authoritative', 'Authoritarian', 'Permissive', 'Neglectful'],
   bands: const ['about the same', 'some difference', 'large difference'],
   child: (n) => 'your child $n',
@@ -122,6 +137,9 @@ final _zh = _Words(
   demandingness: '规则要求',
   gap: '看法差距',
   focus: '用户想聊的是：',
+  challenge: '本周的家庭挑战：',
+  notIn: '（用户没有参加）',
+  checkedIn: (n) => '（用户已打卡 $n/7 天）',
   styles: const ['民主权威型', '独断专权型', '宽松溺爱型', '忽视冷漠型'],
   bands: const ['差不多', '有些差异', '差异很大'],
   child: (n) => '你的孩子 $n',

@@ -48,7 +48,7 @@ class GeminiAssistantService implements AssistantService {
           );
       await for (final r in chat.sendMessageStream(Content.text(message))) {
         if (r.promptFeedback?.blockReason != null ||
-            r.candidates.firstOrNull?.finishReason == FinishReason.safety) {
+            isBlockedFinish(r.candidates.firstOrNull?.finishReason)) {
           throw const AppException(AppError.assistantBlocked);
         }
         if (r.text case final t? when t.isNotEmpty) yield t;
@@ -60,6 +60,14 @@ class GeminiAssistantService implements AssistantService {
     }
   }
 }
+
+/// A reply that stopped for any reason but a normal end or the length limit
+/// was blocked (safety, recitation, blocklist, …); its text is not an answer.
+bool isBlockedFinish(FinishReason? f) =>
+    f != null &&
+    f != FinishReason.stop &&
+    f != FinishReason.maxTokens &&
+    f != FinishReason.unknown;
 
 /// Quota → busy; other Gemini errors are ours (unknown); the rest is the
 /// connection (the SDK surfaces it as plain client exceptions).

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:familyflow/app/app.dart';
 import 'package:familyflow/data/repositories/assessment_repository.dart';
 import 'package:familyflow/data/repositories/assistant_repository.dart';
@@ -67,6 +69,9 @@ class FakeAssistantService implements AssistantService {
   bool available = true;
   List<String> chunks = ['OK'];
   Object? error;
+
+  /// When set, the reply waits for it.
+  Completer<void>? gate;
   final calls =
       <
         ({String systemInstruction, List<ChatMessage> history, String message})
@@ -84,6 +89,7 @@ class FakeAssistantService implements AssistantService {
       message: message,
     ));
     if (error case final e?) throw e;
+    if (gate case final g?) await g.future;
     yield* Stream.fromIterable(chunks);
   }
 }

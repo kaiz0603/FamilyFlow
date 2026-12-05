@@ -69,6 +69,22 @@ void main() {
     );
   });
 
+  test('only a normal finish counts as an answer', () {
+    expect(isBlockedFinish(null), isFalse);
+    expect(isBlockedFinish(FinishReason.stop), isFalse);
+    expect(isBlockedFinish(FinishReason.maxTokens), isFalse);
+    expect(isBlockedFinish(FinishReason.unknown), isFalse);
+    for (final f in [
+      FinishReason.safety,
+      FinishReason.recitation,
+      FinishReason.blocklist,
+      FinishReason.prohibitedContent,
+      FinishReason.spii,
+    ]) {
+      expect(isBlockedFinish(f), isTrue, reason: '$f');
+    }
+  });
+
   test('Gemini errors map to what the UI can explain', () {
     expect(assistantErrorFor(QuotaExceeded('q')), AppError.assistantBusy);
     expect(assistantErrorFor(ServerException('s')), AppError.unknown);

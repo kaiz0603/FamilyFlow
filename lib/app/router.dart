@@ -136,6 +136,7 @@ GoRouter createRouter(Session session) => GoRouter(
               session: c.read(),
               repo: c.read(),
               compare: c.read(),
+              challenges: c.read(),
               focusIndex: int.tryParse(
                 state.uri.queryParameters['focus'] ?? '',
               ),

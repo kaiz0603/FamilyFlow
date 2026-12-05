@@ -2,6 +2,7 @@ import 'package:familyflow/domain/assessment/compare.dart';
 import 'package:familyflow/domain/assistant/assistant_context.dart';
 import 'package:familyflow/domain/assistant/chat_message.dart';
 import 'package:familyflow/domain/models/assessment.dart';
+import 'package:familyflow/domain/models/challenge.dart';
 import 'package:familyflow/domain/models/family.dart';
 import 'package:familyflow/domain/models/user_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -124,6 +125,31 @@ void main() {
       focusIndex: 2,
     );
     expect(text, contains('wants to talk about: your child 2'));
+  });
+
+  test('the active Challenge and own check-ins are in the context', () {
+    final text = buildAssistantContext(
+      role: Role.parent,
+      viewerUid: 'mom',
+      cards: const [],
+      children: const [kai],
+      locale: 'en',
+      challenge: const Challenge(
+        id: 'c1',
+        adviceId: 'a1',
+        title: 'Ten minutes of talk',
+        createdBy: 'mom',
+        participants: ['mom', 'kai'],
+        startDate: '2026-12-01',
+        endDate: '2026-12-07',
+        finished: false,
+        checkIns: {
+          'mom': ['2026-12-01', '2026-12-02'],
+        },
+      ),
+    );
+    expect(text, contains('Ten minutes of talk'));
+    expect(text, contains('2 of 7'));
   });
 
   test('ChatMessage survives JSON', () {

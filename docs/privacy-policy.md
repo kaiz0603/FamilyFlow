@@ -25,6 +25,7 @@ We do not collect your location, contacts, photos, phone number, full birth date
 The Assistant is a private chat for users aged 18 and over. It is not shown to younger users.
 - When you send a message, the message, the earlier messages of the conversation and a short summary of your family's scores and styles (the ones you can already see on the Compare screen) are sent to Google's Gemini API through Firebase AI Logic. Other family members appear only as labels such as "your child 1"; no names, emails or individual answers are sent.
 - We use Gemini's free tier. Under Google's terms, Google may use these messages and replies to provide, improve and develop its products, and human reviewers may read them. Do not enter real names, addresses or other personal details.
+- If you are a child and a parent in your family (or another adult member) uses the Assistant, your scores and style about that parent are part of the summary sent to Google. Your individual answers and your name are never sent.
 - The conversation is kept only on your phone. Nobody in your family can see it. It is deleted when you clear it, sign out or delete your account.
 - The Assistant is an AI. It is not a counsellor, doctor or other professional.
 

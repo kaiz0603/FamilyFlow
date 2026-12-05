@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:familyflow/app/session.dart';
 import 'package:familyflow/data/repositories/assessment_repository.dart';
 import 'package:familyflow/data/repositories/assistant_repository.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
+import 'package:familyflow/data/repositories/challenge_repository.dart';
 import 'package:familyflow/data/repositories/family_repository.dart';
 import 'package:familyflow/data/repositories/profile_repository.dart';
 import 'package:familyflow/ui/features/assistant/view_models/assistant_view_model.dart';
@@ -47,6 +50,7 @@ void main() {
       session: session,
       repo: repo,
       compare: compare,
+      challenges: ChallengeRepository(db),
     );
     await pumpEventQueue();
     return vm;
@@ -99,6 +103,50 @@ void main() {
     expect(service.calls.last.message, 'hello');
     expect(service.calls.last.history, isEmpty);
     expect(vm.messages.map((m) => m.fromUser), [true, false]);
+  });
+
+  test('a reply that ends after the screen closed is not saved', () async {
+    service.gate = Completer<void>();
+    final vm = await vmFor('mom');
+    final done = vm.send('hi');
+    await pumpEventQueue();
+    vm.dispose();
+    await repo.clearAll(); // what sign-out does
+    service.gate!.complete();
+    await done;
+    expect(await repo.load('mom'), isEmpty);
+  });
+
+  test('an empty reply is an error, not an answer', () async {
+    service.chunks = [];
+    final vm = await vmFor('mom');
+    await vm.send('hi');
+    expect(vm.error, AppError.unknown);
+    expect(vm.messages.single.fromUser, isTrue);
+    expect(await repo.load('mom'), isEmpty);
+  });
+
+  test('the active Challenge is part of the context', () async {
+    await db.doc('families/f1/challenges/c1').set({
+      'adviceId': 'a1',
+      'title': 'Ten minutes of talk',
+      'createdBy': 'mom',
+      'participants': ['mom', 'kai'],
+      'startDate': '2026-12-01',
+      'endDate': '2026-12-07',
+      'status': 'active',
+      'finished': false,
+      'checkIns': {
+        'mom': ['2026-12-01', '2026-12-02'],
+      },
+      'createdAt': DateTime(2026, 12),
+    });
+    final vm = await vmFor('mom');
+    await vm.send('hi');
+    expect(
+      service.calls.single.systemInstruction,
+      contains('Ten minutes of talk'),
+    );
   });
 
   test('clear empties the conversation and storage', () async {
