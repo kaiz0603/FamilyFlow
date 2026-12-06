@@ -4,8 +4,8 @@ Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up 
 
 ## Unreleased
 
-- Assistant (users 18 and over): a private chat that helps a parent or an adult child see the other side and find the words, using the family's Compare results. Powered by Google Gemini (free tier) through Firebase AI Logic; conversations stay on the phone and are cleared on sign-out.
-- Privacy policy: new AI Assistant section.
+- Assistant (users 18 and over): a private chat that helps a parent or an adult child see the other side and find the words, using the family's Compare results. Powered by Google Gemini (free tier) through FamilyFlow's relay on Cloudflare, so it works on every install without App Check; conversations stay on the phone and are cleared on sign-out.
+- Privacy policy: new AI Assistant section, including Cloudflare as the relay.
 - Answering an Assessment and checking in no longer wait for the network.
 - Deleting the account also clears unfinished Assessment drafts on the phone.
 

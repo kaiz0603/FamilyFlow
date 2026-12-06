@@ -4,7 +4,7 @@ title: FamilyFlow Privacy Policy
 
 # FamilyFlow Privacy Policy
 
-[中文](privacy-policy-zh.html) · Last updated: 5 December 2026
+[中文](privacy-policy-zh.html) · Last updated: 6 December 2026
 
 FamilyFlow is a free app for parents and for children aged 13 and over. It has no ads. We do not sell your data, and we share it only as described below.
 
@@ -23,7 +23,9 @@ We do not collect your location, contacts, photos, phone number, full birth date
 
 ## AI Assistant
 The Assistant is a private chat for users aged 18 and over. It is not shown to younger users.
-- When you send a message, the message, the earlier messages of the conversation and a short summary of your family's scores and styles (the ones you can already see on the Compare screen) are sent to Google's Gemini API through Firebase AI Logic. Other family members appear only as labels such as "your child 1"; no names, emails or individual answers are sent.
+- When you send a message, the message, the earlier messages of the conversation and a short summary of your family's scores and styles (the ones you can already see on the Compare screen) are sent to Google's Gemini API through our relay on Cloudflare. Other family members appear only as labels such as "your child 1"; no names, emails or individual answers are sent.
+- The relay runs on Cloudflare Workers. It checks that you are signed in and 18 or over (it reads the birth year in your profile), passes the message to Google and the reply back to you, and stores neither. Cloudflare, Inc. operates it as our data processor and, like any web service, sees your IP address.
+- The Assistant is not available in countries or regions where Google does not offer the Gemini API.
 - We use Gemini's free tier. Under Google's terms, Google may use these messages and replies to provide, improve and develop its products, and human reviewers may read them. Do not enter real names, addresses or other personal details.
 - If you are a child and a parent in your family (or another adult member) uses the Assistant, your scores and style about that parent are part of the summary sent to Google. Your individual answers and your name are never sent.
 - The conversation is kept only on your phone. Nobody in your family can see it. It is deleted when you clear it, sign out or delete your account.
@@ -33,7 +35,7 @@ The Assistant is a private chat for users aged 18 and over. It is not shown to y
 Members of your family see your display name, role, scores, style, challenges and check-ins. Nobody else can see your individual answers, including your parents or children in the app. We, as the operator, can technically access the stored data and look at it only to keep the app running or when the law requires it.
 
 ## Where it is stored
-In Google Firebase (Authentication, Cloud Firestore and Crashlytics), operated by Google LLC as our data processor. Firestore data is stored in Singapore (asia-southeast1).
+In Google Firebase (Authentication, Cloud Firestore and Crashlytics), operated by Google LLC as our data processor. Firestore data is stored in Singapore (asia-southeast1). Assistant messages pass through Cloudflare (Cloudflare, Inc., our data processor) at the Cloudflare location nearest you and are not stored there.
 
 ## How long we keep it
 - Family data: until you leave the family. When the last parent leaves, the whole family is deleted.
