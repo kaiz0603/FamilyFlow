@@ -76,12 +76,13 @@ class FamilyRepository {
           .handleError((_) {}, test: _isPermissionDenied);
 
   /// The caller's own request; null when it no longer exists.
-  Stream<JoinRequest?> watchMyRequest(String fid, String uid) =>
-      _requests(fid)
-          .doc(uid)
-          .snapshots()
-          .where((s) => s.exists || !s.metadata.isFromCache)
-          .map((s) => s.exists ? _request(uid, s.data()!) : null);
+  Stream<JoinRequest?> watchMyRequest(String fid, String uid) => _requests(fid)
+      .doc(uid)
+      .snapshots()
+      .where((s) => s.exists || !s.metadata.isFromCache)
+      .map((s) => s.exists ? _request(uid, s.data()!) : null)
+      // Signing out while pending revokes the read before the listener ends.
+      .handleError((_) {}, test: _isPermissionDenied);
 
   /// The newest unexpired Invite Code of the Family (parents only).
   Stream<Invite?> watchInvite(String fid) => _invites
