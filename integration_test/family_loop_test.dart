@@ -3,7 +3,6 @@
 // signing out and in. Run it with the command in docs/RELEASE.md.
 import 'package:familyflow/main.dart' as app;
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
