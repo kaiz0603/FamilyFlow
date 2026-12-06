@@ -44,3 +44,20 @@ jobs:
           cache-dependency-path: firebase/tests/package-lock.json
       - run: npm ci --prefix firebase/tests
       - run: npx --yes firebase-tools@15.37.0 emulators:exec --only firestore "npm test --prefix firebase/tests"
+
+  worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # node:test runs the .ts tests by stripping types (Node 22.18+).
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
