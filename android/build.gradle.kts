@@ -1,7 +1,8 @@
 allprojects {
     repositories {
         google()
-        mavenCentral()
+        // Flutter engine jars live on Flutter's own repo; a 429 from Central for them fails the build.
+        mavenCentral { content { excludeGroup("io.flutter") } }
     }
 }
 
