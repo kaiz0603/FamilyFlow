@@ -1,0 +1,17 @@
+{
+  "name": "familyflow-assistant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/index.test.ts",
+    "check": "tsc --noEmit",
+    "dev": "wrangler dev --env dev",
+    "deploy:dev": "wrangler deploy --env dev",
+    "deploy:prod": "wrangler deploy --env prod"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.0"
+  }
+}
