@@ -1241,8 +1241,14 @@ abstract class AppLocalizations {
   /// No description provided for @errAssistantBlocked.
   ///
   /// In en, this message translates to:
-  /// **'The Assistant can\'t answer that. Try saying it another way.'**
+  /// **'The Assistant can\'t answer that. Try saying it another way. If you or someone in your family feels unsafe, contact your local emergency services, a school counsellor or a professional now.'**
   String get errAssistantBlocked;
+
+  /// No description provided for @errAssistantRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'The Assistant isn\'t available in your country or region.'**
+  String get errAssistantRegion;
 
   /// No description provided for @assistantTitle.
   ///
@@ -1253,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @assistantNotice.
   ///
   /// In en, this message translates to:
-  /// **'Your messages are sent to Google\'s Gemini service, which may use them to improve its products, and human reviewers may read them. Don\'t enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.'**
+  /// **'Your messages pass through FamilyFlow\'s relay on Cloudflare, which keeps nothing, to Google\'s Gemini service, which may use them to improve its products, and human reviewers may read them. Don\'t enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.'**
   String get assistantNotice;
 
   /// No description provided for @assistantHint.
@@ -1289,7 +1295,7 @@ abstract class AppLocalizations {
   /// No description provided for @assistantEmulator.
   ///
   /// In en, this message translates to:
-  /// **'The Assistant is not available in emulator mode.'**
+  /// **'The Assistant is not available in this version of the app.'**
   String get assistantEmulator;
 
   /// No description provided for @assistantEntryTitle.

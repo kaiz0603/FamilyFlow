@@ -1,0 +1,20 @@
+// Assistant proxy (docs/adr/0009). Always deploy with --env dev or --env prod.
+// The Gemini key is a secret per env: wrangler secret put GEMINI_API_KEY --env <env>
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "familyflow-assistant",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "env": {
+    "dev": {
+      "vars": { "FIREBASE_PROJECT_ID": "familyflow-dev-kz", "GEMINI_MODEL": "gemini-4-hydrogen" },
+      // Per user, approximate, per Cloudflare location.
+      "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+    },
+    "prod": {
+      "vars": { "FIREBASE_PROJECT_ID": "familyflow-prod-kz", "GEMINI_MODEL": "gemini-4-hydrogen" },
+      "ratelimits": [{ "name": "LIMITER", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }]
+    }
+  }
+}

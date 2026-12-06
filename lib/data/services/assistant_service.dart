@@ -1,15 +1,13 @@
-import 'package:firebase_ai/firebase_ai.dart';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 
 import '../../domain/assistant/chat_message.dart';
 import '../../utils/result.dart';
 
-/// Gemini model on the free tier of Firebase AI Logic. Non-preview models only:
-/// preview ones may need billing (ADR 0008).
-const assistantModel = 'gemini-4-hydrogen';
-
 /// Streams one Assistant reply. Fails with an [AppException].
 abstract interface class AssistantService {
-  /// False on the emulators (demo project): AI Logic needs a real project.
+  /// False on the emulators (demo project) and when no Worker URL is set.
   bool get available;
 
   Stream<String> reply({
@@ -19,12 +17,23 @@ abstract interface class AssistantService {
   });
 }
 
-/// The only file that imports `firebase_ai`.
-class GeminiAssistantService implements AssistantService {
-  const GeminiAssistantService({required this.available});
+/// Talks to the Assistant Worker (`worker/`, ADR 0009), which holds the Gemini
+/// key and relays Gemini's `streamGenerateContent` SSE stream.
+class WorkerAssistantService implements AssistantService {
+  WorkerAssistantService({
+    required this.url,
+    required this.idToken,
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  final String url;
+
+  /// The signed-in user's Firebase ID token; the Worker checks it.
+  final Future<String?> Function() idToken;
+  final http.Client _client;
 
   @override
-  final bool available;
+  bool get available => url.isNotEmpty;
 
   @override
   Stream<String> reply({
@@ -32,47 +41,72 @@ class GeminiAssistantService implements AssistantService {
     required List<ChatMessage> history,
     required String message,
   }) async* {
+    final http.StreamedResponse res;
     try {
-      final chat = FirebaseAI.googleAI()
-          .generativeModel(
-            model: assistantModel,
-            systemInstruction: Content.system(systemInstruction),
-          )
-          .startChat(
-            history: [
-              for (final m in history)
-                m.fromUser
-                    ? Content.text(m.text)
-                    : Content.model([TextPart(m.text)]),
-            ],
-          );
-      await for (final r in chat.sendMessageStream(Content.text(message))) {
-        if (r.promptFeedback?.blockReason != null ||
-            isBlockedFinish(r.candidates.firstOrNull?.finishReason)) {
-          throw const AppException(AppError.assistantBlocked);
-        }
-        if (r.text case final t? when t.isNotEmpty) yield t;
+      final req = http.Request('POST', Uri.parse(url))
+        ..headers['authorization'] = 'Bearer ${await idToken()}'
+        ..headers['content-type'] = 'application/json'
+        ..body = jsonEncode({
+          'systemInstruction': systemInstruction,
+          'history': [
+            for (final m in history) {'fromUser': m.fromUser, 'text': m.text},
+          ],
+          'message': message,
+        });
+      res = await _client.send(req);
+    } catch (_) {
+      throw const AppException(AppError.network);
+    }
+    if (res.statusCode != 200) {
+      throw AppException(assistantErrorFor(res.statusCode));
+    }
+    try {
+      final lines = res.stream
+          .transform(utf8.decoder)
+          .transform(const LineSplitter());
+      await for (final line in lines) {
+        if (!line.startsWith('data:')) continue;
+        final t = chunkText(jsonDecode(line.substring(5)));
+        if (t.isNotEmpty) yield t;
       }
     } on AppException {
       rethrow;
-    } catch (e) {
-      throw AppException(assistantErrorFor(e));
+    } on FormatException {
+      throw const AppException(AppError.unknown);
+    } catch (_) {
+      throw const AppException(AppError.network);
     }
   }
 }
 
-/// A reply that stopped for any reason but a normal end or the length limit
-/// was blocked (safety, recitation, blocklist, …); its text is not an answer.
-bool isBlockedFinish(FinishReason? f) =>
-    f != null &&
-    f != FinishReason.stop &&
-    f != FinishReason.maxTokens &&
-    f != FinishReason.unknown;
+/// The text of one Gemini stream chunk. A blocked prompt or reply fails with
+/// [AppError.assistantBlocked]: its text is not an answer.
+String chunkText(Object? chunk) {
+  const blocked = AppException(AppError.assistantBlocked);
+  if (chunk case {'promptFeedback': {'blockReason': _?}}) throw blocked;
+  final candidate = switch (chunk) {
+    {'candidates': [final Map<String, Object?> c, ...]} => c,
+    _ => const <String, Object?>{},
+  };
+  if (isBlockedFinish(candidate['finishReason'] as String?)) throw blocked;
+  return switch (candidate) {
+    {'content': {'parts': final List<Object?> parts}} => [
+      for (final p in parts)
+        if (p case {'text': final String t}) t,
+    ].join(),
+    _ => '',
+  };
+}
 
-/// Quota → busy; other Gemini errors are ours (unknown); the rest is the
-/// connection (the SDK surfaces it as plain client exceptions).
-AppError assistantErrorFor(Object e) => switch (e) {
-  QuotaExceeded() => AppError.assistantBusy,
-  FirebaseAIException() => AppError.unknown,
-  _ => AppError.network,
+/// A reply that stopped for any reason but a normal end or the length limit
+/// was blocked (safety, recitation, blocklist, …).
+bool isBlockedFinish(String? f) =>
+    f != null &&
+    !const {'STOP', 'MAX_TOKENS', 'FINISH_REASON_UNSPECIFIED'}.contains(f);
+
+/// Worker status codes (worker/src/index.ts) → what the UI can explain.
+AppError assistantErrorFor(int status) => switch (status) {
+  429 => AppError.assistantBusy,
+  451 => AppError.assistantRegion,
+  _ => AppError.unknown,
 };

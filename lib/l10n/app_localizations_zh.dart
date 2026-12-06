@@ -614,13 +614,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersWeekly => '每周回顾';
 
   @override
-  String get remindersWeeklySubtitle => '每周一次,看看家人最近怎么样。';
+  String get remindersWeeklySubtitle => '每周一次，看看家人最近怎么样。';
 
   @override
   String get remindersDaily => '每日挑战打卡';
 
   @override
-  String get remindersDailySubtitle => '参与亲子挑战的每一天提醒你,打卡后当天不再提醒。';
+  String get remindersDailySubtitle => '参与亲子挑战的每一天提醒你，打卡后当天不再提醒。';
 
   @override
   String get remindersDay => '星期';
@@ -629,7 +629,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersTime => '时间';
 
   @override
-  String get remindersPermissionDenied => '本应用的通知被关闭了。请在系统设置里允许通知,才能收到提醒。';
+  String get remindersPermissionDenied => '本应用的通知被关闭了。请在系统设置里允许通知，才能收到提醒。';
 
   @override
   String get reminderWeeklyBody => '花一分钟,和家人聊聊近况吧。';
@@ -644,14 +644,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errAssistantBusy => '助手现在有点忙，请过一会儿再试。';
 
   @override
-  String get errAssistantBlocked => '助手无法回答这个问题，换个说法试试。';
+  String get errAssistantBlocked =>
+      '助手无法回答这个问题，换个说法试试。如果你或家人感到不安全，请立即联系当地紧急服务、学校辅导老师或专业人士。';
+
+  @override
+  String get errAssistantRegion => '你所在的国家或地区无法使用助手。';
 
   @override
   String get assistantTitle => '助手';
 
   @override
   String get assistantNotice =>
-      '你的消息会发送给 Google 的 Gemini 服务，可能被用于改进其产品，也可能由人工审阅。请不要输入真实姓名、地址等个人信息。助手是 AI，不是真人，也不是专业人士。';
+      '你的消息会经由 FamilyFlow 在 Cloudflare 上的中转服务（不保存任何内容）发送给 Google 的 Gemini 服务，可能被用于改进其产品，也可能由人工审阅。请不要输入真实姓名、地址等个人信息。助手是 AI，不是真人，也不是专业人士。';
 
   @override
   String get assistantHint => '想聊点什么？';
@@ -669,7 +673,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get assistantUnderAge => '助手只对 18 岁以上的用户开放。';
 
   @override
-  String get assistantEmulator => '模拟器模式下无法使用助手。';
+  String get assistantEmulator => '此版本的应用无法使用助手。';
 
   @override
   String get assistantEntryTitle => '聊一聊';

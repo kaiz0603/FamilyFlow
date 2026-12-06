@@ -33,6 +33,7 @@ enum AppError {
   challengeActive,
   assistantBusy,
   assistantBlocked,
+  assistantRegion,
   unknown;
 
   static AppError from(Object e) => switch (e) {
