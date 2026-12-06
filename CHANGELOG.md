@@ -2,12 +2,14 @@
 
 Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up by one with every release.
 
-## Unreleased
+## 1.1.0 — 2026-12-07
 
 - Assistant (users 18 and over): a private chat that helps a parent or an adult child see the other side and find the words, using the family's Compare results. Powered by Google Gemini (free tier) through FamilyFlow's relay on Cloudflare, so it works on every install without App Check; conversations stay on the phone and are cleared on sign-out.
 - Privacy policy: new AI Assistant section, including Cloudflare as the relay.
 - Answering an Assessment and checking in no longer wait for the network.
 - Deleting the account also clears unfinished Assessment drafts on the phone.
+- When the Assistant cannot answer for safety reasons, it points to emergency services, a school counsellor or a professional.
+- Fixes: a Challenge's day count across time zones, History points from the same day, and two errors right after signing out.
 
 ## 1.0.1 — 2026-11-26
 
