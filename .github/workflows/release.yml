@@ -51,6 +51,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          # Fewer downloads from Maven Central, which rate-limits runners (429).
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.0'
