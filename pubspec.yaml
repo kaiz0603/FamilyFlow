@@ -37,6 +37,8 @@ dev_dependencies:
   fake_cloud_firestore: ^4.5.0
   firebase_auth_mocks: ^0.16.0
   flutter_launcher_icons: ^0.14.4
+  integration_test:
+    sdk: flutter
 
 flutter:
   generate: true

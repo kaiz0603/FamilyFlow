@@ -242,6 +242,31 @@ void main() {
       expect(vm.mode, HomeMode.inFamily);
     });
 
+    test(
+      'signing out leaves Home in loading, with no profile to read',
+      () async {
+        final auth = MockFirebaseAuth(
+          signedIn: true,
+          mockUser: MockUser(uid: 'mom'),
+        );
+        final vm = HomeViewModel(
+          session: Session(
+            auth: AuthRepository(auth),
+            profiles: ProfileRepository(db),
+          ),
+          families: families,
+          assessmentRepo: AssessmentRepository(db),
+        );
+        await pumpEventQueue();
+        expect(vm.mode, HomeMode.noFamily);
+
+        await auth.signOut();
+        await pumpEventQueue();
+        expect(vm.me, isNull);
+        expect(vm.mode, HomeMode.loading);
+      },
+    );
+
     test('a wrong code shows an error and stays in setup', () async {
       final vm = await homeFor('kid');
       expect(await vm.joinWithCode('ZZZZ22'), isFalse);

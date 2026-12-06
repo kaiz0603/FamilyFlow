@@ -77,7 +77,14 @@ class HomeViewModel extends ChangeNotifier {
 
   void _follow() {
     final me = _session.profile;
-    if (me == null) return;
+    if (me == null) {
+      // Signed out: the router leaves Home next, but one frame still builds it.
+      if (_mode != HomeMode.loading) {
+        _mode = HomeMode.loading;
+        notifyListeners();
+      }
+      return;
+    }
     final key = '${me.familyId}|${me.pendingFamilyId}';
     if (key == _followedKey) return;
     _followedKey = key;
