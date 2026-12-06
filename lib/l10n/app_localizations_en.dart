@@ -686,14 +686,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errAssistantBlocked =>
-      'The Assistant can\'t answer that. Try saying it another way.';
+      'The Assistant can\'t answer that. Try saying it another way. If you or someone in your family feels unsafe, contact your local emergency services, a school counsellor or a professional now.';
+
+  @override
+  String get errAssistantRegion =>
+      'The Assistant isn\'t available in your country or region.';
 
   @override
   String get assistantTitle => 'Assistant';
 
   @override
   String get assistantNotice =>
-      'Your messages are sent to Google\'s Gemini service, which may use them to improve its products, and human reviewers may read them. Don\'t enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.';
+      'Your messages pass through FamilyFlow\'s relay on Cloudflare, which keeps nothing, to Google\'s Gemini service, which may use them to improve its products, and human reviewers may read them. Don\'t enter real names, addresses or other personal details. The Assistant is an AI, not a person or a professional.';
 
   @override
   String get assistantHint => 'What\'s on your mind?';
@@ -713,7 +717,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantEmulator =>
-      'The Assistant is not available in emulator mode.';
+      'The Assistant is not available in this version of the app.';
 
   @override
   String get assistantEntryTitle => 'Talk it through';

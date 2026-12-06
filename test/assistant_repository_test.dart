@@ -1,8 +1,6 @@
 import 'package:familyflow/data/repositories/assistant_repository.dart';
-import 'package:familyflow/data/services/assistant_service.dart';
 import 'package:familyflow/domain/assistant/chat_message.dart';
 import 'package:familyflow/utils/result.dart';
-import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -67,27 +65,5 @@ void main() {
         ),
       ),
     );
-  });
-
-  test('only a normal finish counts as an answer', () {
-    expect(isBlockedFinish(null), isFalse);
-    expect(isBlockedFinish(FinishReason.stop), isFalse);
-    expect(isBlockedFinish(FinishReason.maxTokens), isFalse);
-    expect(isBlockedFinish(FinishReason.unknown), isFalse);
-    for (final f in [
-      FinishReason.safety,
-      FinishReason.recitation,
-      FinishReason.blocklist,
-      FinishReason.prohibitedContent,
-      FinishReason.spii,
-    ]) {
-      expect(isBlockedFinish(f), isTrue, reason: '$f');
-    }
-  });
-
-  test('Gemini errors map to what the UI can explain', () {
-    expect(assistantErrorFor(QuotaExceeded('q')), AppError.assistantBusy);
-    expect(assistantErrorFor(ServerException('s')), AppError.unknown);
-    expect(assistantErrorFor(Exception('socket')), AppError.network);
   });
 }

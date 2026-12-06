@@ -13,11 +13,15 @@ enum Env {
     defaultValue: true,
   );
 
-  /// Optional fixed App Check debug token (ADR 0008). Empty: the SDK makes one
-  /// per install and logs it ("Enter this debug secret …") for the console.
-  static const String appCheckDebugToken = String.fromEnvironment(
-    'APP_CHECK_DEBUG_TOKEN',
-  );
+  /// The owner's workers.dev subdomain (Cloudflare dashboard → Workers).
+  /// shortcut: empty until the owner's Cloudflare account exists; the
+  /// Assistant then says it is not available.
+  static const _workersSubdomain = '';
+
+  /// The Assistant Worker (`worker/`, ADR 0009) for this environment.
+  String get assistantUrl => _workersSubdomain.isEmpty
+      ? ''
+      : 'https://familyflow-assistant-$name.$_workersSubdomain.workers.dev';
 
   /// Overrides the emulator host, e.g. `localhost` on a USB phone with `adb reverse`.
   static const String emulatorHost = String.fromEnvironment('EMULATOR_HOST');

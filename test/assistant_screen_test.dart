@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'compare_test.dart' show addAssessment, seedFamily;
 import 'helpers.dart';
 
-const notice = "Your messages are sent to Google's Gemini service";
+const notice = "to Google's Gemini service, which may use them";
 
 void main() {
   late FakeFirebaseFirestore db;

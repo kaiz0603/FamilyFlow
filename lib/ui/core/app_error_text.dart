@@ -15,6 +15,7 @@ extension AppErrorText on AppError {
     AppError.challengeActive => l.errChallengeActive,
     AppError.assistantBusy => l.errAssistantBusy,
     AppError.assistantBlocked => l.errAssistantBlocked,
+    AppError.assistantRegion => l.errAssistantRegion,
     AppError.unknown => l.errUnknown,
   };
 }
