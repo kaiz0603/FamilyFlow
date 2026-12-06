@@ -14,14 +14,12 @@ enum Env {
   );
 
   /// The owner's workers.dev subdomain (Cloudflare dashboard → Workers).
-  /// shortcut: empty until the owner's Cloudflare account exists; the
-  /// Assistant then says it is not available.
-  static const _workersSubdomain = '';
+  /// Not a secret: the Worker checks the user's ID token.
+  static const _workersSubdomain = 'kaiz0603';
 
   /// The Assistant Worker (`worker/`, ADR 0009) for this environment.
-  String get assistantUrl => _workersSubdomain.isEmpty
-      ? ''
-      : 'https://familyflow-assistant-$name.$_workersSubdomain.workers.dev';
+  String get assistantUrl =>
+      'https://familyflow-assistant-$name.$_workersSubdomain.workers.dev';
 
   /// Overrides the emulator host, e.g. `localhost` on a USB phone with `adb reverse`.
   static const String emulatorHost = String.fromEnvironment('EMULATOR_HOST');
