@@ -1,15 +1,50 @@
 name: Release
 
+# Releases when a tag v* is pushed, or when a push to master has a pubspec
+# version without a tag yet (the tag is then created by `gh release create`).
+# Run by hand (workflow_dispatch) it is a dry run: build and test only.
 on:
   push:
+    branches: [master]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+# A second release waits instead of racing the first one for the same tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  android:
+  version:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      skip: ${{ steps.v.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          version=$(sed -n 's/^version: *\([0-9][0-9.]*\)+.*/\1/p' pubspec.yaml)
+          [ -n "$version" ] || { echo "No version in pubspec.yaml"; exit 1; }
+          tag="v$version"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+          elif [ "$GITHUB_EVENT_NAME" = push ] && git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag exists: no release for this push."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  android:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ needs.version.outputs.tag }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -39,29 +74,34 @@ jobs:
           --split-per-abi --target-platform android-arm,android-arm64
       - name: Rename APKs
         run: |
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-prod-release.apk "FamilyFlow-${GITHUB_REF_NAME}.apk"
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-prod-release.apk "FamilyFlow-${GITHUB_REF_NAME}-armv7.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-prod-release.apk "FamilyFlow-${TAG}.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-prod-release.apk "FamilyFlow-${TAG}-armv7.apk"
       - name: Service account
+        if: env.DRY_RUN != 'true'
         env:
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           echo "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
       - name: Upload symbols to Crashlytics
+        if: env.DRY_RUN != 'true'
         run: >
           npx --yes firebase-tools@15.37.0 crashlytics:symbols:upload
           --app=${{ secrets.FIREBASE_APP_ID_PROD_ANDROID }} build/symbols
       - name: GitHub Release
+        if: env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+        # --target makes gh create the tag on this commit when it does not exist yet.
         run: >
-          gh release create "$GITHUB_REF_NAME" --generate-notes
-          "FamilyFlow-${GITHUB_REF_NAME}.apk" "FamilyFlow-${GITHUB_REF_NAME}-armv7.apk"
+          gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
+          "FamilyFlow-${TAG}.apk" "FamilyFlow-${TAG}-armv7.apk"
       - name: App Distribution
+        if: env.DRY_RUN != 'true'
         run: >
-          npx --yes firebase-tools@15.37.0 appdistribution:distribute "FamilyFlow-${GITHUB_REF_NAME}.apk"
+          npx --yes firebase-tools@15.37.0 appdistribution:distribute "FamilyFlow-${TAG}.apk"
           --app ${{ secrets.FIREBASE_APP_ID_PROD_ANDROID }} --groups testers
-          --release-notes "FamilyFlow ${GITHUB_REF_NAME}"
+          --release-notes "FamilyFlow ${TAG}"
       - name: Remove secrets
         if: always()
         run: rm -f android/key.properties "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/sa.json"
