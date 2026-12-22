@@ -3,6 +3,8 @@ import 'dart:async';
 // firebase_auth re-exports FirebaseException from firebase_core.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 /// Outcome of a repository command. Views never see raw exceptions.
 sealed class Result<T> {
@@ -62,31 +64,55 @@ enum AppError {
 
 /// Thrown inside a repository operation to fail it with a known [AppError].
 class AppException implements Exception {
-  const AppException(this.error);
+  const AppException(this.error, [this.detail]);
   final AppError error;
+
+  /// The cause, for error reports only. Never personal data.
+  final String? detail;
+}
+
+/// Receives failures the app did not expect. main() sends them to Crashlytics
+/// in release builds.
+void Function(String label, StackTrace stack) reportError = (_, _) {};
+
+/// All a report may say about [e]. Never its message, which can hold personal
+/// data. Other types are obfuscated in release builds: read the stack trace.
+String _label(Object e) => switch (e) {
+  AppException(:final error, :final detail) => detail ?? error.name,
+  FirebaseException(:final plugin, :final code) => '$plugin/$code',
+  GoogleSignInException(:final code) => 'google_sign_in/${code.name}',
+  PlatformException(:final code) => 'platform/$code',
+  _ => '${e.runtimeType}',
+};
+
+/// [AppError.from] for a caught error; reports it when the UI can only say
+/// "something went wrong".
+AppError caughtError(Object e, StackTrace stack) {
+  final error = AppError.from(e);
+  if (error == AppError.unknown) {
+    if (kDebugMode) debugPrint('AppError.unknown: $e');
+    reportError(_label(e), stack);
+  }
+  return error;
 }
 
 /// Runs [op] and turns any thrown error into an [Err].
 Future<Result<T>> guard<T>(Future<T> Function() op) async {
   try {
     return Ok(await op());
-  } catch (e) {
-    final error = AppError.from(e);
-    // The UI only says "something went wrong"; keep the cause visible in dev.
-    if (error == AppError.unknown && kDebugMode) {
-      debugPrint('AppError.unknown: $e');
-    }
-    return Err(error);
+  } catch (e, stack) {
+    return Err(caughtError(e, stack));
   }
 }
 
 /// Starts a Firestore write without waiting for the server. Offline, a write's
 /// Future completes only once the server acknowledges it, but the local cache
 /// already shows it, so the UI treats it as done (PRD principle 5).
-/// shortcut: a later rejection by the rules is only logged; surface it if
-/// rejected writes are ever seen in practice.
+/// shortcut: a later rejection by the rules is only reported; surface it if
+/// Crashlytics ever shows "queued write" reports.
 void queueWrite(Future<void> write) => unawaited(
-  write.catchError((Object e) {
+  write.catchError((Object e, StackTrace stack) {
     if (kDebugMode) debugPrint('Queued write failed: $e');
+    reportError('queued write: ${_label(e)}', stack);
   }),
 );

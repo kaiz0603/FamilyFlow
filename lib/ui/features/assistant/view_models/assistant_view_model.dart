@@ -132,12 +132,14 @@ class AssistantViewModel extends ChangeNotifier {
       }
       // Signed out or closed meanwhile: sign-out already cleared the chat.
       if (_disposed || _session.uid != uid) return;
-      if (_streaming.trim().isEmpty) throw const AppException(AppError.unknown);
+      if (_streaming.trim().isEmpty) {
+        throw const AppException(AppError.unknown, 'assistant/empty-reply');
+      }
       final answer = ChatMessage(fromUser: false, text: _streaming);
       _messages = [..._messages, answer];
       await _repo.append(uid, [question, answer]);
-    } catch (e) {
-      _error = AppError.from(e);
+    } catch (e, stack) {
+      _error = caughtError(e, stack);
     } finally {
       _sending = false;
       _streaming = '';

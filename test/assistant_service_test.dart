@@ -80,7 +80,14 @@ void main() {
     respond = () => http.Response('', 451);
     await expectLater(reply(), fails(AppError.assistantRegion));
     respond = () => http.Response('', 401);
-    await expectLater(reply(), fails(AppError.unknown));
+    await expectLater(
+      reply(),
+      emitsError(
+        isA<AppException>()
+            .having((x) => x.error, 'error', AppError.unknown)
+            .having((x) => x.detail, 'detail', 'assistant/401'),
+      ),
+    );
     respond = () => throw http.ClientException('offline');
     await expectLater(reply(), fails(AppError.network));
   });
