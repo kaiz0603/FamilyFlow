@@ -45,6 +45,18 @@ flutter:
   uses-material-design: true
   assets:
     - assets/content/
+    - assets/icon/brand_mark.png
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-400.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-500.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-600.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-700.ttf
+          weight: 700
 
 # `dart run flutter_launcher_icons` regenerates the Android and iOS icons from this image.
 flutter_launcher_icons:
