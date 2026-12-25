@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../app/router.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/form_widgets.dart';
+import '../../../core/ui_components.dart';
 import '../../../core/validators.dart';
 import '../view_models/auth_view_model.dart';
 import 'google_button.dart';
@@ -56,46 +57,58 @@ class _SignInScreenState extends State<SignInScreen> {
     return FormPage(
       title: l.signIn,
       children: [
-        Form(
-          key: _form,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                autofillHints: const [AutofillHints.email],
-                decoration: InputDecoration(labelText: l.email),
-                validator: (v) => Validators.email(l, v),
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _password,
-                obscureText: true,
-                autofillHints: const [AutofillHints.password],
-                decoration: InputDecoration(labelText: l.password),
-                validator: (v) => Validators.required(l, v),
-                onFieldSubmitted: (_) => _submit(),
-              ),
-            ],
+        SoftCard(
+          padding: const EdgeInsets.all(20),
+          child: Form(
+            key: _form,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.email],
+                  decoration: InputDecoration(
+                    labelText: l.email,
+                    prefixIcon: const Icon(Icons.mail_outline_rounded),
+                  ),
+                  validator: (v) => Validators.email(l, v),
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _password,
+                  obscureText: true,
+                  autofillHints: const [AutofillHints.password],
+                  decoration: InputDecoration(
+                    labelText: l.password,
+                    prefixIcon: const Icon(Icons.lock_outline_rounded),
+                  ),
+                  validator: (v) => Validators.required(l, v),
+                  onFieldSubmitted: (_) => _submit(),
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: _forgotPassword,
+                    child: Text(l.forgotPassword),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                ErrorLine(vm.error),
+                BusyButton(label: l.signIn, busy: vm.busy, onPressed: _submit),
+              ],
+            ),
           ),
         ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton(
-            onPressed: _forgotPassword,
-            child: Text(l.forgotPassword),
-          ),
-        ),
-        const SizedBox(height: 8),
-        ErrorLine(vm.error),
-        BusyButton(label: l.signIn, busy: vm.busy, onPressed: _submit),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         const GoogleButton(),
         const SizedBox(height: 12),
-        TextButton(
-          onPressed: () => context.pushReplacement(Routes.signUp),
-          child: Text(l.noAccountYet),
+        Center(
+          child: TextButton(
+            onPressed: () => context.pushReplacement(Routes.signUp),
+            child: Text(l.noAccountYet),
+          ),
         ),
       ],
     );
@@ -131,13 +144,17 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
         key: _form,
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l.resetPasswordBody),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
             TextFormField(
               controller: _email,
               keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(labelText: l.email),
+              decoration: InputDecoration(
+                labelText: l.email,
+                prefixIcon: const Icon(Icons.mail_outline_rounded),
+              ),
               validator: (v) => Validators.email(l, v),
             ),
           ],

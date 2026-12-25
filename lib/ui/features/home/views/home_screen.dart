@@ -11,6 +11,9 @@ import '../../../../domain/models/user_profile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/assessment_labels.dart';
 import '../../../core/form_widgets.dart';
+import '../../../core/motion.dart';
+import '../../../core/theme.dart';
+import '../../../core/ui_components.dart';
 import '../../../core/validators.dart';
 import '../../challenge/views/challenge_card.dart';
 import '../view_models/home_view_model.dart';
@@ -23,25 +26,29 @@ class HomeScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final vm = context.watch<HomeViewModel>();
     final title = vm.mode == HomeMode.inFamily ? vm.family!.name : l.tabHome;
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: switch (vm.mode) {
-        HomeMode.loading => const Center(child: CircularProgressIndicator()),
-        HomeMode.noFamily => const _FamilySetup(),
-        HomeMode.pending => _StatusCard(
-          icon: Icons.hourglass_top,
-          title: l.requestPendingTitle,
-          body: l.requestPendingBody,
-          action: l.cancelRequest,
-        ),
-        HomeMode.rejected => _StatusCard(
-          icon: Icons.block,
-          title: l.requestRejectedTitle,
-          body: l.requestRejectedBody,
-          action: l.ok,
-        ),
-        HomeMode.inFamily => const _FamilyView(),
-      },
+    return AmbientBackdrop(
+      mood: AmbientMood.sunrise,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(title: Text(title)),
+        body: switch (vm.mode) {
+          HomeMode.loading => const Center(child: CircularProgressIndicator()),
+          HomeMode.noFamily => const _FamilySetup(),
+          HomeMode.pending => _StatusCard(
+            icon: Icons.hourglass_top_rounded,
+            title: l.requestPendingTitle,
+            body: l.requestPendingBody,
+            action: l.cancelRequest,
+          ),
+          HomeMode.rejected => _StatusCard(
+            icon: Icons.block_rounded,
+            title: l.requestRejectedTitle,
+            body: l.requestRejectedBody,
+            action: l.ok,
+          ),
+          HomeMode.inFamily => const _FamilyView(),
+        },
+      ),
     );
   }
 }
@@ -53,7 +60,7 @@ class _Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
     children: [ErrorLine(context.watch<HomeViewModel>().error), ...children],
   );
 }
@@ -66,37 +73,51 @@ class _FamilySetup extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final vm = context.watch<HomeViewModel>();
     final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
     return _Page(
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l.familySetupTitle, style: text.titleLarge),
-                const SizedBox(height: 8),
-                Text(
-                  vm.isParent
-                      ? l.familySetupParentBody
-                      : l.familySetupChildBody,
+        SoftCard(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconBadge(
+                  icon: Icons.home_rounded,
+                  size: 54,
+                  iconSize: 28,
+                  radius: 16,
+                  background: scheme.primaryContainer,
+                  foreground: scheme.onPrimaryContainer,
                 ),
-                const SizedBox(height: 20),
-                if (vm.isParent) ...[
-                  FilledButton.icon(
-                    onPressed: vm.busy ? null : () => _create(context),
-                    icon: const Icon(Icons.add_home),
-                    label: Text(l.createFamily),
-                  ),
-                  const SizedBox(height: 8),
-                ],
-                OutlinedButton.icon(
-                  onPressed: vm.busy ? null : () => _join(context),
-                  icon: const Icon(Icons.vpn_key),
-                  label: Text(l.joinFamily),
+              ),
+              const SizedBox(height: 16),
+              Text(l.familySetupTitle, style: text.titleLarge),
+              const SizedBox(height: 8),
+              Text(
+                vm.isParent
+                    ? l.familySetupParentBody
+                    : l.familySetupChildBody,
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
                 ),
+              ),
+              const SizedBox(height: 22),
+              if (vm.isParent) ...[
+                FilledButton.icon(
+                  onPressed: vm.busy ? null : () => _create(context),
+                  icon: const Icon(Icons.add_home_rounded, size: 20),
+                  label: Text(l.createFamily),
+                ),
+                const SizedBox(height: 10),
               ],
-            ),
+              OutlinedButton.icon(
+                onPressed: vm.busy ? null : () => _join(context),
+                icon: const Icon(Icons.vpn_key_outlined, size: 20),
+                label: Text(l.joinFamily),
+              ),
+            ],
           ),
         ),
       ],
@@ -157,29 +178,42 @@ class _StatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<HomeViewModel>();
+    final scheme = Theme.of(context).colorScheme;
+    final p = context.palette;
     return _Page(
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                Icon(
-                  icon,
-                  size: 40,
-                  color: Theme.of(context).colorScheme.primary,
+        SoftCard(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              IconBadge(
+                icon: icon,
+                size: 58,
+                iconSize: 28,
+                radius: 18,
+                background: p.amberSoft,
+                foreground: p.onAmberSoft,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                body,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
                 ),
-                const SizedBox(height: 12),
-                Text(title, style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 8),
-                Text(body, textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                OutlinedButton(
-                  onPressed: vm.busy ? null : vm.cancelRequest,
-                  child: Text(action),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 20),
+              OutlinedButton(
+                onPressed: vm.busy ? null : vm.cancelRequest,
+                child: Text(action),
+              ),
+            ],
           ),
         ),
       ],
@@ -194,65 +228,124 @@ class _FamilyView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final vm = context.watch<HomeViewModel>();
-    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final p = context.palette;
+
     return _Page(
       children: [
-        const ChallengeCard(),
+        const FadeSlideIn(child: ChallengeCard()),
         const SizedBox(height: 16),
-        const _AssessmentCard(),
-        const SizedBox(height: 16),
-        const _AssistantCard(),
-        const SizedBox(height: 16),
-        if (vm.isParent) const _InviteCard(),
-        if (vm.isParent && vm.pendingRequests.isNotEmpty) ...[
+        const FadeSlideIn(
+          delay: Duration(milliseconds: 45),
+          child: _AssessmentCard(),
+        ),
+        const SizedBox(height: 14),
+        const FadeSlideIn(
+          delay: Duration(milliseconds: 90),
+          child: _AssistantCard(),
+        ),
+        if (vm.isParent) ...[
           const SizedBox(height: 16),
-          Text(l.pendingRequestsTitle, style: text.titleMedium),
-          for (final r in vm.pendingRequests)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.person_add_alt),
-              title: Text(r.displayName),
-              subtitle: Text(_roleLabel(l, r.role)),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    tooltip: l.reject,
-                    onPressed: vm.busy ? null : () => vm.reject(r),
-                    icon: const Icon(Icons.close),
-                  ),
-                  IconButton.filled(
-                    // ListTile's icon color would otherwise win (dark on teal).
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    tooltip: l.approve,
-                    onPressed: vm.busy ? null : () => vm.approve(r),
-                    icon: const Icon(Icons.check),
+          const FadeSlideIn(
+            delay: Duration(milliseconds: 135),
+            child: _InviteCard(),
+          ),
+        ],
+        if (vm.isParent && vm.pendingRequests.isNotEmpty) ...[
+          const SizedBox(height: 22),
+          SectionHeader(
+            title: l.pendingRequestsTitle,
+            trailing: SoftPill(
+              label: '${vm.pendingRequests.length}',
+              background: p.amberSoft,
+              foreground: p.onAmberSoft,
+            ),
+          ),
+          SoftCard(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(
+              children: [
+                for (final (i, r) in vm.pendingRequests.indexed) ...[
+                  if (i > 0)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Divider(),
+                    ),
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 2,
+                    ),
+                    leading: MemberAvatar(name: r.displayName, seed: r.uid),
+                    title: Text(r.displayName),
+                    subtitle: Text(_roleLabel(l, r.role)),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: l.reject,
+                          onPressed: vm.busy ? null : () => vm.reject(r),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                        const SizedBox(width: 4),
+                        IconButton.filled(
+                          color: scheme.onPrimary,
+                          tooltip: l.approve,
+                          onPressed: vm.busy ? null : () => vm.approve(r),
+                          icon: const Icon(Icons.check_rounded),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
-              ),
+              ],
             ),
-        ],
-        const SizedBox(height: 16),
-        Text(l.membersTitle, style: text.titleMedium),
-        for (final m in vm.members)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: CircleAvatar(child: Text(m.displayName.characters.first)),
-            title: Text(
-              m.uid == vm.me?.uid
-                  ? '${m.displayName} ${l.youSuffix}'
-                  : m.displayName,
-            ),
-            subtitle: Text(_roleLabel(l, m.role)),
-            trailing: vm.isParent && m.uid != vm.me?.uid
-                ? IconButton(
-                    tooltip: l.removeMember,
-                    onPressed: vm.busy ? null : () => _remove(context, m),
-                    icon: const Icon(Icons.person_remove_outlined),
-                  )
-                : null,
           ),
-        const SizedBox(height: 16),
+        ],
+        const SizedBox(height: 22),
+        SectionHeader(
+          title: l.membersTitle,
+          trailing: SoftPill(
+            label: '${vm.members.length}',
+            background: p.subtleSurface,
+            foreground: scheme.onSurfaceVariant,
+          ),
+        ),
+        SoftCard(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            children: [
+              for (final (i, m) in vm.members.indexed) ...[
+                if (i > 0)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Divider(),
+                  ),
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 2,
+                  ),
+                  leading: MemberAvatar(name: m.displayName, seed: m.uid),
+                  title: Text(
+                    m.uid == vm.me?.uid
+                        ? '${m.displayName} ${l.youSuffix}'
+                        : m.displayName,
+                  ),
+                  subtitle: Text(_roleLabel(l, m.role)),
+                  trailing: vm.isParent && m.uid != vm.me?.uid
+                      ? IconButton(
+                          tooltip: l.removeMember,
+                          onPressed: vm.busy ? null : () => _remove(context, m),
+                          icon: const Icon(Icons.person_remove_outlined),
+                        )
+                      : null,
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
         const ActivityList(),
       ],
     );
@@ -291,65 +384,105 @@ class _InviteCard extends StatelessWidget {
     final vm = context.watch<HomeViewModel>();
     final invite = vm.invite;
     final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final p = context.palette;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l.inviteTitle, style: text.titleMedium),
-            const SizedBox(height: 4),
-            Text(l.inviteBody),
-            const SizedBox(height: 16),
-            if (invite == null)
-              FilledButton.icon(
-                onPressed: vm.busy ? null : vm.createInvite,
-                icon: const Icon(Icons.vpn_key),
-                label: Text(l.generateCode),
-              )
-            else ...[
-              SelectableText(
-                invite.code,
-                textAlign: TextAlign.center,
-                style: text.displaySmall?.copyWith(letterSpacing: 6),
+
+    return SoftCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              IconBadge(
+                icon: Icons.vpn_key_outlined,
+                background: p.amberSoft,
+                foreground: p.onAmberSoft,
               ),
-              Text(
-                l.inviteExpires(
-                  DateFormat.yMMMd(locale).format(invite.expiresAt),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.inviteTitle, style: text.titleMedium),
+                    const SizedBox(height: 2),
+                    Text(l.inviteBody, style: text.bodySmall),
+                  ],
                 ),
-                textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 12),
-              Row(
+            ],
+          ),
+          const SizedBox(height: 16),
+          if (invite == null)
+            FilledButton.tonalIcon(
+              style: FilledButton.styleFrom(
+                backgroundColor: scheme.primaryContainer,
+                foregroundColor: scheme.onPrimaryContainer,
+              ),
+              onPressed: vm.busy ? null : vm.createInvite,
+              icon: const Icon(Icons.vpn_key_rounded, size: 19),
+              label: Text(l.generateCode),
+            )
+          else ...[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: p.subtleSurface,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: p.cardBorder),
+              ),
+              child: Column(
                 children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: vm.busy ? null : vm.createInvite,
-                      child: Text(l.newCode),
+                  SelectableText(
+                    invite.code,
+                    semanticsLabel: invite.code.split('').join(' '),
+                    textAlign: TextAlign.center,
+                    style: text.headlineMedium?.copyWith(
+                      letterSpacing: 6,
+                      color: scheme.primary,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () => SharePlus.instance.share(
-                        ShareParams(text: l.inviteShareText(invite.code)),
-                      ),
-                      icon: const Icon(Icons.share),
-                      label: Text(l.share),
+                  const SizedBox(height: 4),
+                  Text(
+                    l.inviteExpires(
+                      DateFormat.yMMMd(locale).format(invite.expiresAt),
                     ),
+                    textAlign: TextAlign.center,
+                    style: text.bodySmall,
                   ),
                 ],
               ),
-            ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: vm.busy ? null : vm.createInvite,
+                    child: Text(l.newCode),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => SharePlus.instance.share(
+                      ShareParams(text: l.inviteShareText(invite.code)),
+                    ),
+                    icon: const Icon(Icons.share_rounded, size: 18),
+                    label: Text(l.share),
+                  ),
+                ),
+              ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
 }
 
-/// Parent: their self-check. Child: one row per Parent to rate.
+/// Distinct warm peach spotlight card for the private AI Assistant.
 class _AssistantCard extends StatelessWidget {
   const _AssistantCard();
 
@@ -359,18 +492,75 @@ class _AssistantCard extends StatelessWidget {
     final allowed = assistantAllowed(
       context.watch<HomeViewModel>().me!.birthYear,
     );
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.forum_outlined),
-        title: Text(l.assistantEntryTitle),
-        subtitle: Text(allowed ? l.assistantEntryBody : l.assistantUnderAge),
-        trailing: allowed ? const Icon(Icons.chevron_right) : null,
-        onTap: allowed ? () => context.push(Routes.assistant()) : null,
+    final p = context.palette;
+    final text = Theme.of(context).textTheme;
+
+    return Semantics(
+      button: allowed,
+      enabled: allowed,
+      child: MergeSemantics(
+        child: SoftCard(
+          color: allowed ? null : p.subtleSurface,
+          gradient: allowed
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [p.warmAccentSoft, p.warmAccentSoftEnd],
+                )
+              : null,
+          borderColor: allowed
+              ? p.warmAccent.withValues(alpha: 0.35)
+              : p.cardBorder,
+          padding: const EdgeInsets.all(16),
+          onTap: allowed ? () => context.push(Routes.assistant()) : null,
+          child: Row(
+            children: [
+              IconBadge(
+                icon: Icons.forum_outlined,
+                background: allowed
+                    ? p.cardSurface.withValues(alpha: 0.88)
+                    : p.cardSurface,
+                foreground: allowed
+                    ? p.onWarmAccentSoft
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.assistantEntryTitle,
+                      style: text.titleMedium?.copyWith(
+                        color: allowed ? p.onWarmAccentSoft : null,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      allowed ? l.assistantEntryBody : l.assistantUnderAge,
+                      style: text.bodySmall?.copyWith(
+                        color: allowed ? p.onWarmAccentSoft : null,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (allowed) ...[
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: p.onWarmAccentSoft,
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
+/// Parent: their self-check. Child: one row per Parent to rate.
 class _AssessmentCard extends StatelessWidget {
   const _AssessmentCard();
 
@@ -379,7 +569,10 @@ class _AssessmentCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final vm = context.watch<HomeViewModel>();
     final me = vm.me!;
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toLanguageTag();
+
     String status(Assessment? a) => a == null
         ? l.notDoneYet
         : l.lastResult(
@@ -405,30 +598,57 @@ class _AssessmentCard extends StatelessWidget {
                 latest: vm.latestByMeFor(p.uid),
               ),
           ];
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (!vm.isParent)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Text(
-                  l.rateParentsTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+
+    return SoftCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!vm.isParent) ...[
+            Text(l.rateParentsTitle, style: text.titleMedium),
+            const SizedBox(height: 10),
+          ],
+          for (final (i, r) in rows.indexed) ...[
+            if (i > 0)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Divider(),
               ),
-            for (final r in rows)
-              ListTile(
-                leading: const Icon(Icons.quiz_outlined),
-                title: Text(r.title),
-                subtitle: Text(
-                  r.latest == null && !vm.isParent
-                      ? l.notRatedYet
-                      : status(r.latest),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                IconBadge(
+                  icon: Icons.quiz_outlined,
+                  background: context.palette.lavenderSoft,
+                  foreground: context.palette.onLavenderSoft,
                 ),
-                trailing: FilledButton.tonal(
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(r.title, style: text.titleMedium),
+                      const SizedBox(height: 2),
+                      Text(
+                        r.latest == null && !vm.isParent
+                            ? l.notRatedYet
+                            : status(r.latest),
+                        style: text.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                FilledButton.tonal(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: scheme.primaryContainer,
+                    foregroundColor: scheme.onPrimaryContainer,
+                    minimumSize: const Size(48, 48),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                  ),
                   onPressed: () =>
                       context.push(Routes.assessment(r.uid, r.name)),
                   child: Text(
@@ -437,9 +657,10 @@ class _AssessmentCard extends StatelessWidget {
                         : (vm.isParent ? l.takeIt : l.rateAction),
                   ),
                 ),
-              ),
+              ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
