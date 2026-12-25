@@ -306,6 +306,32 @@ service cloud.firestore {
           || (isMember(fid) && resource.data.createdBy == request.auth.uid);
       }
 
+      match /talkRounds/{roundId} {
+        function validTalkRound(r) {
+          return exactKeys(r, ['cardId', 'startedBy', 'responses', 'createdAt'])
+            && validName(r.cardId, 40)
+            && r.startedBy == request.auth.uid
+            && r.responses == {}
+            && r.createdAt == request.time;
+        }
+        function isOwnResponse() {
+          let next = request.resource.data.responses.get(request.auth.uid, '');
+          return onlyChanged(['responses'])
+            && request.resource.data.responses is map
+            && request.resource.data.responses.diff(resource.data.responses).affectedKeys().hasOnly([request.auth.uid])
+            && validName(next, 160);
+        }
+
+        allow read: if isMember(fid);
+        allow create: if isMember(fid) && validTalkRound(request.resource.data);
+        allow update: if isMember(fid)
+          && (isOwnResponse()
+            || onlyChanged([])
+            || (resource.data.startedBy == request.auth.uid && isReplay()));
+        allow delete: if isParentMember(fid)
+          || (isMember(fid) && resource.data.startedBy == request.auth.uid);
+      }
+
       match /activity/{activityId} {
         allow read: if isMember(fid);
         allow create: if isMember(fid)

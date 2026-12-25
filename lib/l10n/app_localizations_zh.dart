@@ -692,4 +692,74 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get delete => '删除';
+
+  @override
+  String get talkDeckTitle => '今晚聊一句';
+
+  @override
+  String get talkDeckEntryBody => '抽一张温和的破冰卡，各自写下想法，双向同时揭晓。';
+
+  @override
+  String talkDeckEntryWaiting(int count) {
+    return '已有 $count 人写好 · 写下你的想法一起揭晓';
+  }
+
+  @override
+  String get talkDeckEntryRevealed => '已双向揭晓 · 点击看看大家的想法';
+
+  @override
+  String get talkDeckTryCard => '抽一张破冰卡';
+
+  @override
+  String get talkThemeAll => '全部';
+
+  @override
+  String get talkThemeWarmth => '温暖倾听';
+
+  @override
+  String get talkThemeBoundaries => '边界商量';
+
+  @override
+  String get talkThemeAppreciation => '看见欣赏';
+
+  @override
+  String get talkThemeDreams => '轻松好奇';
+
+  @override
+  String get talkFlipToTips => '翻转看沟通小贴士';
+
+  @override
+  String get talkFlipToPrompt => '翻回问题正面';
+
+  @override
+  String get talkParentTipLabel => '给家长的倾听小贴士';
+
+  @override
+  String get talkChildStarterLabel => '温和开头句式（点击填入）';
+
+  @override
+  String get talkAnswerHint => '写一句简短真实的想法……';
+
+  @override
+  String get talkSealAnswer => '封存我的想法';
+
+  @override
+  String get talkSealedTitle => '你的想法已封存';
+
+  @override
+  String get talkSealedWaiting => '再等一位家人写完，就能同时揭晓彼此的回答。';
+
+  @override
+  String talkOthersWaiting(int count) {
+    return '已有 $count 位家人封存了回答，写下你的想法即可一起揭晓！';
+  }
+
+  @override
+  String get talkRevealedTitle => '双向揭晓时刻';
+
+  @override
+  String get talkDrawAnother => '换一张话题卡';
+
+  @override
+  String get talkNoFamily => '加入或创建家庭后，就能和家人一起玩破冰卡。';
 }

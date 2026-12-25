@@ -16,6 +16,7 @@ import '../../../core/theme.dart';
 import '../../../core/ui_components.dart';
 import '../../../core/validators.dart';
 import '../../challenge/views/challenge_card.dart';
+import '../../talk_deck/view_models/talk_deck_view_model.dart';
 import '../view_models/home_view_model.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -231,20 +232,25 @@ class _FamilyView extends StatelessWidget {
     return _Page(
       children: [
         const FadeSlideIn(child: ChallengeCard()),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         const FadeSlideIn(
-          delay: Duration(milliseconds: 45),
+          delay: Duration(milliseconds: 40),
+          child: _TalkDeckCard(),
+        ),
+        const SizedBox(height: 14),
+        const FadeSlideIn(
+          delay: Duration(milliseconds: 80),
           child: _AssessmentCard(),
         ),
         const SizedBox(height: 14),
         const FadeSlideIn(
-          delay: Duration(milliseconds: 90),
+          delay: Duration(milliseconds: 120),
           child: _AssistantCard(),
         ),
         if (vm.isParent) ...[
           const SizedBox(height: 16),
           const FadeSlideIn(
-            delay: Duration(milliseconds: 135),
+            delay: Duration(milliseconds: 155),
             child: _InviteCard(),
           ),
         ],
@@ -474,6 +480,73 @@ class _InviteCard extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Twilight lavender spotlight card for Tonight's Mutual-Reveal Talk Deck.
+class _TalkDeckCard extends StatelessWidget {
+  const _TalkDeckCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final vm = context.watch<TalkDeckViewModel>();
+    final p = context.palette;
+    final text = Theme.of(context).textTheme;
+
+    final subtitle = vm.isRevealed
+        ? l.talkDeckEntryRevealed
+        : vm.othersCount > 0 && !vm.hasAnswered
+        ? l.talkDeckEntryWaiting(vm.othersCount)
+        : vm.hasAnswered
+        ? l.talkSealedWaiting
+        : (vm.showingLiveRound && vm.activeCard != null
+              ? vm.activeCard!.prompt
+              : l.talkDeckEntryBody);
+
+    return Semantics(
+      button: true,
+      child: MergeSemantics(
+        child: SoftCard(
+          color: p.lavenderSoft,
+          borderColor: p.lavenderAccent.withValues(alpha: 0.30),
+          padding: const EdgeInsets.all(16),
+          onTap: () => context.push(Routes.talkDeck()),
+          child: Row(
+            children: [
+              IconBadge(
+                icon: Icons.style_outlined,
+                background: p.cardSurface.withValues(alpha: 0.90),
+                foreground: p.onLavenderSoft,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.talkDeckTitle,
+                      style: text.titleMedium?.copyWith(
+                        color: p.onLavenderSoft,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodySmall?.copyWith(color: p.onLavenderSoft),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right_rounded, color: p.onLavenderSoft),
+            ],
+          ),
+        ),
       ),
     );
   }

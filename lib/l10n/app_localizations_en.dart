@@ -737,4 +737,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get talkDeckTitle => 'Tonight\'s Talk Card';
+
+  @override
+  String get talkDeckEntryBody =>
+      'Draw a gentle question, seal your thought, and reveal together.';
+
+  @override
+  String talkDeckEntryWaiting(int count) {
+    return '$count sealed · Add yours to reveal';
+  }
+
+  @override
+  String get talkDeckEntryRevealed => 'Revealed together · Tap to read';
+
+  @override
+  String get talkDeckTryCard => 'Try a Talk Card';
+
+  @override
+  String get talkThemeAll => 'All';
+
+  @override
+  String get talkThemeWarmth => 'Warmth';
+
+  @override
+  String get talkThemeBoundaries => 'Boundaries';
+
+  @override
+  String get talkThemeAppreciation => 'Appreciation';
+
+  @override
+  String get talkThemeDreams => 'Curiosity';
+
+  @override
+  String get talkFlipToTips => 'Flip for tips';
+
+  @override
+  String get talkFlipToPrompt => 'Back to question';
+
+  @override
+  String get talkParentTipLabel => 'Listening tip for parents';
+
+  @override
+  String get talkChildStarterLabel => 'Sentence starter (tap to use)';
+
+  @override
+  String get talkAnswerHint => 'Write a short, honest thought…';
+
+  @override
+  String get talkSealAnswer => 'Seal my thought';
+
+  @override
+  String get talkSealedTitle => 'Your thought is sealed';
+
+  @override
+  String get talkSealedWaiting =>
+      'Waiting for one more family member to answer so you can reveal together.';
+
+  @override
+  String talkOthersWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count family members have already sealed answers—add yours to reveal!',
+      one: '1 family member has already sealed an answer—add yours to reveal!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get talkRevealedTitle => 'Revealed together';
+
+  @override
+  String get talkDrawAnother => 'Draw another card';
+
+  @override
+  String get talkNoFamily =>
+      'Join or create a family to share Talk Cards together.';
 }
