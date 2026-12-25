@@ -48,9 +48,7 @@ class AdviceCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.lg),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            border: Border(
-              left: BorderSide(color: leadTag.accent, width: 4),
-            ),
+            border: Border(left: BorderSide(color: leadTag.accent, width: 4)),
           ),
           child: Theme(
             data: theme.copyWith(dividerColor: Colors.transparent),
@@ -61,10 +59,7 @@ class AdviceCard extends StatelessWidget {
               shape: const Border(),
               collapsedShape: const Border(),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
-              title: Text(
-                advice.scenario,
-                style: theme.textTheme.titleMedium,
-              ),
+              title: Text(advice.scenario, style: theme.textTheme.titleMedium),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Wrap(

@@ -96,9 +96,7 @@ class _FamilySetup extends StatelessWidget {
               Text(l.familySetupTitle, style: text.titleLarge),
               const SizedBox(height: 8),
               Text(
-                vm.isParent
-                    ? l.familySetupParentBody
-                    : l.familySetupChildBody,
+                vm.isParent ? l.familySetupParentBody : l.familySetupChildBody,
                 style: text.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -204,9 +202,8 @@ class _StatusCard extends StatelessWidget {
               Text(
                 body,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
               OutlinedButton(
@@ -547,10 +544,7 @@ class _AssistantCard extends StatelessWidget {
               ),
               if (allowed) ...[
                 const SizedBox(width: 8),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: p.onWarmAccentSoft,
-                ),
+                Icon(Icons.chevron_right_rounded, color: p.onWarmAccentSoft),
               ],
             ],
           ),

@@ -68,7 +68,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
     // Keep the newest line in view only when messages or streaming text grow,
     // so we don't fight manual or screen-reader scrolling.
     final scrollSignature =
-        vm.messages.length * 100000 + vm.streaming.length + (vm.sending ? 1 : 0);
+        vm.messages.length * 100000 +
+        vm.streaming.length +
+        (vm.sending ? 1 : 0);
     if (scrollSignature != _lastScrollSignature) {
       _lastScrollSignature = scrollSignature;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -293,9 +295,8 @@ class _Centered extends StatelessWidget {
               Text(
                 text,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -346,9 +347,8 @@ class _Bubble extends StatelessWidget {
           ),
           child: SelectableText(
             m.text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: user ? scheme.onPrimary : scheme.onSurface,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: user ? scheme.onPrimary : scheme.onSurface),
           ),
         ),
       ),

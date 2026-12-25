@@ -52,106 +52,106 @@ class _StartChallengeScreenState extends State<StartChallengeScreen> {
             28 + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
-          HeroSurfaceCard(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SoftPill(
-                  icon: Icons.flag_rounded,
-                  label: l.weeklyChallenge,
-                  background: Colors.black.withValues(alpha: 0.24),
-                  foreground: p.onHero,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  widget.title,
-                  style: text.titleLarge?.copyWith(color: p.onHero),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l.challengeWeekInfo,
-                  style: text.bodySmall?.copyWith(color: p.onHeroMuted),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 22),
-          SectionHeader(title: l.challengeParticipants),
-          SoftCard(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Column(
-              children: [
-                for (final (i, m) in vm.members.indexed) ...[
-                  if (i > 0)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: Divider(),
-                    ),
-                  CheckboxListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 2,
-                    ),
-                    secondary: MemberAvatar(name: m.displayName, seed: m.uid),
-                    value: picked.contains(m.uid),
-                    title: Text(m.displayName),
-                    onChanged: (on) => setState(
-                      () => on! ? picked.add(m.uid) : picked.remove(m.uid),
-                    ),
+            HeroSurfaceCard(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SoftPill(
+                    icon: Icons.flag_rounded,
+                    label: l.weeklyChallenge,
+                    background: Colors.black.withValues(alpha: 0.24),
+                    foreground: p.onHero,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    widget.title,
+                    style: text.titleLarge?.copyWith(color: p.onHero),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.challengeWeekInfo,
+                    style: text.bodySmall?.copyWith(color: p.onHeroMuted),
                   ),
                 ],
-              ],
+              ),
             ),
-          ),
-          if (picked.isEmpty) ...[
-            const SizedBox(height: 12),
-            SoftCallout(
-              icon: Icons.info_outline_rounded,
-              text: l.challengeNeedParticipant,
-              background: scheme.errorContainer,
-              foreground: scheme.onErrorContainer,
-              iconColor: scheme.error,
+            const SizedBox(height: 22),
+            SectionHeader(title: l.challengeParticipants),
+            SoftCard(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                children: [
+                  for (final (i, m) in vm.members.indexed) ...[
+                    if (i > 0)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Divider(),
+                      ),
+                    CheckboxListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 2,
+                      ),
+                      secondary: MemberAvatar(name: m.displayName, seed: m.uid),
+                      value: picked.contains(m.uid),
+                      title: Text(m.displayName),
+                      onChanged: (on) => setState(
+                        () => on! ? picked.add(m.uid) : picked.remove(m.uid),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (picked.isEmpty) ...[
+              const SizedBox(height: 12),
+              SoftCallout(
+                icon: Icons.info_outline_rounded,
+                text: l.challengeNeedParticipant,
+                background: scheme.errorContainer,
+                foreground: scheme.onErrorContainer,
+                iconColor: scheme.error,
+              ),
+            ],
+            if (vm.hasActive) ...[
+              const SizedBox(height: 12),
+              SoftCallout(
+                icon: Icons.flag_outlined,
+                text: AppError.challengeActive.message(l),
+                background: p.amberSoft,
+                foreground: p.onAmberSoft,
+                iconColor: p.onAmberSoft,
+              ),
+            ],
+            if (vm.error != null) ...[
+              const SizedBox(height: 12),
+              ErrorLine(vm.error),
+            ],
+            const SizedBox(height: 20),
+            BusyButton(
+              label: l.startAction,
+              icon: Icons.play_arrow_rounded,
+              busy: vm.busy,
+              onPressed: picked.isEmpty || vm.hasActive
+                  ? null
+                  : () async {
+                      HapticFeedback.mediumImpact();
+                      // Keep the Family's member order, not the tap order.
+                      final ok = await vm.start(
+                        adviceId: widget.adviceId,
+                        title: widget.title,
+                        participants: [
+                          for (final m in vm.members)
+                            if (picked.contains(m.uid)) m.uid,
+                        ],
+                      );
+                      if (ok && context.mounted) context.go(Routes.home);
+                    },
             ),
           ],
-          if (vm.hasActive) ...[
-            const SizedBox(height: 12),
-            SoftCallout(
-              icon: Icons.flag_outlined,
-              text: AppError.challengeActive.message(l),
-              background: p.amberSoft,
-              foreground: p.onAmberSoft,
-              iconColor: p.onAmberSoft,
-            ),
-          ],
-          if (vm.error != null) ...[
-            const SizedBox(height: 12),
-            ErrorLine(vm.error),
-          ],
-          const SizedBox(height: 20),
-          BusyButton(
-            label: l.startAction,
-            icon: Icons.play_arrow_rounded,
-            busy: vm.busy,
-            onPressed: picked.isEmpty || vm.hasActive
-                ? null
-                : () async {
-                    HapticFeedback.mediumImpact();
-                    // Keep the Family's member order, not the tap order.
-                    final ok = await vm.start(
-                      adviceId: widget.adviceId,
-                      title: widget.title,
-                      participants: [
-                        for (final m in vm.members)
-                          if (picked.contains(m.uid)) m.uid,
-                      ],
-                    );
-                    if (ok && context.mounted) context.go(Routes.home);
-                  },
-          ),
-        ],
+        ),
       ),
-    ),
     );
   }
 }

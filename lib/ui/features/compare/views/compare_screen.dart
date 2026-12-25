@@ -166,7 +166,10 @@ class _ParentCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(c.parent.displayName, style: theme.textTheme.titleLarge),
+                    Text(
+                      c.parent.displayName,
+                      style: theme.textTheme.titleLarge,
+                    ),
                     if (self != null) ...[
                       const SizedBox(height: 4),
                       Builder(
@@ -215,10 +218,7 @@ class _ParentCard extends StatelessWidget {
             ],
           if (vm.isParent && self == null) ...[
             const SizedBox(height: 14),
-            SoftCallout(
-              icon: Icons.quiz_outlined,
-              text: l.compareInviteSelf,
-            ),
+            SoftCallout(icon: Icons.quiz_outlined, text: l.compareInviteSelf),
             const SizedBox(height: 10),
             FilledButton.tonal(
               onPressed: () => context.push(
@@ -332,10 +332,8 @@ class _ParentCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         text,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: fg,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: fg, fontWeight: FontWeight.w500),
                       ),
                     ),
                   ],
@@ -448,105 +446,111 @@ class _QuadrantChart extends StatelessWidget {
                       ? Duration.zero
                       : const Duration(milliseconds: 220),
                   ScatterChartData(
-                  backgroundColor: Colors.transparent,
-                  minX: 0,
-                  maxX: 100,
-                  minY: 0,
-                  maxY: 100,
-                  scatterSpots: [
-                    for (final (s, a) in points)
-                      ScatterSpot(
-                        a.warmth.toDouble(),
-                        a.demandingness.toDouble(),
-                        dotPainter: s.isSelf
-                            ? FlDotSquarePainter(
-                                color: s.color,
-                                size: 15,
-                                strokeWidth: 2.2,
-                                strokeColor: p.cardSurface,
-                              )
-                            : FlDotCirclePainter(
-                                color: s.color,
-                                radius: 7.5,
-                                strokeWidth: 2.2,
-                                strokeColor: p.cardSurface,
-                              ),
+                    backgroundColor: Colors.transparent,
+                    minX: 0,
+                    maxX: 100,
+                    minY: 0,
+                    maxY: 100,
+                    scatterSpots: [
+                      for (final (s, a) in points)
+                        ScatterSpot(
+                          a.warmth.toDouble(),
+                          a.demandingness.toDouble(),
+                          dotPainter: s.isSelf
+                              ? FlDotSquarePainter(
+                                  color: s.color,
+                                  size: 15,
+                                  strokeWidth: 2.2,
+                                  strokeColor: p.cardSurface,
+                                )
+                              : FlDotCirclePainter(
+                                  color: s.color,
+                                  radius: 7.5,
+                                  strokeWidth: 2.2,
+                                  strokeColor: p.cardSurface,
+                                ),
+                        ),
+                    ],
+                    gridData: FlGridData(
+                      horizontalInterval: 50,
+                      verticalInterval: 50,
+                      checkToShowHorizontalLine: (v) => v == cutoff,
+                      checkToShowVerticalLine: (v) => v == cutoff,
+                      getDrawingHorizontalLine: (_) => FlLine(
+                        color: scheme.outline.withValues(alpha: 0.45),
+                        strokeWidth: 1,
+                        dashArray: const [5, 5],
                       ),
-                  ],
-                  gridData: FlGridData(
-                    horizontalInterval: 50,
-                    verticalInterval: 50,
-                    checkToShowHorizontalLine: (v) => v == cutoff,
-                    checkToShowVerticalLine: (v) => v == cutoff,
-                    getDrawingHorizontalLine: (_) => FlLine(
-                      color: scheme.outline.withValues(alpha: 0.45),
-                      strokeWidth: 1,
-                      dashArray: const [5, 5],
+                      getDrawingVerticalLine: (_) => FlLine(
+                        color: scheme.outline.withValues(alpha: 0.45),
+                        strokeWidth: 1,
+                        dashArray: const [5, 5],
+                      ),
                     ),
-                    getDrawingVerticalLine: (_) => FlLine(
-                      color: scheme.outline.withValues(alpha: 0.45),
-                      strokeWidth: 1,
-                      dashArray: const [5, 5],
+                    borderData: FlBorderData(
+                      border: Border.all(color: p.cardBorder, width: 1.2),
                     ),
-                  ),
-                  borderData: FlBorderData(
-                    border: Border.all(color: p.cardBorder, width: 1.2),
-                  ),
-                  scatterTouchData: ScatterTouchData(enabled: false),
-                  titlesData: FlTitlesData(
-                    topTitles: const AxisTitles(),
-                    rightTitles: const AxisTitles(),
-                    bottomTitles: AxisTitles(
-                      axisNameSize: 22,
-                      axisNameWidget: Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          l.dimWarmth,
-                          style: theme.textTheme.labelMedium,
+                    scatterTouchData: ScatterTouchData(enabled: false),
+                    titlesData: FlTitlesData(
+                      topTitles: const AxisTitles(),
+                      rightTitles: const AxisTitles(),
+                      bottomTitles: AxisTitles(
+                        axisNameSize: 22,
+                        axisNameWidget: Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            l.dimWarmth,
+                            style: theme.textTheme.labelMedium,
+                          ),
+                        ),
+                        sideTitles: const SideTitles(
+                          showTitles: true,
+                          interval: 50,
+                          reservedSize: 28,
                         ),
                       ),
-                      sideTitles: const SideTitles(
-                        showTitles: true,
-                        interval: 50,
-                        reservedSize: 28,
-                      ),
-                    ),
-                    leftTitles: AxisTitles(
-                      axisNameSize: 22,
-                      axisNameWidget: Text(
-                        l.dimDemandingness,
-                        style: theme.textTheme.labelMedium,
-                      ),
-                      sideTitles: const SideTitles(
-                        showTitles: true,
-                        interval: 50,
-                        reservedSize: 40,
+                      leftTitles: AxisTitles(
+                        axisNameSize: 22,
+                        axisNameWidget: Text(
+                          l.dimDemandingness,
+                          style: theme.textTheme.labelMedium,
+                        ),
+                        sideTitles: const SideTitles(
+                          showTitles: true,
+                          interval: 50,
+                          reservedSize: 40,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              // Quadrant names inside the plot area.
-              // shortcut: insets = axis name (22) + side titles reserved size.
-              Positioned.fill(
-                left: 62,
-                bottom: 50,
-                child: IgnorePointer(
-                  child: Stack(
-                    children: [
-                      corner(Alignment.topRight, ParentingStyle.authoritative),
-                      corner(Alignment.topLeft, ParentingStyle.authoritarian),
-                      corner(Alignment.bottomRight, ParentingStyle.permissive),
-                      corner(Alignment.bottomLeft, ParentingStyle.neglectful),
-                    ],
+                // Quadrant names inside the plot area.
+                // shortcut: insets = axis name (22) + side titles reserved size.
+                Positioned.fill(
+                  left: 62,
+                  bottom: 50,
+                  child: IgnorePointer(
+                    child: Stack(
+                      children: [
+                        corner(
+                          Alignment.topRight,
+                          ParentingStyle.authoritative,
+                        ),
+                        corner(Alignment.topLeft, ParentingStyle.authoritarian),
+                        corner(
+                          Alignment.bottomRight,
+                          ParentingStyle.permissive,
+                        ),
+                        corner(Alignment.bottomLeft, ParentingStyle.neglectful),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
-    ),
     );
   }
 }
@@ -666,91 +670,91 @@ class _HistoryChart extends StatelessWidget {
                         ? Duration.zero
                         : const Duration(milliseconds: 220),
                     LineChartData(
-                    minX: 0,
-                    maxX: maxX,
-                    minY: 0,
-                    maxY: 100,
-                    lineTouchData: const LineTouchData(enabled: false),
-                    gridData: FlGridData(
-                      drawVerticalLine: false,
-                      horizontalInterval: 50,
-                      getDrawingHorizontalLine: (_) => FlLine(
-                        color: p.cardBorder,
-                        strokeWidth: 1,
-                        dashArray: const [4, 4],
-                      ),
-                    ),
-                    borderData: FlBorderData(show: false),
-                    titlesData: const FlTitlesData(
-                      topTitles: AxisTitles(),
-                      rightTitles: AxisTitles(),
-                      bottomTitles: AxisTitles(),
-                      leftTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          interval: 50,
-                          reservedSize: 36,
+                      minX: 0,
+                      maxX: maxX,
+                      minY: 0,
+                      maxY: 100,
+                      lineTouchData: const LineTouchData(enabled: false),
+                      gridData: FlGridData(
+                        drawVerticalLine: false,
+                        horizontalInterval: 50,
+                        getDrawingHorizontalLine: (_) => FlLine(
+                          color: p.cardBorder,
+                          strokeWidth: 1,
+                          dashArray: const [4, 4],
                         ),
                       ),
-                    ),
-                    extraLinesData: ExtraLinesData(
-                      verticalLines: [
-                        for (final a in versionStarts)
-                          VerticalLine(
-                            x: x(a),
-                            dashArray: const [4, 4],
-                            color: theme.colorScheme.outline,
-                            label: VerticalLineLabel(
+                      borderData: FlBorderData(show: false),
+                      titlesData: const FlTitlesData(
+                        topTitles: AxisTitles(),
+                        rightTitles: AxisTitles(),
+                        bottomTitles: AxisTitles(),
+                        leftTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            interval: 50,
+                            reservedSize: 36,
+                          ),
+                        ),
+                      ),
+                      extraLinesData: ExtraLinesData(
+                        verticalLines: [
+                          for (final a in versionStarts)
+                            VerticalLine(
+                              x: x(a),
+                              dashArray: const [4, 4],
+                              color: theme.colorScheme.outline,
+                              label: VerticalLineLabel(
+                                show: true,
+                                labelResolver: (_) =>
+                                    l.historyVersion(a.majorVersion),
+                              ),
+                            ),
+                        ],
+                      ),
+                      lineBarsData: [
+                        for (final (s, pts) in lines)
+                          LineChartBarData(
+                            spots: [
+                              for (final a in pts)
+                                FlSpot(x(a), value(a).toDouble()),
+                            ],
+                            color: s.color,
+                            barWidth: s.isSelf ? 2.8 : 2.3,
+                            dashArray: s.isSelf ? null : const [6, 3],
+                            isCurved: true,
+                            curveSmoothness: 0.25,
+                            preventCurveOverShooting: true,
+                            belowBarData: BarAreaData(
                               show: true,
-                              labelResolver: (_) =>
-                                  l.historyVersion(a.majorVersion),
+                              color: s.color.withValues(alpha: 0.08),
+                            ),
+                            dotData: FlDotData(
+                              getDotPainter: (spot, percent, bar, index) =>
+                                  s.isSelf
+                                  ? FlDotSquarePainter(
+                                      size: 7,
+                                      color: s.color,
+                                      strokeWidth: 1.5,
+                                      strokeColor: p.cardSurface,
+                                    )
+                                  : FlDotCirclePainter(
+                                      radius: 3.5,
+                                      color: s.color,
+                                      strokeWidth: 1.5,
+                                      strokeColor: p.cardSurface,
+                                    ),
                             ),
                           ),
                       ],
                     ),
-                    lineBarsData: [
-                      for (final (s, pts) in lines)
-                        LineChartBarData(
-                          spots: [
-                            for (final a in pts)
-                              FlSpot(x(a), value(a).toDouble()),
-                          ],
-                          color: s.color,
-                          barWidth: s.isSelf ? 2.8 : 2.3,
-                          dashArray: s.isSelf ? null : const [6, 3],
-                          isCurved: true,
-                          curveSmoothness: 0.25,
-                          preventCurveOverShooting: true,
-                          belowBarData: BarAreaData(
-                            show: true,
-                            color: s.color.withValues(alpha: 0.08),
-                          ),
-                          dotData: FlDotData(
-                            getDotPainter: (spot, percent, bar, index) =>
-                                s.isSelf
-                                ? FlDotSquarePainter(
-                                    size: 7,
-                                    color: s.color,
-                                    strokeWidth: 1.5,
-                                    strokeColor: p.cardSurface,
-                                  )
-                                : FlDotCirclePainter(
-                                    radius: 3.5,
-                                    color: s.color,
-                                    strokeWidth: 1.5,
-                                    strokeColor: p.cardSurface,
-                                  ),
-                          ),
-                        ),
-                    ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
-    ),
     );
   }
 }

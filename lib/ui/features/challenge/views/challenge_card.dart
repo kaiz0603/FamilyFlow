@@ -55,19 +55,14 @@ class ChallengeCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
-            Text(
-              c.title,
-              style: text.titleLarge?.copyWith(color: p.onHero),
-            ),
+            Text(c.title, style: text.titleLarge?.copyWith(color: p.onHero)),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.14),
-                ),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
               ),
               child: _Grid(challenge: c, today: vm.today, onHero: true),
             ),
@@ -118,11 +113,7 @@ class ChallengeCard extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.check_circle_rounded,
-                      size: 19,
-                      color: p.onHero,
-                    ),
+                    Icon(Icons.check_circle_rounded, size: 19, color: p.onHero),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
@@ -291,10 +282,13 @@ class _Grid extends StatelessWidget {
                       child: Text(
                         '${challenge.countFor(uid)}/${Challenge.length}',
                         textAlign: TextAlign.end,
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: headerColor,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(
+                              color: headerColor,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
                       ),
                     ),
                   ],
@@ -332,9 +326,7 @@ class _CheckDot extends StatelessWidget {
         ? fill
         : isToday
         ? (onHero ? p.heroGlow : scheme.primary)
-        : (onHero
-              ? Colors.white.withValues(alpha: 0.55)
-              : scheme.outline);
+        : (onHero ? Colors.white.withValues(alpha: 0.55) : scheme.outline);
 
     return AnimatedScale(
       scale: reduce ? 1.0 : (checked ? 1.0 : (isToday ? 1.04 : 0.96)),
@@ -367,9 +359,10 @@ class _CheckDot extends StatelessWidget {
         child: AnimatedSwitcher(
           duration: dur,
           transitionBuilder: (child, anim) => ScaleTransition(
-            scale: Tween(begin: 0.88, end: 1.0).animate(
-              CurvedAnimation(parent: anim, curve: AppMotion.easeOut),
-            ),
+            scale: Tween(
+              begin: 0.88,
+              end: 1.0,
+            ).animate(CurvedAnimation(parent: anim, curve: AppMotion.easeOut)),
             child: FadeTransition(opacity: anim, child: child),
           ),
           child: checked
@@ -421,9 +414,8 @@ class ActivityList extends StatelessWidget {
                     Expanded(
                       child: Text(
                         l.activityEmpty,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: scheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: scheme.onSurfaceVariant),
                       ),
                     ),
                   ],
