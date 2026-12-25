@@ -419,5 +419,41 @@
   "assistantAskAbout": "Ask the Assistant",
   "assistantThinking": "Thinking…",
   "retry": "Retry",
-  "delete": "Delete"
+  "delete": "Delete",
+  "talkDeckTitle": "Tonight's Talk Card",
+  "talkDeckEntryBody": "Draw a gentle question, seal your thought, and reveal together.",
+  "talkDeckEntryWaiting": "{count} sealed · Add yours to reveal",
+  "@talkDeckEntryWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkDeckEntryRevealed": "Revealed together · Tap to read",
+  "talkDeckTryCard": "Try a Talk Card",
+  "talkThemeAll": "All",
+  "talkThemeWarmth": "Warmth",
+  "talkThemeBoundaries": "Boundaries",
+  "talkThemeAppreciation": "Appreciation",
+  "talkThemeDreams": "Curiosity",
+  "talkFlipToTips": "Flip for tips",
+  "talkFlipToPrompt": "Back to question",
+  "talkParentTipLabel": "Listening tip for parents",
+  "talkChildStarterLabel": "Sentence starter (tap to use)",
+  "talkAnswerHint": "Write a short, honest thought…",
+  "talkSealAnswer": "Seal my thought",
+  "talkSealedTitle": "Your thought is sealed",
+  "talkSealedWaiting": "Waiting for one more family member to answer so you can reveal together.",
+  "talkOthersWaiting": "{count, plural, =1{1 family member has already sealed an answer—add yours to reveal!} other{{count} family members have already sealed answers—add yours to reveal!}}",
+  "@talkOthersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkRevealedTitle": "Revealed together",
+  "talkDrawAnother": "Draw another card",
+  "talkNoFamily": "Join or create a family to share Talk Cards together."
 }

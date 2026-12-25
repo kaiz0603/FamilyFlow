@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../ui/core/shell_scaffold.dart';
 import '../domain/models/assessment.dart';
+import '../domain/models/talk_deck.dart';
 import '../ui/core/splash_screen.dart';
 import '../ui/features/advice/view_models/advice_view_model.dart';
 import '../ui/features/advice/views/advice_screen.dart';
@@ -25,6 +26,8 @@ import '../ui/features/onboarding/views/sign_up_screen.dart';
 import '../ui/features/onboarding/views/welcome_screen.dart';
 import '../ui/features/settings/view_models/settings_view_model.dart';
 import '../ui/features/settings/views/settings_screen.dart';
+import '../ui/features/talk_deck/view_models/talk_deck_view_model.dart';
+import '../ui/features/talk_deck/views/talk_deck_screen.dart';
 import 'session.dart';
 
 abstract final class Routes {
@@ -39,6 +42,9 @@ abstract final class Routes {
   static const settings = '/settings';
   static String assistant([int? focus]) =>
       focus == null ? '/assistant' : '/assistant?focus=$focus';
+
+  static String talkDeck([TalkTheme? theme]) =>
+      theme == null ? '/talk-deck' : '/talk-deck?theme=${theme.name}';
 
   /// `/assessment/<subjectParentId>?name=<display name>`
   static String assessment(String subjectParentId, String name) =>
@@ -147,6 +153,19 @@ GoRouter createRouter(Session session) => GoRouter(
       ),
     ),
     GoRoute(
+      path: '/talk-deck',
+      builder: (context, state) => ChangeNotifierProvider(
+        create: (c) => TalkDeckViewModel(
+          session: c.read(),
+          families: c.read(),
+          content: c.read(),
+          talks: c.read(),
+          initialTheme: TalkTheme.fromName(state.uri.queryParameters['theme']),
+        ),
+        child: const TalkDeckScreen(),
+      ),
+    ),
+    GoRoute(
       path: '/challenge/start',
       builder: (context, state) => ChangeNotifierProvider(
         create: (c) => ChallengeViewModel(
@@ -181,6 +200,14 @@ GoRouter createRouter(Session session) => GoRouter(
                       session: c.read(),
                       families: c.read(),
                       challenges: c.read(),
+                    ),
+                  ),
+                  ChangeNotifierProvider(
+                    create: (c) => TalkDeckViewModel(
+                      session: c.read(),
+                      families: c.read(),
+                      content: c.read(),
+                      talks: c.read(),
                     ),
                   ),
                 ],

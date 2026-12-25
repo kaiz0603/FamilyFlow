@@ -14,6 +14,7 @@ import '../data/repositories/content_repository.dart';
 import '../data/repositories/family_repository.dart';
 import '../data/repositories/profile_repository.dart';
 import '../data/repositories/reminder_repository.dart';
+import '../data/repositories/talk_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/core/theme.dart';
 import 'reminder_sync.dart';
@@ -31,6 +32,7 @@ class FamilyFlowApp extends StatefulWidget {
     required this.content,
     required this.reminders,
     required this.assistant,
+    required this.talks,
     this.locale,
   });
 
@@ -42,6 +44,7 @@ class FamilyFlowApp extends StatefulWidget {
   final ContentRepository content;
   final ReminderRepository reminders;
   final AssistantRepository assistant;
+  final TalkRepository talks;
 
   /// Forces a locale (tests). Otherwise: the profile's language, else the device's.
   final Locale? locale;
@@ -95,6 +98,7 @@ class _FamilyFlowAppState extends State<FamilyFlowApp> {
         Provider.value(value: widget.content),
         Provider.value(value: widget.reminders),
         Provider.value(value: widget.assistant),
+        Provider.value(value: widget.talks),
         Provider.value(value: _reminderSync),
         ChangeNotifierProvider.value(value: _session),
       ],

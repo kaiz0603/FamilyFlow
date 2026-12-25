@@ -11,6 +11,7 @@ import 'package:familyflow/data/repositories/content_repository.dart';
 import 'package:familyflow/data/repositories/family_repository.dart';
 import 'package:familyflow/data/repositories/profile_repository.dart';
 import 'package:familyflow/data/repositories/reminder_repository.dart';
+import 'package:familyflow/data/repositories/talk_repository.dart';
 import 'package:familyflow/data/services/google_auth_service.dart';
 import 'package:familyflow/data/services/notification_service.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -150,6 +151,7 @@ class TestApp {
     content: ContentRepository(),
     reminders: ReminderRepository(notifications),
     assistant: AssistantRepository(assistant),
+    talks: TalkRepository(db),
     locale: locale,
   );
 }
