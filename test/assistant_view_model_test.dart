@@ -128,10 +128,15 @@ void main() {
   });
 
   test('an empty reply is an error, not an answer', () async {
+    final reports = <String>[];
+    final original = reportError;
+    reportError = (label, _) => reports.add(label);
+    addTearDown(() => reportError = original);
     service.chunks = [];
     final vm = await vmFor('mom');
     await vm.send('hi');
     expect(vm.error, AppError.unknown);
+    expect(reports, ['assistant/empty-reply']);
     expect(vm.messages.single.fromUser, isTrue);
     expect(await repo.load('mom'), isEmpty);
   });

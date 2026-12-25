@@ -18,6 +18,7 @@ import 'data/repositories/profile_repository.dart';
 import 'data/repositories/reminder_repository.dart';
 import 'data/services/assistant_service.dart';
 import 'data/services/notification_service.dart';
+import 'utils/result.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +33,7 @@ Future<void> main() async {
       FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
       return true;
     };
+    reportError = FirebaseCrashlytics.instance.recordError;
   }
   if (Env.current == Env.dev && Env.useEmulator) {
     // The Android emulator reaches the host machine at 10.0.2.2.

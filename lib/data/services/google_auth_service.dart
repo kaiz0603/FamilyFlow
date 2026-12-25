@@ -1,6 +1,6 @@
 import 'package:google_sign_in/google_sign_in.dart';
 
-/// The Google account picker. The only google_sign_in import; tests fake it.
+/// The Google account picker. The only google_sign_in caller; tests fake it.
 class GoogleAuthService {
   Future<void>? _init;
 

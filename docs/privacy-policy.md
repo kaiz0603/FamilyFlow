@@ -4,7 +4,7 @@ title: FamilyFlow Privacy Policy
 
 # FamilyFlow Privacy Policy
 
-[中文](privacy-policy-zh.html) · Last updated: 6 December 2026
+[中文](privacy-policy-zh.html) · Last updated: 22 December 2026
 
 FamilyFlow is a free app for parents and for children aged 13 and over. It has no ads. We do not sell your data, and we share it only as described below.
 
@@ -15,7 +15,7 @@ FamilyFlow is a free app for parents and for children aged 13 and over. It has n
 - Your questionnaire answers. Only you can see them.
 - Your scores and parenting style. Members of your family can see them.
 - Family challenges, daily check-ins and the family activity list.
-- Crash reports from release builds: the error, device model, Android version and app version. They contain no names, emails or answers.
+- Crash and error reports from release builds: the error, device model, Android version and app version. They contain no names, emails or answers.
 
 On your phone only: your reminder settings, an unfinished questionnaire and your Assistant conversation.
 
@@ -41,7 +41,7 @@ In Google Firebase (Authentication, Cloud Firestore and Crashlytics), operated b
 - Family data: until you leave the family. When the last parent leaves, the whole family is deleted.
 - Everything else: until you delete your account.
 - Activity entries: until the family is deleted.
-- Crash reports: 90 days.
+- Crash and error reports: 90 days.
 
 ## Your choices
 You can delete your account and all your data inside the app at any time: Settings → Delete account. You can leave a family at any time: Settings → Leave family.

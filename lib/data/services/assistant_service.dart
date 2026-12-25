@@ -58,7 +58,10 @@ class WorkerAssistantService implements AssistantService {
       throw const AppException(AppError.network);
     }
     if (res.statusCode != 200) {
-      throw AppException(assistantErrorFor(res.statusCode));
+      throw AppException(
+        assistantErrorFor(res.statusCode),
+        'assistant/${res.statusCode}',
+      );
     }
     try {
       final lines = res.stream
@@ -72,7 +75,7 @@ class WorkerAssistantService implements AssistantService {
     } on AppException {
       rethrow;
     } on FormatException {
-      throw const AppException(AppError.unknown);
+      throw const AppException(AppError.unknown, 'assistant/bad-chunk');
     } catch (_) {
       throw const AppException(AppError.network);
     }
