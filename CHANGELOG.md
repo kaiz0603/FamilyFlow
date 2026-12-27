@@ -2,6 +2,16 @@
 
 Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up by one with every release.
 
+## 1.2.0 — 2026-12-27
+
+- UI/UX redesign: warm botanical-teal and porcelain palette (light & dark modes), ambient backdrops, smooth motion respecting reduced-motion settings, and 200% text-scale accessibility polish across all screens.
+- Talk Deck: bilingual family conversation cards across four themes (Warmth, Boundaries, Appreciation, Curiosity) with sealed answers that reveal together once a second family member replies, plus parent listening tips and child sentence starters.
+- AI Coach Cards & Say It Better: structured before/after phrasing rehearsal cards and inline 7-day Family Challenge suggestions directly inside the Assistant chat.
+- Daily Mood Weather: one-tap daily weather check-ins with optional support needs, short notes, gentle empathy prompts on rough days, and a 7-day household forecast grid.
+- Weekly Family Wrapped: a 4-slide interactive weekly review summarizing challenge check-ins, perception alignment highlights, longitudinal trends, and a privacy-safe shareable summary.
+- Sample Family Sandbox: an interactive zero-account and no-family preview mode with Parent/Teen perspective switching across Home, Compare, Advice, and Weekly Wrapped.
+- Crashlytics: report unknown errors to Crashlytics in release builds for faster diagnostics.
+
 ## 1.1.0 — 2026-12-07
 
 - Assistant (users 18 and over): a private chat that helps a parent or an adult child see the other side and find the words, using the family's Compare results. Powered by Google Gemini (free tier) through FamilyFlow's relay on Cloudflare, so it works on every install without App Check; conversations stay on the phone and are cleared on sign-out.
