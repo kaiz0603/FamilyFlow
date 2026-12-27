@@ -1322,6 +1322,108 @@ abstract class AppLocalizations {
   /// **'Thinking…'**
   String get assistantThinking;
 
+  /// No description provided for @assistantQuickSayItBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better'**
+  String get assistantQuickSayItBetter;
+
+  /// No description provided for @assistantQuickChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day challenge'**
+  String get assistantQuickChallenge;
+
+  /// No description provided for @assistantQuickPerspective.
+  ///
+  /// In en, this message translates to:
+  /// **'See their side'**
+  String get assistantQuickPerspective;
+
+  /// No description provided for @assistantQuickChallengePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest one small 7-day Family Challenge we can try together this week.'**
+  String get assistantQuickChallengePrompt;
+
+  /// No description provided for @assistantQuickPerspectivePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me understand how the other person may be feeling right now.'**
+  String get assistantQuickPerspectivePrompt;
+
+  /// No description provided for @assistantSayItBetterBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better · Draft what you want to say'**
+  String get assistantSayItBetterBanner;
+
+  /// No description provided for @assistantSayItBetterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Why are you still on your phone?!'**
+  String get assistantSayItBetterHint;
+
+  /// No description provided for @assistantSayItBetterExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Say It Better mode'**
+  String get assistantSayItBetterExit;
+
+  /// No description provided for @assistantCardSayItBetterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better'**
+  String get assistantCardSayItBetterTitle;
+
+  /// No description provided for @assistantCardBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get assistantCardBefore;
+
+  /// No description provided for @assistantCardAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Try saying'**
+  String get assistantCardAfter;
+
+  /// No description provided for @assistantCardPerspective.
+  ///
+  /// In en, this message translates to:
+  /// **'How they may hear it'**
+  String get assistantCardPerspective;
+
+  /// No description provided for @assistantCardCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get assistantCardCopy;
+
+  /// No description provided for @assistantCardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get assistantCardCopied;
+
+  /// No description provided for @assistantCardChallengePill.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day Challenge'**
+  String get assistantCardChallengePill;
+
+  /// No description provided for @assistantCardChallengeSoloHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this for 7 days on your own, or join a Family to check in together.'**
+  String get assistantCardChallengeSoloHint;
+
+  /// No description provided for @assistantCraftingCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaping a suggestion card…'**
+  String get assistantCraftingCard;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
@@ -1333,6 +1435,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @talkDeckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s Talk Card'**
+  String get talkDeckTitle;
+
+  /// No description provided for @talkDeckEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a gentle question, seal your thought, and reveal together.'**
+  String get talkDeckEntryBody;
+
+  /// No description provided for @talkDeckEntryWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sealed · Add yours to reveal'**
+  String talkDeckEntryWaiting(int count);
+
+  /// No description provided for @talkDeckEntryRevealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed together · Tap to read'**
+  String get talkDeckEntryRevealed;
+
+  /// No description provided for @talkDeckTryCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a Talk Card'**
+  String get talkDeckTryCard;
+
+  /// No description provided for @talkThemeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get talkThemeAll;
+
+  /// No description provided for @talkThemeWarmth.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth'**
+  String get talkThemeWarmth;
+
+  /// No description provided for @talkThemeBoundaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Boundaries'**
+  String get talkThemeBoundaries;
+
+  /// No description provided for @talkThemeAppreciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Appreciation'**
+  String get talkThemeAppreciation;
+
+  /// No description provided for @talkThemeDreams.
+  ///
+  /// In en, this message translates to:
+  /// **'Curiosity'**
+  String get talkThemeDreams;
+
+  /// No description provided for @talkFlipToTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip for tips'**
+  String get talkFlipToTips;
+
+  /// No description provided for @talkFlipToPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to question'**
+  String get talkFlipToPrompt;
+
+  /// No description provided for @talkParentTipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening tip for parents'**
+  String get talkParentTipLabel;
+
+  /// No description provided for @talkChildStarterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence starter (tap to use)'**
+  String get talkChildStarterLabel;
+
+  /// No description provided for @talkAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short, honest thought…'**
+  String get talkAnswerHint;
+
+  /// No description provided for @talkSealAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal my thought'**
+  String get talkSealAnswer;
+
+  /// No description provided for @talkSealedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your thought is sealed'**
+  String get talkSealedTitle;
+
+  /// No description provided for @talkSealedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for one more family member to answer so you can reveal together.'**
+  String get talkSealedWaiting;
+
+  /// No description provided for @talkOthersWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 family member has already sealed an answer—add yours to reveal!} other{{count} family members have already sealed answers—add yours to reveal!}}'**
+  String talkOthersWaiting(int count);
+
+  /// No description provided for @talkRevealedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed together'**
+  String get talkRevealedTitle;
+
+  /// No description provided for @talkDrawAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw another card'**
+  String get talkDrawAnother;
+
+  /// No description provided for @talkNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family to share Talk Cards together.'**
+  String get talkNoFamily;
 
   /// No description provided for @moodWeatherTitle.
   ///

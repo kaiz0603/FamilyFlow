@@ -418,8 +418,61 @@
   "assistantEntryBody": "A private chat that helps you see the other side and find the words.",
   "assistantAskAbout": "Ask the Assistant",
   "assistantThinking": "Thinking…",
+  "assistantQuickSayItBetter": "Say It Better",
+  "assistantQuickChallenge": "7-day challenge",
+  "assistantQuickPerspective": "See their side",
+  "assistantQuickChallengePrompt": "Suggest one small 7-day Family Challenge we can try together this week.",
+  "assistantQuickPerspectivePrompt": "Help me understand how the other person may be feeling right now.",
+  "assistantSayItBetterBanner": "Say It Better · Draft what you want to say",
+  "assistantSayItBetterHint": "e.g. Why are you still on your phone?!",
+  "assistantSayItBetterExit": "Exit Say It Better mode",
+  "assistantCardSayItBetterTitle": "Say It Better",
+  "assistantCardBefore": "Before",
+  "assistantCardAfter": "Try saying",
+  "assistantCardPerspective": "How they may hear it",
+  "assistantCardCopy": "Copy",
+  "assistantCardCopied": "Copied",
+  "assistantCardChallengePill": "7-Day Challenge",
+  "assistantCardChallengeSoloHint": "Try this for 7 days on your own, or join a Family to check in together.",
+  "assistantCraftingCard": "Shaping a suggestion card…",
   "retry": "Retry",
   "delete": "Delete",
+  "talkDeckTitle": "Tonight's Talk Card",
+  "talkDeckEntryBody": "Draw a gentle question, seal your thought, and reveal together.",
+  "talkDeckEntryWaiting": "{count} sealed · Add yours to reveal",
+  "@talkDeckEntryWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkDeckEntryRevealed": "Revealed together · Tap to read",
+  "talkDeckTryCard": "Try a Talk Card",
+  "talkThemeAll": "All",
+  "talkThemeWarmth": "Warmth",
+  "talkThemeBoundaries": "Boundaries",
+  "talkThemeAppreciation": "Appreciation",
+  "talkThemeDreams": "Curiosity",
+  "talkFlipToTips": "Flip for tips",
+  "talkFlipToPrompt": "Back to question",
+  "talkParentTipLabel": "Listening tip for parents",
+  "talkChildStarterLabel": "Sentence starter (tap to use)",
+  "talkAnswerHint": "Write a short, honest thought…",
+  "talkSealAnswer": "Seal my thought",
+  "talkSealedTitle": "Your thought is sealed",
+  "talkSealedWaiting": "Waiting for one more family member to answer so you can reveal together.",
+  "talkOthersWaiting": "{count, plural, =1{1 family member has already sealed an answer—add yours to reveal!} other{{count} family members have already sealed answers—add yours to reveal!}}",
+  "@talkOthersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkRevealedTitle": "Revealed together",
+  "talkDrawAnother": "Draw another card",
+  "talkNoFamily": "Join or create a family to share Talk Cards together.",
   "moodWeatherTitle": "Today's mood weather",
   "moodWeatherHomePrompt": "How does your sky feel today? Tap to share.",
   "moodWeatherCheckedCount": "{checked} of {total} checked in today",

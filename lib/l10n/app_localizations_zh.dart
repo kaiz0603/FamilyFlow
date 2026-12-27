@@ -688,10 +688,132 @@ class AppLocalizationsZh extends AppLocalizations {
   String get assistantThinking => '思考中…';
 
   @override
+  String get assistantQuickSayItBetter => '开口前预演';
+
+  @override
+  String get assistantQuickChallenge => '推荐本周挑战';
+
+  @override
+  String get assistantQuickPerspective => '换位理解对方';
+
+  @override
+  String get assistantQuickChallengePrompt =>
+      '结合我们家的情况，帮我推荐一个这周可以一起试的 7 天亲子挑战。';
+
+  @override
+  String get assistantQuickPerspectivePrompt => '帮我换位想想，对方现在可能是什么感受、在担心什么？';
+
+  @override
+  String get assistantSayItBetterBanner => '开口前预演 · 写下你本来想说的话';
+
+  @override
+  String get assistantSayItBetterHint => '例如：你怎么又一直在玩手机！';
+
+  @override
+  String get assistantSayItBetterExit => '退出开口前预演';
+
+  @override
+  String get assistantCardSayItBetterTitle => '开口前预演';
+
+  @override
+  String get assistantCardBefore => '原来的说法';
+
+  @override
+  String get assistantCardAfter => '可以这样说';
+
+  @override
+  String get assistantCardPerspective => '对方可能会这样感受';
+
+  @override
+  String get assistantCardCopy => '复制';
+
+  @override
+  String get assistantCardCopied => '已复制';
+
+  @override
+  String get assistantCardChallengePill => '7 天亲子挑战';
+
+  @override
+  String get assistantCardChallengeSoloHint => '可以先自己试着坚持 7 天，加入家庭后还能一起打卡。';
+
+  @override
+  String get assistantCraftingCard => '正在整理建议卡片…';
+
+  @override
   String get retry => '重试';
 
   @override
   String get delete => '删除';
+
+  @override
+  String get talkDeckTitle => '今晚聊一句';
+
+  @override
+  String get talkDeckEntryBody => '抽一张温和的破冰卡，各自写下想法，双向同时揭晓。';
+
+  @override
+  String talkDeckEntryWaiting(int count) {
+    return '已有 $count 人写好 · 写下你的想法一起揭晓';
+  }
+
+  @override
+  String get talkDeckEntryRevealed => '已双向揭晓 · 点击看看大家的想法';
+
+  @override
+  String get talkDeckTryCard => '抽一张破冰卡';
+
+  @override
+  String get talkThemeAll => '全部';
+
+  @override
+  String get talkThemeWarmth => '温暖倾听';
+
+  @override
+  String get talkThemeBoundaries => '边界商量';
+
+  @override
+  String get talkThemeAppreciation => '看见欣赏';
+
+  @override
+  String get talkThemeDreams => '轻松好奇';
+
+  @override
+  String get talkFlipToTips => '翻转看沟通小贴士';
+
+  @override
+  String get talkFlipToPrompt => '翻回问题正面';
+
+  @override
+  String get talkParentTipLabel => '给家长的倾听小贴士';
+
+  @override
+  String get talkChildStarterLabel => '温和开头句式（点击填入）';
+
+  @override
+  String get talkAnswerHint => '写一句简短真实的想法……';
+
+  @override
+  String get talkSealAnswer => '封存我的想法';
+
+  @override
+  String get talkSealedTitle => '你的想法已封存';
+
+  @override
+  String get talkSealedWaiting => '再等一位家人写完，就能同时揭晓彼此的回答。';
+
+  @override
+  String talkOthersWaiting(int count) {
+    return '已有 $count 位家人封存了回答，写下你的想法即可一起揭晓！';
+  }
+
+  @override
+  String get talkRevealedTitle => '双向揭晓时刻';
+
+  @override
+  String get talkDrawAnother => '换一张话题卡';
+
+  @override
+  String get talkNoFamily => '加入或创建家庭后，就能和家人一起玩破冰卡。';
 
   @override
   String get moodWeatherTitle => '今日情绪天气';

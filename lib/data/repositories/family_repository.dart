@@ -296,6 +296,7 @@ class FamilyRepository {
         'assessments',
         'challenges',
         'moodCheckIns',
+        'talkRounds',
       ])
         for (final d in (await _family(fid).collection(sub).get()).docs)
           d.reference,

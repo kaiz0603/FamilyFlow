@@ -733,10 +733,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistantThinking => 'Thinking…';
 
   @override
+  String get assistantQuickSayItBetter => 'Say It Better';
+
+  @override
+  String get assistantQuickChallenge => '7-day challenge';
+
+  @override
+  String get assistantQuickPerspective => 'See their side';
+
+  @override
+  String get assistantQuickChallengePrompt =>
+      'Suggest one small 7-day Family Challenge we can try together this week.';
+
+  @override
+  String get assistantQuickPerspectivePrompt =>
+      'Help me understand how the other person may be feeling right now.';
+
+  @override
+  String get assistantSayItBetterBanner =>
+      'Say It Better · Draft what you want to say';
+
+  @override
+  String get assistantSayItBetterHint =>
+      'e.g. Why are you still on your phone?!';
+
+  @override
+  String get assistantSayItBetterExit => 'Exit Say It Better mode';
+
+  @override
+  String get assistantCardSayItBetterTitle => 'Say It Better';
+
+  @override
+  String get assistantCardBefore => 'Before';
+
+  @override
+  String get assistantCardAfter => 'Try saying';
+
+  @override
+  String get assistantCardPerspective => 'How they may hear it';
+
+  @override
+  String get assistantCardCopy => 'Copy';
+
+  @override
+  String get assistantCardCopied => 'Copied';
+
+  @override
+  String get assistantCardChallengePill => '7-Day Challenge';
+
+  @override
+  String get assistantCardChallengeSoloHint =>
+      'Try this for 7 days on your own, or join a Family to check in together.';
+
+  @override
+  String get assistantCraftingCard => 'Shaping a suggestion card…';
+
+  @override
   String get retry => 'Retry';
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get talkDeckTitle => 'Tonight\'s Talk Card';
+
+  @override
+  String get talkDeckEntryBody =>
+      'Draw a gentle question, seal your thought, and reveal together.';
+
+  @override
+  String talkDeckEntryWaiting(int count) {
+    return '$count sealed · Add yours to reveal';
+  }
+
+  @override
+  String get talkDeckEntryRevealed => 'Revealed together · Tap to read';
+
+  @override
+  String get talkDeckTryCard => 'Try a Talk Card';
+
+  @override
+  String get talkThemeAll => 'All';
+
+  @override
+  String get talkThemeWarmth => 'Warmth';
+
+  @override
+  String get talkThemeBoundaries => 'Boundaries';
+
+  @override
+  String get talkThemeAppreciation => 'Appreciation';
+
+  @override
+  String get talkThemeDreams => 'Curiosity';
+
+  @override
+  String get talkFlipToTips => 'Flip for tips';
+
+  @override
+  String get talkFlipToPrompt => 'Back to question';
+
+  @override
+  String get talkParentTipLabel => 'Listening tip for parents';
+
+  @override
+  String get talkChildStarterLabel => 'Sentence starter (tap to use)';
+
+  @override
+  String get talkAnswerHint => 'Write a short, honest thought…';
+
+  @override
+  String get talkSealAnswer => 'Seal my thought';
+
+  @override
+  String get talkSealedTitle => 'Your thought is sealed';
+
+  @override
+  String get talkSealedWaiting =>
+      'Waiting for one more family member to answer so you can reveal together.';
+
+  @override
+  String talkOthersWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count family members have already sealed answers—add yours to reveal!',
+      one: '1 family member has already sealed an answer—add yours to reveal!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get talkRevealedTitle => 'Revealed together';
+
+  @override
+  String get talkDrawAnother => 'Draw another card';
+
+  @override
+  String get talkNoFamily =>
+      'Join or create a family to share Talk Cards together.';
 
   @override
   String get moodWeatherTitle => 'Today\'s mood weather';

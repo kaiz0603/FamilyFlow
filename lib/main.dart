@@ -17,6 +17,7 @@ import 'data/repositories/family_repository.dart';
 import 'data/repositories/mood_weather_repository.dart';
 import 'data/repositories/profile_repository.dart';
 import 'data/repositories/reminder_repository.dart';
+import 'data/repositories/talk_repository.dart';
 import 'data/services/assistant_service.dart';
 import 'data/services/notification_service.dart';
 import 'utils/result.dart';
@@ -56,6 +57,7 @@ Future<void> main() async {
       moods: MoodWeatherRepository(FirebaseFirestore.instance),
       content: ContentRepository(),
       reminders: ReminderRepository(LocalNotificationService()),
+      talks: TalkRepository(FirebaseFirestore.instance),
       assistant: AssistantRepository(
         WorkerAssistantService(
           // The emulators' demo project has no Worker.

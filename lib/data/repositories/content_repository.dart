@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../../domain/models/assessment.dart';
+import '../../domain/models/talk_deck.dart';
 
 /// The Items and Advice shipped in assets/content (docs/ASSESSMENT.md).
 /// Parsed once per language and kept in memory.
@@ -12,6 +13,7 @@ class ContentRepository {
   final AssetBundle _bundle;
   final _assessments = <String, Future<AssessmentContent>>{};
   final _advice = <String, Future<AdviceLibrary>>{};
+  final _talkDecks = <String, Future<TalkDeck>>{};
 
   static String _lang(String locale) => locale == 'zh' ? 'zh' : 'en';
 
@@ -27,6 +29,13 @@ class ContentRepository {
     _lang(locale),
     () async => AdviceLibrary.fromJson(
       await _json('assets/content/advice.${_lang(locale)}.json'),
+    ),
+  );
+
+  Future<TalkDeck> talkDeck(String locale) => _talkDecks.putIfAbsent(
+    _lang(locale),
+    () async => TalkDeck.fromJson(
+      await _json('assets/content/talk_deck.${_lang(locale)}.json'),
     ),
   );
 

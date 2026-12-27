@@ -8,6 +8,7 @@ import '../../../../domain/assessment/compare.dart';
 import '../../../../domain/assessment/scoring.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../domain/models/family.dart';
+import '../../../../domain/models/talk_deck.dart';
 import '../../../../domain/models/user_profile.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/assessment_labels.dart';
@@ -195,6 +196,21 @@ class _ParentCard extends StatelessWidget {
           if (self != null && c.views.isNotEmpty) ...[
             const SizedBox(height: 14),
             for (final v in c.views) ..._gapLines(context, l, self, v),
+            const SizedBox(height: 6),
+            FilledButton.tonalIcon(
+              style: FilledButton.styleFrom(
+                backgroundColor: p.lavenderSoft,
+                foregroundColor: p.onLavenderSoft,
+              ),
+              icon: const Icon(Icons.style_outlined, size: 19),
+              label: Text(l.talkDeckTryCard),
+              onPressed: () {
+                final recommended = recommendedThemeForGap(
+                  gap(self, c.views.first.view),
+                );
+                context.push(Routes.talkDeck(recommended));
+              },
+            ),
           ],
           if (assistantAllowed(vm.me!.birthYear))
             for (final (focus, name)
