@@ -1,0 +1,117 @@
+{
+  "contentVersion": "1.0",
+  "cards": [
+    {
+      "id": "w1",
+      "theme": "warmth",
+      "prompt": "When this week did you feel genuinely listened to by each other?",
+      "parentTip": "Reflect back one detail you heard before adding your own view.",
+      "childStarter": "I felt really heard this week when..."
+    },
+    {
+      "id": "w2",
+      "theme": "warmth",
+      "prompt": "When you have had a rough day, do you prefer advice, a quiet hug, or space first?",
+      "parentTip": "Ask 'Do you want help solving it or just a listener?' before jumping in.",
+      "childStarter": "After a rough day, what helps me most is..."
+    },
+    {
+      "id": "w3",
+      "theme": "warmth",
+      "prompt": "What is one small sign that tells you someone in this family cares about you?",
+      "parentTip": "Notice if your way of showing care differs from how your teen feels cared for.",
+      "childStarter": "I really feel cared about when you..."
+    },
+    {
+      "id": "w4",
+      "theme": "warmth",
+      "prompt": "Is there a topic you wish felt easier to bring up at home without anyone getting tense?",
+      "parentTip": "Thank them for naming it—staying calm right now builds trust for next time.",
+      "childStarter": "One topic I wish felt easier to talk about is..."
+    },
+    {
+      "id": "b1",
+      "theme": "boundaries",
+      "prompt": "Which family rule makes sense to you, and which one feels ready for a fresh conversation?",
+      "parentTip": "Share the 'why' behind a rule, and stay curious about one fair tweak.",
+      "childStarter": "A rule I understand is..., and one I'd love to revisit is..."
+    },
+    {
+      "id": "b2",
+      "theme": "boundaries",
+      "prompt": "How can we remind each other about agreed routines without it sounding like nagging?",
+      "parentTip": "Co-designing a neutral cue (a timer, a code word) removes power struggles.",
+      "childStarter": "A reminder works much better for me when..."
+    },
+    {
+      "id": "b3",
+      "theme": "boundaries",
+      "prompt": "Where could our family offer a little more trust—and what agreement would help everyone feel safe?",
+      "parentTip": "Try a one-week trial of extra freedom paired with one clear check-in.",
+      "childStarter": "I'd love more trust around..., and I'm willing to..."
+    },
+    {
+      "id": "b4",
+      "theme": "boundaries",
+      "prompt": "When we disagree about screens or bedtime, what feels most unfair from your side?",
+      "parentTip": "Validate the feeling first; you can acknowledge frustration while keeping a boundary.",
+      "childStarter": "What feels hardest from my side is..."
+    },
+    {
+      "id": "a1",
+      "theme": "appreciation",
+      "prompt": "What is one small thing someone in our family did recently that made your day easier?",
+      "parentTip": "Specific praise ('thanks for clearing the table') lands deeper than general praise.",
+      "childStarter": "Something you did recently that I appreciated was..."
+    },
+    {
+      "id": "a2",
+      "theme": "appreciation",
+      "prompt": "What is one strength or quality you admire in each other?",
+      "parentTip": "Highlight effort, kindness, or curiosity—not only grades or results.",
+      "childStarter": "One thing I admire about you is..."
+    },
+    {
+      "id": "a3",
+      "theme": "appreciation",
+      "prompt": "What is a recent family moment that made you smile, even for a second?",
+      "parentTip": "Small shared laughs build emotional reserves for tougher conversations.",
+      "childStarter": "A recent moment at home that made me smile was..."
+    },
+    {
+      "id": "a4",
+      "theme": "appreciation",
+      "prompt": "What is one way we have grown better at handling disagreements compared to last year?",
+      "parentTip": "Naming progress reminds both sides that change is possible and already happening.",
+      "childStarter": "I think we've gotten better at..."
+    },
+    {
+      "id": "d1",
+      "theme": "dreams",
+      "prompt": "If our family had one completely unscheduled Saturday together, what would you pick?",
+      "parentTip": "Let your teen's pick lead the plan occasionally without turning it into a chore.",
+      "childStarter": "My ideal free Saturday together would include..."
+    },
+    {
+      "id": "d2",
+      "theme": "dreams",
+      "prompt": "What is something you have been curious about or excited to learn lately?",
+      "parentTip": "Ask follow-up questions like a friend—no quizzes, no turning hobbies into resumes.",
+      "childStarter": "Lately I've been really into..."
+    },
+    {
+      "id": "d3",
+      "theme": "dreams",
+      "prompt": "If you could invent one fun new weekly tradition for our family, what would it be?",
+      "parentTip": "Tiny 15-minute rituals (Friday snacks, a walk) stick better than grand plans.",
+      "childStarter": "A fun weekly tradition I'd love to try is..."
+    },
+    {
+      "id": "d4",
+      "theme": "dreams",
+      "prompt": "What is one song, show, or creator you think the other person would secretly enjoy?",
+      "parentTip": "Give their recommendation an honest 10 minutes—sharing taste opens doors.",
+      "childStarter": "I think you might actually enjoy..."
+    }
+  ]
+}

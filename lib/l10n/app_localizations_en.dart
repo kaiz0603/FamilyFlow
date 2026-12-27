@@ -733,10 +733,274 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistantThinking => 'Thinking…';
 
   @override
+  String get assistantQuickSayItBetter => 'Say It Better';
+
+  @override
+  String get assistantQuickChallenge => '7-day challenge';
+
+  @override
+  String get assistantQuickPerspective => 'See their side';
+
+  @override
+  String get assistantQuickChallengePrompt =>
+      'Suggest one small 7-day Family Challenge we can try together this week.';
+
+  @override
+  String get assistantQuickPerspectivePrompt =>
+      'Help me understand how the other person may be feeling right now.';
+
+  @override
+  String get assistantSayItBetterBanner =>
+      'Say It Better · Draft what you want to say';
+
+  @override
+  String get assistantSayItBetterHint =>
+      'e.g. Why are you still on your phone?!';
+
+  @override
+  String get assistantSayItBetterExit => 'Exit Say It Better mode';
+
+  @override
+  String get assistantCardSayItBetterTitle => 'Say It Better';
+
+  @override
+  String get assistantCardBefore => 'Before';
+
+  @override
+  String get assistantCardAfter => 'Try saying';
+
+  @override
+  String get assistantCardPerspective => 'How they may hear it';
+
+  @override
+  String get assistantCardCopy => 'Copy';
+
+  @override
+  String get assistantCardCopied => 'Copied';
+
+  @override
+  String get assistantCardChallengePill => '7-Day Challenge';
+
+  @override
+  String get assistantCardChallengeSoloHint =>
+      'Try this for 7 days on your own, or join a Family to check in together.';
+
+  @override
+  String get assistantCraftingCard => 'Shaping a suggestion card…';
+
+  @override
   String get retry => 'Retry';
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get talkDeckTitle => 'Tonight\'s Talk Card';
+
+  @override
+  String get talkDeckEntryBody =>
+      'Draw a gentle question, seal your thought, and reveal together.';
+
+  @override
+  String talkDeckEntryWaiting(int count) {
+    return '$count sealed · Add yours to reveal';
+  }
+
+  @override
+  String get talkDeckEntryRevealed => 'Revealed together · Tap to read';
+
+  @override
+  String get talkDeckTryCard => 'Try a Talk Card';
+
+  @override
+  String get talkThemeAll => 'All';
+
+  @override
+  String get talkThemeWarmth => 'Warmth';
+
+  @override
+  String get talkThemeBoundaries => 'Boundaries';
+
+  @override
+  String get talkThemeAppreciation => 'Appreciation';
+
+  @override
+  String get talkThemeDreams => 'Curiosity';
+
+  @override
+  String get talkFlipToTips => 'Flip for tips';
+
+  @override
+  String get talkFlipToPrompt => 'Back to question';
+
+  @override
+  String get talkParentTipLabel => 'Listening tip for parents';
+
+  @override
+  String get talkChildStarterLabel => 'Sentence starter (tap to use)';
+
+  @override
+  String get talkAnswerHint => 'Write a short, honest thought…';
+
+  @override
+  String get talkSealAnswer => 'Seal my thought';
+
+  @override
+  String get talkSealedTitle => 'Your thought is sealed';
+
+  @override
+  String get talkSealedWaiting =>
+      'Waiting for one more family member to answer so you can reveal together.';
+
+  @override
+  String talkOthersWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count family members have already sealed answers—add yours to reveal!',
+      one: '1 family member has already sealed an answer—add yours to reveal!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get talkRevealedTitle => 'Revealed together';
+
+  @override
+  String get talkDrawAnother => 'Draw another card';
+
+  @override
+  String get talkNoFamily =>
+      'Join or create a family to share Talk Cards together.';
+
+  @override
+  String get moodWeatherTitle => 'Today\'s mood weather';
+
+  @override
+  String get moodWeatherHomePrompt =>
+      'How does your sky feel today? Tap to share.';
+
+  @override
+  String moodWeatherCheckedCount(int checked, int total) {
+    return '$checked of $total checked in today';
+  }
+
+  @override
+  String get moodWeatherOpenAction => 'Open forecast & notes';
+
+  @override
+  String get moodWeatherAddNoteOrHistory => 'Add note & 7-day history';
+
+  @override
+  String get moodCheckInHeading => 'Check in for today';
+
+  @override
+  String get moodUpdateHeading => 'Update today\'s weather';
+
+  @override
+  String get moodWeatherComposerHint =>
+      'A quick signal so your family knows how to meet you where you are.';
+
+  @override
+  String get moodNeedHeading => 'What would help today? (optional)';
+
+  @override
+  String get moodNoteLabel => 'Short note (optional)';
+
+  @override
+  String get moodNoteHint => 'e.g. Big test tomorrow, or excited for dinner';
+
+  @override
+  String get moodSaveAction => 'Share weather';
+
+  @override
+  String get moodUpdateAction => 'Update weather';
+
+  @override
+  String get moodClearToday => 'Clear today';
+
+  @override
+  String get moodWeatherSaved => 'Today\'s mood weather saved.';
+
+  @override
+  String get moodSunny => 'Sunny';
+
+  @override
+  String get moodPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String get moodRainy => 'Rainy';
+
+  @override
+  String get moodStormy => 'Stormy';
+
+  @override
+  String get moodTired => 'Foggy & tired';
+
+  @override
+  String get moodNeedSpace => 'Quiet space';
+
+  @override
+  String get moodNeedListen => 'Listening ear';
+
+  @override
+  String get moodNeedHug => 'Warm hug';
+
+  @override
+  String get moodNeedCelebrate => 'Good news';
+
+  @override
+  String get moodEmpathySectionTitle => 'Gentle care note';
+
+  @override
+  String moodEmpathyStormy(String name) {
+    return '$name is having a stormy day. Keeping your voice calm and offering a little patience can help ease the pressure.';
+  }
+
+  @override
+  String moodEmpathyRainy(String name) {
+    return '$name is having a rainy day. A kind check-in or small thoughtful gesture can go a long way.';
+  }
+
+  @override
+  String moodEmpathyTired(String name) {
+    return '$name is running low on energy today. Keeping expectations light and giving room to rest can really help.';
+  }
+
+  @override
+  String moodEmpathySpace(String name, String mood) {
+    return '$name feels $mood today and could use some quiet space. Let them know you\'re nearby whenever they\'re ready.';
+  }
+
+  @override
+  String moodEmpathyListen(String name, String mood) {
+    return '$name feels $mood today and would welcome a listening ear. Try hearing them out before offering fixes.';
+  }
+
+  @override
+  String moodEmpathyHug(String name, String mood) {
+    return '$name feels $mood today and could use a warm hug or small comforting gesture.';
+  }
+
+  @override
+  String moodEmpathyDefault(String name, String mood) {
+    return '$name checked in as $mood today. A gentle moment of connection can make their day brighter.';
+  }
+
+  @override
+  String get moodTodayFamilyTitle => 'Family sky today';
+
+  @override
+  String get moodNotCheckedInYet => 'Not checked in yet';
+
+  @override
+  String get moodHistoryTitle => 'Past 7 days';
+
+  @override
+  String moodHistoryRowSummary(String name, int count, String todayMood) {
+    return '$name: $count of 7 days checked in, today $todayMood';
+  }
 
   @override
   String get wrappedCardTitle => 'Weekly Family Wrapped';

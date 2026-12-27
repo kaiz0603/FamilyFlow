@@ -688,10 +688,258 @@ class AppLocalizationsZh extends AppLocalizations {
   String get assistantThinking => '思考中…';
 
   @override
+  String get assistantQuickSayItBetter => '开口前预演';
+
+  @override
+  String get assistantQuickChallenge => '推荐本周挑战';
+
+  @override
+  String get assistantQuickPerspective => '换位理解对方';
+
+  @override
+  String get assistantQuickChallengePrompt =>
+      '结合我们家的情况，帮我推荐一个这周可以一起试的 7 天亲子挑战。';
+
+  @override
+  String get assistantQuickPerspectivePrompt => '帮我换位想想，对方现在可能是什么感受、在担心什么？';
+
+  @override
+  String get assistantSayItBetterBanner => '开口前预演 · 写下你本来想说的话';
+
+  @override
+  String get assistantSayItBetterHint => '例如：你怎么又一直在玩手机！';
+
+  @override
+  String get assistantSayItBetterExit => '退出开口前预演';
+
+  @override
+  String get assistantCardSayItBetterTitle => '开口前预演';
+
+  @override
+  String get assistantCardBefore => '原来的说法';
+
+  @override
+  String get assistantCardAfter => '可以这样说';
+
+  @override
+  String get assistantCardPerspective => '对方可能会这样感受';
+
+  @override
+  String get assistantCardCopy => '复制';
+
+  @override
+  String get assistantCardCopied => '已复制';
+
+  @override
+  String get assistantCardChallengePill => '7 天亲子挑战';
+
+  @override
+  String get assistantCardChallengeSoloHint => '可以先自己试着坚持 7 天，加入家庭后还能一起打卡。';
+
+  @override
+  String get assistantCraftingCard => '正在整理建议卡片…';
+
+  @override
   String get retry => '重试';
 
   @override
   String get delete => '删除';
+
+  @override
+  String get talkDeckTitle => '今晚聊一句';
+
+  @override
+  String get talkDeckEntryBody => '抽一张温和的破冰卡，各自写下想法，双向同时揭晓。';
+
+  @override
+  String talkDeckEntryWaiting(int count) {
+    return '已有 $count 人写好 · 写下你的想法一起揭晓';
+  }
+
+  @override
+  String get talkDeckEntryRevealed => '已双向揭晓 · 点击看看大家的想法';
+
+  @override
+  String get talkDeckTryCard => '抽一张破冰卡';
+
+  @override
+  String get talkThemeAll => '全部';
+
+  @override
+  String get talkThemeWarmth => '温暖倾听';
+
+  @override
+  String get talkThemeBoundaries => '边界商量';
+
+  @override
+  String get talkThemeAppreciation => '看见欣赏';
+
+  @override
+  String get talkThemeDreams => '轻松好奇';
+
+  @override
+  String get talkFlipToTips => '翻转看沟通小贴士';
+
+  @override
+  String get talkFlipToPrompt => '翻回问题正面';
+
+  @override
+  String get talkParentTipLabel => '给家长的倾听小贴士';
+
+  @override
+  String get talkChildStarterLabel => '温和开头句式（点击填入）';
+
+  @override
+  String get talkAnswerHint => '写一句简短真实的想法……';
+
+  @override
+  String get talkSealAnswer => '封存我的想法';
+
+  @override
+  String get talkSealedTitle => '你的想法已封存';
+
+  @override
+  String get talkSealedWaiting => '再等一位家人写完，就能同时揭晓彼此的回答。';
+
+  @override
+  String talkOthersWaiting(int count) {
+    return '已有 $count 位家人封存了回答，写下你的想法即可一起揭晓！';
+  }
+
+  @override
+  String get talkRevealedTitle => '双向揭晓时刻';
+
+  @override
+  String get talkDrawAnother => '换一张话题卡';
+
+  @override
+  String get talkNoFamily => '加入或创建家庭后，就能和家人一起玩破冰卡。';
+
+  @override
+  String get moodWeatherTitle => '今日情绪天气';
+
+  @override
+  String get moodWeatherHomePrompt => '今天心里的天气怎么样？点一下告诉家人。';
+
+  @override
+  String moodWeatherCheckedCount(int checked, int total) {
+    return '今天 $checked/$total 位家人已打卡';
+  }
+
+  @override
+  String get moodWeatherOpenAction => '查看详情与 7 天记录';
+
+  @override
+  String get moodWeatherAddNoteOrHistory => '写一句补充 · 7 天记录';
+
+  @override
+  String get moodCheckInHeading => '记录今天的天气';
+
+  @override
+  String get moodUpdateHeading => '更新今天的天气';
+
+  @override
+  String get moodWeatherComposerHint => '不用长篇大论，轻轻发个信号，让家人知道怎么陪你最舒服。';
+
+  @override
+  String get moodNeedHeading => '今天什么会让你更舒服？（可选）';
+
+  @override
+  String get moodNoteLabel => '补充一句（可选）';
+
+  @override
+  String get moodNoteHint => '比如：明天有考试有点紧张，或者今天发生了一件开心事';
+
+  @override
+  String get moodSaveAction => '打卡分享';
+
+  @override
+  String get moodUpdateAction => '更新打卡';
+
+  @override
+  String get moodClearToday => '撤销今天打卡';
+
+  @override
+  String get moodWeatherSaved => '今天的情绪天气已保存。';
+
+  @override
+  String get moodSunny => '晴朗';
+
+  @override
+  String get moodPartlyCloudy => '多云';
+
+  @override
+  String get moodRainy => '小雨';
+
+  @override
+  String get moodStormy => '雷雨';
+
+  @override
+  String get moodTired => '疲惫起雾';
+
+  @override
+  String get moodNeedSpace => '安静空间';
+
+  @override
+  String get moodNeedListen => '倾听陪伴';
+
+  @override
+  String get moodNeedHug => '温暖拥抱';
+
+  @override
+  String get moodNeedCelebrate => '分享喜悦';
+
+  @override
+  String get moodEmpathySectionTitle => '温柔提醒';
+
+  @override
+  String moodEmpathyStormy(String name) {
+    return '$name今天心里像在下雷雨。放轻语气、多留一点耐心，能帮对方卸下不少压力。';
+  }
+
+  @override
+  String moodEmpathyRainy(String name) {
+    return '$name今天心里有点小雨。一句轻声的关心或小小的体贴，可能会很暖心。';
+  }
+
+  @override
+  String moodEmpathyTired(String name) {
+    return '$name今天电量偏低。减少一点要求，给彼此留出喘口气和休息的空间会很有帮助。';
+  }
+
+  @override
+  String moodEmpathySpace(String name, String mood) {
+    return '$name今天状态是「$mood」，希望有一点安静空间。可以轻轻告诉对方：你随时在，等准备好再聊。';
+  }
+
+  @override
+  String moodEmpathyListen(String name, String mood) {
+    return '$name今天状态是「$mood」，希望有人倾听。先听对方说完，暂缓给建议，会更容易聊下去。';
+  }
+
+  @override
+  String moodEmpathyHug(String name, String mood) {
+    return '$name今天状态是「$mood」，一个温暖的拥抱或小小的安抚，可能正是对方此刻最需要的。';
+  }
+
+  @override
+  String moodEmpathyDefault(String name, String mood) {
+    return '$name今天打卡了「$mood」。找个轻松的片刻连接一下，会让今天更温暖。';
+  }
+
+  @override
+  String get moodTodayFamilyTitle => '今日家人晴雨表';
+
+  @override
+  String get moodNotCheckedInYet => '今天还没打卡';
+
+  @override
+  String get moodHistoryTitle => '近 7 天晴雨记录';
+
+  @override
+  String moodHistoryRowSummary(String name, int count, String todayMood) {
+    return '$name：近 7 天打卡 $count 天，今天$todayMood';
+  }
 
   @override
   String get wrappedCardTitle => '每周家庭回顾';

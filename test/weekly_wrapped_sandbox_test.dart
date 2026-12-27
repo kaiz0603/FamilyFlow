@@ -393,6 +393,7 @@ void main() {
       await tester.pumpWidget(app.widget(locale: const Locale('en')));
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(find.text('Weekly Family Wrapped'), 200);
       expect(find.text('Weekly Family Wrapped'), findsOneWidget);
       await tester.ensureVisible(find.text('Weekly Family Wrapped'));
       await tester.tap(find.text('Weekly Family Wrapped'));

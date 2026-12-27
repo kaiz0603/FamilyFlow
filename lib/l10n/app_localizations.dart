@@ -1322,6 +1322,108 @@ abstract class AppLocalizations {
   /// **'Thinking…'**
   String get assistantThinking;
 
+  /// No description provided for @assistantQuickSayItBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better'**
+  String get assistantQuickSayItBetter;
+
+  /// No description provided for @assistantQuickChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day challenge'**
+  String get assistantQuickChallenge;
+
+  /// No description provided for @assistantQuickPerspective.
+  ///
+  /// In en, this message translates to:
+  /// **'See their side'**
+  String get assistantQuickPerspective;
+
+  /// No description provided for @assistantQuickChallengePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest one small 7-day Family Challenge we can try together this week.'**
+  String get assistantQuickChallengePrompt;
+
+  /// No description provided for @assistantQuickPerspectivePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me understand how the other person may be feeling right now.'**
+  String get assistantQuickPerspectivePrompt;
+
+  /// No description provided for @assistantSayItBetterBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better · Draft what you want to say'**
+  String get assistantSayItBetterBanner;
+
+  /// No description provided for @assistantSayItBetterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Why are you still on your phone?!'**
+  String get assistantSayItBetterHint;
+
+  /// No description provided for @assistantSayItBetterExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Say It Better mode'**
+  String get assistantSayItBetterExit;
+
+  /// No description provided for @assistantCardSayItBetterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better'**
+  String get assistantCardSayItBetterTitle;
+
+  /// No description provided for @assistantCardBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get assistantCardBefore;
+
+  /// No description provided for @assistantCardAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Try saying'**
+  String get assistantCardAfter;
+
+  /// No description provided for @assistantCardPerspective.
+  ///
+  /// In en, this message translates to:
+  /// **'How they may hear it'**
+  String get assistantCardPerspective;
+
+  /// No description provided for @assistantCardCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get assistantCardCopy;
+
+  /// No description provided for @assistantCardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get assistantCardCopied;
+
+  /// No description provided for @assistantCardChallengePill.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day Challenge'**
+  String get assistantCardChallengePill;
+
+  /// No description provided for @assistantCardChallengeSoloHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this for 7 days on your own, or join a Family to check in together.'**
+  String get assistantCardChallengeSoloHint;
+
+  /// No description provided for @assistantCraftingCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaping a suggestion card…'**
+  String get assistantCraftingCard;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
@@ -1333,6 +1435,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @talkDeckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s Talk Card'**
+  String get talkDeckTitle;
+
+  /// No description provided for @talkDeckEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a gentle question, seal your thought, and reveal together.'**
+  String get talkDeckEntryBody;
+
+  /// No description provided for @talkDeckEntryWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sealed · Add yours to reveal'**
+  String talkDeckEntryWaiting(int count);
+
+  /// No description provided for @talkDeckEntryRevealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed together · Tap to read'**
+  String get talkDeckEntryRevealed;
+
+  /// No description provided for @talkDeckTryCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a Talk Card'**
+  String get talkDeckTryCard;
+
+  /// No description provided for @talkThemeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get talkThemeAll;
+
+  /// No description provided for @talkThemeWarmth.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth'**
+  String get talkThemeWarmth;
+
+  /// No description provided for @talkThemeBoundaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Boundaries'**
+  String get talkThemeBoundaries;
+
+  /// No description provided for @talkThemeAppreciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Appreciation'**
+  String get talkThemeAppreciation;
+
+  /// No description provided for @talkThemeDreams.
+  ///
+  /// In en, this message translates to:
+  /// **'Curiosity'**
+  String get talkThemeDreams;
+
+  /// No description provided for @talkFlipToTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip for tips'**
+  String get talkFlipToTips;
+
+  /// No description provided for @talkFlipToPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to question'**
+  String get talkFlipToPrompt;
+
+  /// No description provided for @talkParentTipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening tip for parents'**
+  String get talkParentTipLabel;
+
+  /// No description provided for @talkChildStarterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence starter (tap to use)'**
+  String get talkChildStarterLabel;
+
+  /// No description provided for @talkAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short, honest thought…'**
+  String get talkAnswerHint;
+
+  /// No description provided for @talkSealAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal my thought'**
+  String get talkSealAnswer;
+
+  /// No description provided for @talkSealedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your thought is sealed'**
+  String get talkSealedTitle;
+
+  /// No description provided for @talkSealedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for one more family member to answer so you can reveal together.'**
+  String get talkSealedWaiting;
+
+  /// No description provided for @talkOthersWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 family member has already sealed an answer—add yours to reveal!} other{{count} family members have already sealed answers—add yours to reveal!}}'**
+  String talkOthersWaiting(int count);
+
+  /// No description provided for @talkRevealedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed together'**
+  String get talkRevealedTitle;
+
+  /// No description provided for @talkDrawAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw another card'**
+  String get talkDrawAnother;
+
+  /// No description provided for @talkNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family to share Talk Cards together.'**
+  String get talkNoFamily;
+
+  /// No description provided for @moodWeatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mood weather'**
+  String get moodWeatherTitle;
+
+  /// No description provided for @moodWeatherHomePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How does your sky feel today? Tap to share.'**
+  String get moodWeatherHomePrompt;
+
+  /// No description provided for @moodWeatherCheckedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{checked} of {total} checked in today'**
+  String moodWeatherCheckedCount(int checked, int total);
+
+  /// No description provided for @moodWeatherOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open forecast & notes'**
+  String get moodWeatherOpenAction;
+
+  /// No description provided for @moodWeatherAddNoteOrHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note & 7-day history'**
+  String get moodWeatherAddNoteOrHistory;
+
+  /// No description provided for @moodCheckInHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in for today'**
+  String get moodCheckInHeading;
+
+  /// No description provided for @moodUpdateHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Update today\'s weather'**
+  String get moodUpdateHeading;
+
+  /// No description provided for @moodWeatherComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick signal so your family knows how to meet you where you are.'**
+  String get moodWeatherComposerHint;
+
+  /// No description provided for @moodNeedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What would help today? (optional)'**
+  String get moodNeedHeading;
+
+  /// No description provided for @moodNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Short note (optional)'**
+  String get moodNoteLabel;
+
+  /// No description provided for @moodNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Big test tomorrow, or excited for dinner'**
+  String get moodNoteHint;
+
+  /// No description provided for @moodSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share weather'**
+  String get moodSaveAction;
+
+  /// No description provided for @moodUpdateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update weather'**
+  String get moodUpdateAction;
+
+  /// No description provided for @moodClearToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear today'**
+  String get moodClearToday;
+
+  /// No description provided for @moodWeatherSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mood weather saved.'**
+  String get moodWeatherSaved;
+
+  /// No description provided for @moodSunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny'**
+  String get moodSunny;
+
+  /// No description provided for @moodPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly cloudy'**
+  String get moodPartlyCloudy;
+
+  /// No description provided for @moodRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy'**
+  String get moodRainy;
+
+  /// No description provided for @moodStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stormy'**
+  String get moodStormy;
+
+  /// No description provided for @moodTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Foggy & tired'**
+  String get moodTired;
+
+  /// No description provided for @moodNeedSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet space'**
+  String get moodNeedSpace;
+
+  /// No description provided for @moodNeedListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening ear'**
+  String get moodNeedListen;
+
+  /// No description provided for @moodNeedHug.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm hug'**
+  String get moodNeedHug;
+
+  /// No description provided for @moodNeedCelebrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Good news'**
+  String get moodNeedCelebrate;
+
+  /// No description provided for @moodEmpathySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle care note'**
+  String get moodEmpathySectionTitle;
+
+  /// No description provided for @moodEmpathyStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is having a stormy day. Keeping your voice calm and offering a little patience can help ease the pressure.'**
+  String moodEmpathyStormy(String name);
+
+  /// No description provided for @moodEmpathyRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is having a rainy day. A kind check-in or small thoughtful gesture can go a long way.'**
+  String moodEmpathyRainy(String name);
+
+  /// No description provided for @moodEmpathyTired.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is running low on energy today. Keeping expectations light and giving room to rest can really help.'**
+  String moodEmpathyTired(String name);
+
+  /// No description provided for @moodEmpathySpace.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels {mood} today and could use some quiet space. Let them know you\'re nearby whenever they\'re ready.'**
+  String moodEmpathySpace(String name, String mood);
+
+  /// No description provided for @moodEmpathyListen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels {mood} today and would welcome a listening ear. Try hearing them out before offering fixes.'**
+  String moodEmpathyListen(String name, String mood);
+
+  /// No description provided for @moodEmpathyHug.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels {mood} today and could use a warm hug or small comforting gesture.'**
+  String moodEmpathyHug(String name, String mood);
+
+  /// No description provided for @moodEmpathyDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} checked in as {mood} today. A gentle moment of connection can make their day brighter.'**
+  String moodEmpathyDefault(String name, String mood);
+
+  /// No description provided for @moodTodayFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family sky today'**
+  String get moodTodayFamilyTitle;
+
+  /// No description provided for @moodNotCheckedInYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked in yet'**
+  String get moodNotCheckedInYet;
+
+  /// No description provided for @moodHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past 7 days'**
+  String get moodHistoryTitle;
+
+  /// No description provided for @moodHistoryRowSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {count} of 7 days checked in, today {todayMood}'**
+  String moodHistoryRowSummary(String name, int count, String todayMood);
 
   /// No description provided for @wrappedCardTitle.
   ///

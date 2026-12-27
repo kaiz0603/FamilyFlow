@@ -82,6 +82,8 @@ class CompareScreen extends StatelessWidget {
                         ),
                         onAskAssistant: (focus) =>
                             context.push(Routes.assistant(focus)),
+                        onTryTalkCard: (theme) =>
+                            context.push(Routes.talkDeck(theme)),
                         onTakeSelfCheck: () => context.push(
                           Routes.assessment(vm.me!.uid, vm.me!.displayName),
                         ),

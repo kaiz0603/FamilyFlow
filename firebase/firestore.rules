@@ -306,6 +306,32 @@ service cloud.firestore {
           || (isMember(fid) && resource.data.createdBy == request.auth.uid);
       }
 
+      match /talkRounds/{roundId} {
+        function validTalkRound(r) {
+          return exactKeys(r, ['cardId', 'startedBy', 'responses', 'createdAt'])
+            && validName(r.cardId, 40)
+            && r.startedBy == request.auth.uid
+            && r.responses == {}
+            && r.createdAt == request.time;
+        }
+        function isOwnResponse() {
+          let next = request.resource.data.responses.get(request.auth.uid, '');
+          return onlyChanged(['responses'])
+            && request.resource.data.responses is map
+            && request.resource.data.responses.diff(resource.data.responses).affectedKeys().hasOnly([request.auth.uid])
+            && validName(next, 160);
+        }
+
+        allow read: if isMember(fid);
+        allow create: if isMember(fid) && validTalkRound(request.resource.data);
+        allow update: if isMember(fid)
+          && (isOwnResponse()
+            || onlyChanged([])
+            || (resource.data.startedBy == request.auth.uid && isReplay()));
+        allow delete: if isParentMember(fid)
+          || (isMember(fid) && resource.data.startedBy == request.auth.uid);
+      }
+
       match /activity/{activityId} {
         allow read: if isMember(fid);
         allow create: if isMember(fid)
@@ -324,6 +350,36 @@ service cloud.firestore {
           && request.resource.data.expireAt is timestamp;
         allow delete: if isParentMember(fid)
           || (signedIn() && resource.data.actorId == request.auth.uid);
+      }
+
+      // Daily Mood Weather check-ins: one per member per calendar day ({YYYY-MM-DD}_{uid}).
+      match /moodCheckIns/{checkInId} {
+        function validMoodDate(d) {
+          return d is string && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+        }
+        function validMoodFields(m) {
+          return exactKeys(m, ['uid', 'date', 'mood', 'need', 'note', 'createdAt', 'updatedAt'])
+            && m.uid == request.auth.uid
+            && validMoodDate(m.date)
+            && checkInId == m.date + '_' + request.auth.uid
+            && m.mood in ['sunny', 'partly_cloudy', 'rainy', 'stormy', 'tired']
+            && (m.need == null || m.need in ['space', 'listen', 'hug', 'celebrate'])
+            && m.note is string && m.note.size() <= 120
+            && m.updatedAt == request.time;
+        }
+
+        allow read: if isMember(fid);
+        allow create: if isMember(fid)
+          && validMoodFields(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if isMember(fid)
+          && resource.data.uid == request.auth.uid
+          && validMoodFields(request.resource.data)
+          && request.resource.data.date == resource.data.date
+          && (request.resource.data.createdAt == resource.data.createdAt
+              || request.resource.data.createdAt == request.time);
+        allow delete: if isParentMember(fid)
+          || (signedIn() && resource.data.uid == request.auth.uid);
       }
     }
   }

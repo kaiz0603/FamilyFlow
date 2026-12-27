@@ -418,8 +418,181 @@
   "assistantEntryBody": "A private chat that helps you see the other side and find the words.",
   "assistantAskAbout": "Ask the Assistant",
   "assistantThinking": "Thinking…",
+  "assistantQuickSayItBetter": "Say It Better",
+  "assistantQuickChallenge": "7-day challenge",
+  "assistantQuickPerspective": "See their side",
+  "assistantQuickChallengePrompt": "Suggest one small 7-day Family Challenge we can try together this week.",
+  "assistantQuickPerspectivePrompt": "Help me understand how the other person may be feeling right now.",
+  "assistantSayItBetterBanner": "Say It Better · Draft what you want to say",
+  "assistantSayItBetterHint": "e.g. Why are you still on your phone?!",
+  "assistantSayItBetterExit": "Exit Say It Better mode",
+  "assistantCardSayItBetterTitle": "Say It Better",
+  "assistantCardBefore": "Before",
+  "assistantCardAfter": "Try saying",
+  "assistantCardPerspective": "How they may hear it",
+  "assistantCardCopy": "Copy",
+  "assistantCardCopied": "Copied",
+  "assistantCardChallengePill": "7-Day Challenge",
+  "assistantCardChallengeSoloHint": "Try this for 7 days on your own, or join a Family to check in together.",
+  "assistantCraftingCard": "Shaping a suggestion card…",
   "retry": "Retry",
   "delete": "Delete",
+  "talkDeckTitle": "Tonight's Talk Card",
+  "talkDeckEntryBody": "Draw a gentle question, seal your thought, and reveal together.",
+  "talkDeckEntryWaiting": "{count} sealed · Add yours to reveal",
+  "@talkDeckEntryWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkDeckEntryRevealed": "Revealed together · Tap to read",
+  "talkDeckTryCard": "Try a Talk Card",
+  "talkThemeAll": "All",
+  "talkThemeWarmth": "Warmth",
+  "talkThemeBoundaries": "Boundaries",
+  "talkThemeAppreciation": "Appreciation",
+  "talkThemeDreams": "Curiosity",
+  "talkFlipToTips": "Flip for tips",
+  "talkFlipToPrompt": "Back to question",
+  "talkParentTipLabel": "Listening tip for parents",
+  "talkChildStarterLabel": "Sentence starter (tap to use)",
+  "talkAnswerHint": "Write a short, honest thought…",
+  "talkSealAnswer": "Seal my thought",
+  "talkSealedTitle": "Your thought is sealed",
+  "talkSealedWaiting": "Waiting for one more family member to answer so you can reveal together.",
+  "talkOthersWaiting": "{count, plural, =1{1 family member has already sealed an answer—add yours to reveal!} other{{count} family members have already sealed answers—add yours to reveal!}}",
+  "@talkOthersWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkRevealedTitle": "Revealed together",
+  "talkDrawAnother": "Draw another card",
+  "talkNoFamily": "Join or create a family to share Talk Cards together.",
+  "moodWeatherTitle": "Today's mood weather",
+  "moodWeatherHomePrompt": "How does your sky feel today? Tap to share.",
+  "moodWeatherCheckedCount": "{checked} of {total} checked in today",
+  "@moodWeatherCheckedCount": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "moodWeatherOpenAction": "Open forecast & notes",
+  "moodWeatherAddNoteOrHistory": "Add note & 7-day history",
+  "moodCheckInHeading": "Check in for today",
+  "moodUpdateHeading": "Update today's weather",
+  "moodWeatherComposerHint": "A quick signal so your family knows how to meet you where you are.",
+  "moodNeedHeading": "What would help today? (optional)",
+  "moodNoteLabel": "Short note (optional)",
+  "moodNoteHint": "e.g. Big test tomorrow, or excited for dinner",
+  "moodSaveAction": "Share weather",
+  "moodUpdateAction": "Update weather",
+  "moodClearToday": "Clear today",
+  "moodWeatherSaved": "Today's mood weather saved.",
+  "moodSunny": "Sunny",
+  "moodPartlyCloudy": "Partly cloudy",
+  "moodRainy": "Rainy",
+  "moodStormy": "Stormy",
+  "moodTired": "Foggy & tired",
+  "moodNeedSpace": "Quiet space",
+  "moodNeedListen": "Listening ear",
+  "moodNeedHug": "Warm hug",
+  "moodNeedCelebrate": "Good news",
+  "moodEmpathySectionTitle": "Gentle care note",
+  "moodEmpathyStormy": "{name} is having a stormy day. Keeping your voice calm and offering a little patience can help ease the pressure.",
+  "@moodEmpathyStormy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyRainy": "{name} is having a rainy day. A kind check-in or small thoughtful gesture can go a long way.",
+  "@moodEmpathyRainy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyTired": "{name} is running low on energy today. Keeping expectations light and giving room to rest can really help.",
+  "@moodEmpathyTired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathySpace": "{name} feels {mood} today and could use some quiet space. Let them know you're nearby whenever they're ready.",
+  "@moodEmpathySpace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyListen": "{name} feels {mood} today and would welcome a listening ear. Try hearing them out before offering fixes.",
+  "@moodEmpathyListen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyHug": "{name} feels {mood} today and could use a warm hug or small comforting gesture.",
+  "@moodEmpathyHug": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyDefault": "{name} checked in as {mood} today. A gentle moment of connection can make their day brighter.",
+  "@moodEmpathyDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodTodayFamilyTitle": "Family sky today",
+  "moodNotCheckedInYet": "Not checked in yet",
+  "moodHistoryTitle": "Past 7 days",
+  "moodHistoryRowSummary": "{name}: {count} of 7 days checked in, today {todayMood}",
+  "@moodHistoryRowSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "todayMood": {
+        "type": "String"
+      }
+    }
+  },
   "wrappedCardTitle": "Weekly Family Wrapped",
   "wrappedCardSubtitleActive": "{checkIns} check-ins · {moments} moments this week",
   "@wrappedCardSubtitleActive": {

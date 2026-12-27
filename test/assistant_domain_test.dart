@@ -1,6 +1,7 @@
 import 'package:familyflow/domain/assessment/compare.dart';
 import 'package:familyflow/domain/assistant/assistant_context.dart';
 import 'package:familyflow/domain/assistant/chat_message.dart';
+import 'package:familyflow/domain/assistant/coach_cards.dart';
 import 'package:familyflow/domain/models/assessment.dart';
 import 'package:familyflow/domain/models/challenge.dart';
 import 'package:familyflow/domain/models/family.dart';
@@ -172,5 +173,105 @@ void main() {
   test('ChatMessage survives JSON', () {
     const m = ChatMessage(fromUser: true, text: 'hi');
     expect(ChatMessage.fromJson(m.toJson()), m);
+  });
+
+  group('parseCoachReply', () {
+    test('plain prose parses as a single prose segment', () {
+      expect(parseCoachReply('Try asking how their day went.'), [
+        const CoachProseSegment('Try asking how their day went.'),
+      ]);
+    });
+
+    test('parses Say It Better card with surrounding prose and quotes', () {
+      const raw = '''
+Here is a gentler way to open that conversation:
+[[SAY_IT_BETTER]]
+original: "Why are you still on your phone?!"
+warmer: "Dinner is ready in five minutes—want to wrap up that round?"
+perspective: A heads-up feels like teamwork instead of an ambush.
+[[/SAY_IT_BETTER]]
+How does that sound?
+''';
+      expect(parseCoachReply(raw), [
+        const CoachProseSegment(
+          'Here is a gentler way to open that conversation:',
+        ),
+        const SayItBetterSegment(
+          original: 'Why are you still on your phone?!',
+          warmer: 'Dinner is ready in five minutes—want to wrap up that round?',
+          perspective: 'A heads-up feels like teamwork instead of an ambush.',
+        ),
+        const CoachProseSegment('How does that sound?'),
+      ]);
+    });
+
+    test(
+      'parses Chinese field aliases in Say It Better and Challenge cards',
+      () {
+        const raw = '''
+[[SAY_IT_BETTER]]
+原话：「你怎么又考这么差！」
+温和说法：「这次分数让你有点沮丧吧？我们一起看看哪块最卡。」
+对方感受：先接住情绪，孩子更容易愿意一起想办法。
+[[/SAY_IT_BETTER]]
+[[CHALLENGE]]
+id: p-authoritarian-study-1
+挑战：这周每次聊成绩前，先肯定一个做得好的地方。
+理由：孩子感受到努力被看见，会更有动力调整方法。
+[[/CHALLENGE]]
+''';
+        expect(parseCoachReply(raw), [
+          const SayItBetterSegment(
+            original: '你怎么又考这么差！',
+            warmer: '这次分数让你有点沮丧吧？我们一起看看哪块最卡。',
+            perspective: '先接住情绪，孩子更容易愿意一起想办法。',
+          ),
+          const ChallengeSuggestionSegment(
+            adviceId: 'p-authoritarian-study-1',
+            title: '这周每次聊成绩前，先肯定一个做得好的地方。',
+            reason: '孩子感受到努力被看见，会更有动力调整方法。',
+          ),
+        ]);
+      },
+    );
+
+    test('ChallengeSuggestionSegment falls back to coach adviceId', () {
+      const custom = ChallengeSuggestionSegment(
+        title: 'Put phones in the basket during dinner.',
+      );
+      expect(
+        custom.effectiveAdviceId,
+        ChallengeSuggestionSegment.fallbackAdviceId,
+      );
+    });
+
+    test('malformed block degrades gracefully to readable text', () {
+      const raw = '''
+[[SAY_IT_BETTER]]
+original: Only the original line was written
+[[/SAY_IT_BETTER]]
+''';
+      expect(parseCoachReply(raw), [
+        const CoachProseSegment('original: Only the original line was written'),
+      ]);
+    });
+
+    test('hides incomplete structured blocks while streaming', () {
+      const partial = '''
+Let's soften that a bit.
+[[SAY_IT_BETTER]]
+original: Stop shouting!
+warmer: I want to hear you''';
+      expect(hasPendingCoachBlock(partial), isTrue);
+      expect(parseCoachReply(partial, isStreaming: true), [
+        const CoachProseSegment("Let's soften that a bit."),
+      ]);
+
+      const partialTag = 'Sure thing.\n[[CHAL';
+      expect(hasPendingCoachBlock(partialTag), isTrue);
+      expect(parseCoachReply(partialTag, isStreaming: true), [
+        const CoachProseSegment('Sure thing.'),
+      ]);
+    });
   });
 }

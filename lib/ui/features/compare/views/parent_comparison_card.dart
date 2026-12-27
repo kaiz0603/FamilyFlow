@@ -5,6 +5,7 @@ import '../../../../domain/assessment/compare.dart';
 import '../../../../domain/assessment/scoring.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../domain/models/family.dart';
+import '../../../../domain/models/talk_deck.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/assessment_labels.dart';
 import '../../../core/theme.dart';
@@ -57,6 +58,7 @@ class ParentComparisonCard extends StatelessWidget {
     this.showAssistantButtons = false,
     this.onAskAssistant,
     this.onTakeSelfCheck,
+    this.onTryTalkCard,
   });
 
   final ParentComparison comparison;
@@ -68,6 +70,7 @@ class ParentComparisonCard extends StatelessWidget {
   final bool showAssistantButtons;
   final void Function(int focus)? onAskAssistant;
   final VoidCallback? onTakeSelfCheck;
+  final void Function(TalkTheme recommended)? onTryTalkCard;
 
   @override
   Widget build(BuildContext context) {
@@ -134,6 +137,20 @@ class ParentComparisonCard extends StatelessWidget {
           if (self != null && c.views.isNotEmpty) ...[
             const SizedBox(height: 14),
             for (final v in c.views) ..._gapLines(context, l, self, v),
+            if (onTryTalkCard != null) ...[
+              const SizedBox(height: 6),
+              FilledButton.tonalIcon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: p.lavenderSoft,
+                  foregroundColor: p.onLavenderSoft,
+                ),
+                icon: const Icon(Icons.style_outlined, size: 19),
+                label: Text(l.talkDeckTryCard),
+                onPressed: () => onTryTalkCard!(
+                  recommendedThemeForGap(gap(self, c.views.first.view)),
+                ),
+              ),
+            ],
           ],
           if (showAssistantButtons && onAskAssistant != null)
             for (final (focus, name)
