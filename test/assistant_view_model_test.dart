@@ -5,6 +5,7 @@ import 'package:familyflow/data/repositories/assessment_repository.dart';
 import 'package:familyflow/data/repositories/assistant_repository.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
 import 'package:familyflow/data/repositories/challenge_repository.dart';
+import 'package:familyflow/data/repositories/content_repository.dart';
 import 'package:familyflow/data/repositories/family_repository.dart';
 import 'package:familyflow/data/repositories/profile_repository.dart';
 import 'package:familyflow/ui/features/assistant/view_models/assistant_view_model.dart';
@@ -51,6 +52,7 @@ void main() {
       repo: repo,
       compare: compare,
       challenges: ChallengeRepository(db),
+      content: ContentRepository(),
     );
     await pumpEventQueue();
     return vm;
@@ -177,4 +179,48 @@ void main() {
     final again = await vmFor('mom');
     expect(again.messages, hasLength(2));
   });
+
+  test(
+    'sayItBetterMode adds rehearsal directive and resets after send',
+    () async {
+      final vm = await vmFor('mom');
+      expect(vm.sayItBetterMode, isFalse);
+      vm.toggleSayItBetterMode();
+      expect(vm.sayItBetterMode, isTrue);
+
+      await vm.send('Why are you always on your phone?!');
+      expect(vm.sayItBetterMode, isFalse);
+      expect(
+        service.calls.single.systemInstruction,
+        contains('Say It Better rehearsal'),
+      );
+    },
+  );
+
+  test('retry preserves sayItBetter directive after a failed turn', () async {
+    service.error = const AppException(AppError.assistantBusy);
+    final vm = await vmFor('mom');
+    vm.setSayItBetterMode(true);
+    await vm.send('Stop slamming the door!');
+    expect(vm.error, AppError.assistantBusy);
+
+    service.error = null;
+    await vm.retry();
+    expect(service.calls, hasLength(2));
+    expect(
+      service.calls.last.systemInstruction,
+      contains('Say It Better rehearsal'),
+    );
+  });
+
+  test(
+    'adviceById resolves local Advice cards for inline challenges',
+    () async {
+      final vm = await vmFor('mom');
+      final matched = vm.adviceById('p-authoritative-screens-1');
+      expect(matched, isNotNull);
+      expect(matched!.tags, contains('screens'));
+      expect(vm.adviceById('non-existent'), isNull);
+    },
+  );
 }

@@ -733,6 +733,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assistantThinking => 'Thinking…';
 
   @override
+  String get assistantQuickSayItBetter => 'Say It Better';
+
+  @override
+  String get assistantQuickChallenge => '7-day challenge';
+
+  @override
+  String get assistantQuickPerspective => 'See their side';
+
+  @override
+  String get assistantQuickChallengePrompt =>
+      'Suggest one small 7-day Family Challenge we can try together this week.';
+
+  @override
+  String get assistantQuickPerspectivePrompt =>
+      'Help me understand how the other person may be feeling right now.';
+
+  @override
+  String get assistantSayItBetterBanner =>
+      'Say It Better · Draft what you want to say';
+
+  @override
+  String get assistantSayItBetterHint =>
+      'e.g. Why are you still on your phone?!';
+
+  @override
+  String get assistantSayItBetterExit => 'Exit Say It Better mode';
+
+  @override
+  String get assistantCardSayItBetterTitle => 'Say It Better';
+
+  @override
+  String get assistantCardBefore => 'Before';
+
+  @override
+  String get assistantCardAfter => 'Try saying';
+
+  @override
+  String get assistantCardPerspective => 'How they may hear it';
+
+  @override
+  String get assistantCardCopy => 'Copy';
+
+  @override
+  String get assistantCardCopied => 'Copied';
+
+  @override
+  String get assistantCardChallengePill => '7-Day Challenge';
+
+  @override
+  String get assistantCardChallengeSoloHint =>
+      'Try this for 7 days on your own, or join a Family to check in together.';
+
+  @override
+  String get assistantCraftingCard => 'Shaping a suggestion card…';
+
+  @override
   String get retry => 'Retry';
 
   @override

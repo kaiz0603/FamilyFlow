@@ -5,9 +5,11 @@ import 'package:flutter/foundation.dart';
 import '../../../../app/session.dart';
 import '../../../../data/repositories/assistant_repository.dart';
 import '../../../../data/repositories/challenge_repository.dart';
+import '../../../../data/repositories/content_repository.dart';
 import '../../../../data/services/assistant_instruction.dart';
 import '../../../../domain/assistant/assistant_context.dart';
 import '../../../../domain/assistant/chat_message.dart';
+import '../../../../domain/models/assessment.dart';
 import '../../../../domain/models/challenge.dart';
 import '../../../../domain/models/user_profile.dart';
 import '../../../../utils/result.dart';
@@ -22,15 +24,17 @@ class AssistantViewModel extends ChangeNotifier {
     required this._repo,
     required this._compare,
     required ChallengeRepository challenges,
+    ContentRepository? content,
     this.focusIndex,
   }) {
     if (_session.profile?.familyId case final fid?) {
-      _challengeSub = challenges
-          .watchCurrent(fid)
-          .listen(
-            (c) => _challenge = c,
-            onError: (_) {}, // The chat works without it.
-          );
+      _challengeSub = challenges.watchCurrent(fid).listen(
+        (c) {
+          _challenge = c;
+          if (!_disposed) notifyListeners();
+        },
+        onError: (_) {}, // The chat works without it.
+      );
     }
     if (_session.uid case final uid?) {
       _repo.load(uid).then((h) {
@@ -39,6 +43,14 @@ class AssistantViewModel extends ChangeNotifier {
         notifyListeners();
       });
     }
+    if (content case final repo?) {
+      final locale = _session.profile?.locale ?? 'en';
+      repo.advice(locale).then((library) {
+        if (_disposed) return;
+        _adviceById = {for (final a in library.items) a.id: a};
+        notifyListeners();
+      }, onError: (_) {});
+    }
   }
 
   final Session _session;
@@ -46,6 +58,7 @@ class AssistantViewModel extends ChangeNotifier {
   final CompareViewModel _compare;
   StreamSubscription<Challenge?>? _challengeSub;
   Challenge? _challenge;
+  Map<String, Advice> _adviceById = const {};
 
   /// 1-based label of the Member opened from Compare.
   final int? focusIndex;
@@ -58,6 +71,33 @@ class AssistantViewModel extends ChangeNotifier {
         ? AssistantAccess.allowed
         : AssistantAccess.underAge;
   }
+
+  bool get hasFamily => _session.profile?.familyId != null;
+
+  bool get hasActiveChallenge =>
+      _challenge != null && !_challenge!.isOver(localDate(DateTime.now()));
+
+  /// Resolves a local [Advice] card when an inline challenge references its ID.
+  Advice? adviceById(String? id) {
+    if (id == null) return null;
+    return _adviceById[id.trim()];
+  }
+
+  bool _sayItBetterMode = false;
+
+  /// Whether the next turn asks the Assistant for a "Say It Better" comparison
+  /// card before the user speaks to their family member.
+  bool get sayItBetterMode => _sayItBetterMode;
+
+  bool _lastTurnSayItBetter = false;
+
+  void setSayItBetterMode(bool value) {
+    if (_sayItBetterMode == value) return;
+    _sayItBetterMode = value;
+    notifyListeners();
+  }
+
+  void toggleSayItBetterMode() => setSayItBetterMode(!_sayItBetterMode);
 
   List<ChatMessage> _messages = const [];
   List<ChatMessage> get messages => _messages;
@@ -73,15 +113,18 @@ class AssistantViewModel extends ChangeNotifier {
   AppError? _error;
   AppError? get error => _error;
 
-  Future<void> send(String text) async {
+  Future<void> send(String text, {bool? sayItBetter}) async {
     final t = text.trim();
     if (t.isEmpty || _sending || access != AssistantAccess.allowed) return;
+    final useSayItBetter = sayItBetter ?? _sayItBetterMode;
+    _lastTurnSayItBetter = useSayItBetter;
+    _sayItBetterMode = false;
     // A failed question not retried is replaced, so turns keep alternating.
     final kept = _messages.lastOrNull?.fromUser == true
         ? _messages.sublist(0, _messages.length - 1)
         : _messages;
     _messages = [...kept, ChatMessage(fromUser: true, text: t)];
-    await _ask();
+    await _ask(sayItBetter: useSayItBetter);
   }
 
   /// Sends the last question again after an error.
@@ -89,18 +132,20 @@ class AssistantViewModel extends ChangeNotifier {
     if (_error == null || _sending || _messages.lastOrNull?.fromUser != true) {
       return;
     }
-    await _ask();
+    await _ask(sayItBetter: _lastTurnSayItBetter);
   }
 
   Future<void> clear() async {
     if (_session.uid case final uid?) await _repo.clear(uid);
     _messages = const [];
     _error = null;
+    _sayItBetterMode = false;
+    _lastTurnSayItBetter = false;
     notifyListeners();
   }
 
   /// Answers the last message, which is the user's.
-  Future<void> _ask() async {
+  Future<void> _ask({required bool sayItBetter}) async {
     final uid = _session.uid;
     final me = _session.profile;
     if (uid == null || me == null) return;
@@ -121,7 +166,11 @@ class AssistantViewModel extends ChangeNotifier {
         challenge: _challenge,
       );
       await for (final chunk in _repo.reply(
-        systemInstruction: assistantInstruction(me.locale, context),
+        systemInstruction: assistantInstruction(
+          me.locale,
+          context,
+          sayItBetter: sayItBetter,
+        ),
         history: history,
         message: question.text,
       )) {

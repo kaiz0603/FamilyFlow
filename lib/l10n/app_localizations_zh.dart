@@ -688,6 +688,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String get assistantThinking => '思考中…';
 
   @override
+  String get assistantQuickSayItBetter => '开口前预演';
+
+  @override
+  String get assistantQuickChallenge => '推荐本周挑战';
+
+  @override
+  String get assistantQuickPerspective => '换位理解对方';
+
+  @override
+  String get assistantQuickChallengePrompt =>
+      '结合我们家的情况，帮我推荐一个这周可以一起试的 7 天亲子挑战。';
+
+  @override
+  String get assistantQuickPerspectivePrompt => '帮我换位想想，对方现在可能是什么感受、在担心什么？';
+
+  @override
+  String get assistantSayItBetterBanner => '开口前预演 · 写下你本来想说的话';
+
+  @override
+  String get assistantSayItBetterHint => '例如：你怎么又一直在玩手机！';
+
+  @override
+  String get assistantSayItBetterExit => '退出开口前预演';
+
+  @override
+  String get assistantCardSayItBetterTitle => '开口前预演';
+
+  @override
+  String get assistantCardBefore => '原来的说法';
+
+  @override
+  String get assistantCardAfter => '可以这样说';
+
+  @override
+  String get assistantCardPerspective => '对方可能会这样感受';
+
+  @override
+  String get assistantCardCopy => '复制';
+
+  @override
+  String get assistantCardCopied => '已复制';
+
+  @override
+  String get assistantCardChallengePill => '7 天亲子挑战';
+
+  @override
+  String get assistantCardChallengeSoloHint => '可以先自己试着坚持 7 天，加入家庭后还能一起打卡。';
+
+  @override
+  String get assistantCraftingCard => '正在整理建议卡片…';
+
+  @override
   String get retry => '重试';
 
   @override
