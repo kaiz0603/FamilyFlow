@@ -63,6 +63,13 @@ void main() {
         await tester.pumpAndSettle();
 
         // Home card shows waiting status and opens Talk Deck.
+        await tester.scrollUntilVisible(
+          find.text("Tonight's Talk Card"),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(find.text("Tonight's Talk Card"));
+        await tester.pumpAndSettle();
         expect(find.text("Tonight's Talk Card"), findsOneWidget);
         expect(find.text('1 sealed · Add yours to reveal'), findsOneWidget);
         await tester.tap(find.text("Tonight's Talk Card"));
@@ -168,6 +175,8 @@ void main() {
         await tester.pumpAndSettle();
         final entry = lang == 'zh' ? '今晚聊一句' : "Tonight's Talk Card";
         await tester.scrollUntilVisible(find.text(entry), 200);
+        await tester.ensureVisible(find.text(entry));
+        await tester.pumpAndSettle();
         await tester.tap(find.text(entry));
         await tester.pumpAndSettle();
 

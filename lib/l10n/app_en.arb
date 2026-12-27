@@ -472,5 +472,125 @@
   },
   "talkRevealedTitle": "Revealed together",
   "talkDrawAnother": "Draw another card",
-  "talkNoFamily": "Join or create a family to share Talk Cards together."
+  "talkNoFamily": "Join or create a family to share Talk Cards together.",
+  "moodWeatherTitle": "Today's mood weather",
+  "moodWeatherHomePrompt": "How does your sky feel today? Tap to share.",
+  "moodWeatherCheckedCount": "{checked} of {total} checked in today",
+  "@moodWeatherCheckedCount": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "moodWeatherOpenAction": "Open forecast & notes",
+  "moodWeatherAddNoteOrHistory": "Add note & 7-day history",
+  "moodCheckInHeading": "Check in for today",
+  "moodUpdateHeading": "Update today's weather",
+  "moodWeatherComposerHint": "A quick signal so your family knows how to meet you where you are.",
+  "moodNeedHeading": "What would help today? (optional)",
+  "moodNoteLabel": "Short note (optional)",
+  "moodNoteHint": "e.g. Big test tomorrow, or excited for dinner",
+  "moodSaveAction": "Share weather",
+  "moodUpdateAction": "Update weather",
+  "moodClearToday": "Clear today",
+  "moodWeatherSaved": "Today's mood weather saved.",
+  "moodSunny": "Sunny",
+  "moodPartlyCloudy": "Partly cloudy",
+  "moodRainy": "Rainy",
+  "moodStormy": "Stormy",
+  "moodTired": "Foggy & tired",
+  "moodNeedSpace": "Quiet space",
+  "moodNeedListen": "Listening ear",
+  "moodNeedHug": "Warm hug",
+  "moodNeedCelebrate": "Good news",
+  "moodEmpathySectionTitle": "Gentle care note",
+  "moodEmpathyStormy": "{name} is having a stormy day. Keeping your voice calm and offering a little patience can help ease the pressure.",
+  "@moodEmpathyStormy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyRainy": "{name} is having a rainy day. A kind check-in or small thoughtful gesture can go a long way.",
+  "@moodEmpathyRainy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyTired": "{name} is running low on energy today. Keeping expectations light and giving room to rest can really help.",
+  "@moodEmpathyTired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathySpace": "{name} feels {mood} today and could use some quiet space. Let them know you're nearby whenever they're ready.",
+  "@moodEmpathySpace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyListen": "{name} feels {mood} today and would welcome a listening ear. Try hearing them out before offering fixes.",
+  "@moodEmpathyListen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyHug": "{name} feels {mood} today and could use a warm hug or small comforting gesture.",
+  "@moodEmpathyHug": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodEmpathyDefault": "{name} checked in as {mood} today. A gentle moment of connection can make their day brighter.",
+  "@moodEmpathyDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "moodTodayFamilyTitle": "Family sky today",
+  "moodNotCheckedInYet": "Not checked in yet",
+  "moodHistoryTitle": "Past 7 days",
+  "moodHistoryRowSummary": "{name}: {count} of 7 days checked in, today {todayMood}",
+  "@moodHistoryRowSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "todayMood": {
+        "type": "String"
+      }
+    }
+  }
 }
