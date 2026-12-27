@@ -288,6 +288,7 @@ class FamilyRepository {
         'joinRequests',
         'assessments',
         'challenges',
+        'talkRounds',
       ])
         for (final d in (await _family(fid).collection(sub).get()).docs)
           d.reference,

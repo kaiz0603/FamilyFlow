@@ -1333,6 +1333,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @talkDeckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s Talk Card'**
+  String get talkDeckTitle;
+
+  /// No description provided for @talkDeckEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a gentle question, seal your thought, and reveal together.'**
+  String get talkDeckEntryBody;
+
+  /// No description provided for @talkDeckEntryWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sealed · Add yours to reveal'**
+  String talkDeckEntryWaiting(int count);
+
+  /// No description provided for @talkDeckEntryRevealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed together · Tap to read'**
+  String get talkDeckEntryRevealed;
+
+  /// No description provided for @talkDeckTryCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a Talk Card'**
+  String get talkDeckTryCard;
+
+  /// No description provided for @talkThemeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get talkThemeAll;
+
+  /// No description provided for @talkThemeWarmth.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmth'**
+  String get talkThemeWarmth;
+
+  /// No description provided for @talkThemeBoundaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Boundaries'**
+  String get talkThemeBoundaries;
+
+  /// No description provided for @talkThemeAppreciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Appreciation'**
+  String get talkThemeAppreciation;
+
+  /// No description provided for @talkThemeDreams.
+  ///
+  /// In en, this message translates to:
+  /// **'Curiosity'**
+  String get talkThemeDreams;
+
+  /// No description provided for @talkFlipToTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip for tips'**
+  String get talkFlipToTips;
+
+  /// No description provided for @talkFlipToPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to question'**
+  String get talkFlipToPrompt;
+
+  /// No description provided for @talkParentTipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening tip for parents'**
+  String get talkParentTipLabel;
+
+  /// No description provided for @talkChildStarterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence starter (tap to use)'**
+  String get talkChildStarterLabel;
+
+  /// No description provided for @talkAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a short, honest thought…'**
+  String get talkAnswerHint;
+
+  /// No description provided for @talkSealAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal my thought'**
+  String get talkSealAnswer;
+
+  /// No description provided for @talkSealedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your thought is sealed'**
+  String get talkSealedTitle;
+
+  /// No description provided for @talkSealedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for one more family member to answer so you can reveal together.'**
+  String get talkSealedWaiting;
+
+  /// No description provided for @talkOthersWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 family member has already sealed an answer—add yours to reveal!} other{{count} family members have already sealed answers—add yours to reveal!}}'**
+  String talkOthersWaiting(int count);
+
+  /// No description provided for @talkRevealedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed together'**
+  String get talkRevealedTitle;
+
+  /// No description provided for @talkDrawAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw another card'**
+  String get talkDrawAnother;
+
+  /// No description provided for @talkNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family to share Talk Cards together.'**
+  String get talkNoFamily;
 }
 
 class _AppLocalizationsDelegate
