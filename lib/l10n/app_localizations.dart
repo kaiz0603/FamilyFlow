@@ -1322,6 +1322,108 @@ abstract class AppLocalizations {
   /// **'Thinking…'**
   String get assistantThinking;
 
+  /// No description provided for @assistantQuickSayItBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better'**
+  String get assistantQuickSayItBetter;
+
+  /// No description provided for @assistantQuickChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day challenge'**
+  String get assistantQuickChallenge;
+
+  /// No description provided for @assistantQuickPerspective.
+  ///
+  /// In en, this message translates to:
+  /// **'See their side'**
+  String get assistantQuickPerspective;
+
+  /// No description provided for @assistantQuickChallengePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest one small 7-day Family Challenge we can try together this week.'**
+  String get assistantQuickChallengePrompt;
+
+  /// No description provided for @assistantQuickPerspectivePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me understand how the other person may be feeling right now.'**
+  String get assistantQuickPerspectivePrompt;
+
+  /// No description provided for @assistantSayItBetterBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better · Draft what you want to say'**
+  String get assistantSayItBetterBanner;
+
+  /// No description provided for @assistantSayItBetterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Why are you still on your phone?!'**
+  String get assistantSayItBetterHint;
+
+  /// No description provided for @assistantSayItBetterExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Say It Better mode'**
+  String get assistantSayItBetterExit;
+
+  /// No description provided for @assistantCardSayItBetterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Say It Better'**
+  String get assistantCardSayItBetterTitle;
+
+  /// No description provided for @assistantCardBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get assistantCardBefore;
+
+  /// No description provided for @assistantCardAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Try saying'**
+  String get assistantCardAfter;
+
+  /// No description provided for @assistantCardPerspective.
+  ///
+  /// In en, this message translates to:
+  /// **'How they may hear it'**
+  String get assistantCardPerspective;
+
+  /// No description provided for @assistantCardCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get assistantCardCopy;
+
+  /// No description provided for @assistantCardCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get assistantCardCopied;
+
+  /// No description provided for @assistantCardChallengePill.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day Challenge'**
+  String get assistantCardChallengePill;
+
+  /// No description provided for @assistantCardChallengeSoloHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this for 7 days on your own, or join a Family to check in together.'**
+  String get assistantCardChallengeSoloHint;
+
+  /// No description provided for @assistantCraftingCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaping a suggestion card…'**
+  String get assistantCraftingCard;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
