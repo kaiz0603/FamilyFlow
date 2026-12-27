@@ -1783,6 +1783,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {count} of 7 days checked in, today {todayMood}'**
   String moodHistoryRowSummary(String name, int count, String todayMood);
+
+  /// No description provided for @wrappedCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Family Wrapped'**
+  String get wrappedCardTitle;
+
+  /// No description provided for @wrappedCardSubtitleActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{checkIns} check-ins · {moments} moments this week'**
+  String wrappedCardSubtitleActive(int checkIns, int moments);
+
+  /// No description provided for @wrappedCardSubtitleFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'See your family\'s week in review'**
+  String get wrappedCardSubtitleFresh;
+
+  /// No description provided for @wrappedCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get wrappedCardAction;
+
+  /// No description provided for @wrappedScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Wrapped'**
+  String get wrappedScreenTitle;
+
+  /// No description provided for @wrappedSlideCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String wrappedSlideCounter(int current, int total);
+
+  /// No description provided for @wrappedPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get wrappedPrevious;
+
+  /// No description provided for @wrappedNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get wrappedNext;
+
+  /// No description provided for @wrappedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wrappedDone;
+
+  /// No description provided for @wrappedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share summary'**
+  String get wrappedShare;
+
+  /// No description provided for @wrappedToneThriving.
+  ///
+  /// In en, this message translates to:
+  /// **'What a connected week!'**
+  String get wrappedToneThriving;
+
+  /// No description provided for @wrappedToneSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady steps together'**
+  String get wrappedToneSteady;
+
+  /// No description provided for @wrappedToneFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh week ahead'**
+  String get wrappedToneFresh;
+
+  /// No description provided for @wrappedCoverSubThriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family showed up for each other again and again.'**
+  String get wrappedCoverSubThriving;
+
+  /// No description provided for @wrappedCoverSubSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Small check-ins and honest reflections keep your family close.'**
+  String get wrappedCoverSubSteady;
+
+  /// No description provided for @wrappedCoverSubFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Every family has quiet weeks. Pick one small moment to share next.'**
+  String get wrappedCoverSubFresh;
+
+  /// No description provided for @wrappedMetricCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins'**
+  String get wrappedMetricCheckIns;
+
+  /// No description provided for @wrappedMetricAssessments.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments'**
+  String get wrappedMetricAssessments;
+
+  /// No description provided for @wrappedMetricMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Moments'**
+  String get wrappedMetricMoments;
+
+  /// No description provided for @wrappedChallengeSlideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge spotlight'**
+  String get wrappedChallengeSlideTitle;
+
+  /// No description provided for @wrappedChallengeCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% team completion'**
+  String wrappedChallengeCompletion(int percent);
+
+  /// No description provided for @wrappedChallengeCompletedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Week completed'**
+  String get wrappedChallengeCompletedBadge;
+
+  /// No description provided for @wrappedChallengeInProgressBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get wrappedChallengeInProgressBadge;
+
+  /// No description provided for @wrappedChallengeTopBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Most steady'**
+  String get wrappedChallengeTopBadge;
+
+  /// No description provided for @wrappedChallengeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a 7-day habit?'**
+  String get wrappedChallengeEmptyTitle;
+
+  /// No description provided for @wrappedChallengeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one practical idea from Advice and check in together for a week.'**
+  String get wrappedChallengeEmptyBody;
+
+  /// No description provided for @wrappedUnderstandingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding each other'**
+  String get wrappedUnderstandingTitle;
+
+  /// No description provided for @wrappedGapAlignedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'In sync'**
+  String get wrappedGapAlignedBadge;
+
+  /// No description provided for @wrappedGapTalkBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth a chat'**
+  String get wrappedGapTalkBadge;
+
+  /// No description provided for @wrappedTrendUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {dimension, select, warmth{warmth} other{demandingness}} perception rose by {delta} pts since last time.'**
+  String wrappedTrendUp(String name, String dimension, int delta);
+
+  /// No description provided for @wrappedTrendDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {dimension, select, warmth{warmth} other{demandingness}} perception shifted by {delta} pts since last time.'**
+  String wrappedTrendDown(String name, String dimension, int delta);
+
+  /// No description provided for @wrappedAssessmentsThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} assessments logged in the last 7 days'**
+  String wrappedAssessmentsThisWeek(int count);
+
+  /// No description provided for @wrappedUnderstandingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See both sides clearly'**
+  String get wrappedUnderstandingEmptyTitle;
+
+  /// No description provided for @wrappedUnderstandingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When parents and kids both complete an assessment, your alignment highlights appear here.'**
+  String get wrappedUnderstandingEmptyBody;
+
+  /// No description provided for @wrappedNextWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Into next week'**
+  String get wrappedNextWeekTitle;
+
+  /// No description provided for @wrappedNextWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Small, warm conversations add up faster than big lectures.'**
+  String get wrappedNextWeekBody;
+
+  /// No description provided for @wrappedCtaCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go check in today'**
+  String get wrappedCtaCheckIn;
+
+  /// No description provided for @wrappedCtaStartChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Advice for a challenge'**
+  String get wrappedCtaStartChallenge;
+
+  /// No description provided for @wrappedCtaTakeAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Take an assessment'**
+  String get wrappedCtaTakeAssessment;
+
+  /// No description provided for @wrappedCtaCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Compare'**
+  String get wrappedCtaCompare;
+
+  /// No description provided for @wrappedShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{family} · Weekly Family Wrapped ({range})\n• {checkIns} challenge check-ins\n• {assessments} assessments this week\n• {moments} family moments\n\nGrowing closer with FamilyFlow.'**
+  String wrappedShareText(
+    String family,
+    String range,
+    int checkIns,
+    int assessments,
+    int moments,
+  );
+
+  /// No description provided for @sandboxEntryWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Sample Family'**
+  String get sandboxEntryWelcome;
+
+  /// No description provided for @sandboxEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Home, Compare, Advice & Weekly Wrapped with demo data — no account needed.'**
+  String get sandboxEntrySubtitle;
+
+  /// No description provided for @sandboxEntryCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to see it in action first?'**
+  String get sandboxEntryCardTitle;
+
+  /// No description provided for @sandboxEntryCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore a sample family with charts, a 7-day challenge, and Weekly Wrapped before creating your own.'**
+  String get sandboxEntryCardBody;
+
+  /// No description provided for @sandboxEntryButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview sample family'**
+  String get sandboxEntryButton;
+
+  /// No description provided for @sandboxBannerBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Family · Demo'**
+  String get sandboxBannerBadge;
+
+  /// No description provided for @sandboxBannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive preview — nothing here is saved.'**
+  String get sandboxBannerHint;
+
+  /// No description provided for @sandboxSwitchRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewing as'**
+  String get sandboxSwitchRole;
+
+  /// No description provided for @sandboxRoleParent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (Parent)'**
+  String sandboxRoleParent(String name);
+
+  /// No description provided for @sandboxRoleChild.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (Teen)'**
+  String sandboxRoleChild(String name);
+
+  /// No description provided for @sandboxCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get sandboxCreateAccount;
+
+  /// No description provided for @sandboxExitDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit preview'**
+  String get sandboxExitDemo;
+
+  /// No description provided for @sandboxDemoOnlySnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: create or join a family to save your own progress.'**
+  String get sandboxDemoOnlySnack;
+
+  /// No description provided for @sandboxCheckedInSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in for demo! Your Weekly Wrapped updated live.'**
+  String get sandboxCheckedInSnack;
 }
 
 class _AppLocalizationsDelegate

@@ -16,6 +16,8 @@ import '../../../core/theme.dart';
 import '../../../core/ui_components.dart';
 import '../../../core/validators.dart';
 import '../../challenge/views/challenge_card.dart';
+import '../../wrapped/view_models/weekly_wrapped_view_model.dart';
+import '../../wrapped/views/weekly_wrapped_card.dart';
 import '../../mood_weather/views/mood_weather_card.dart';
 import '../../talk_deck/view_models/talk_deck_view_model.dart';
 import '../view_models/home_view_model.dart';
@@ -116,6 +118,59 @@ class _FamilySetup extends StatelessWidget {
                 onPressed: vm.busy ? null : () => _join(context),
                 icon: const Icon(Icons.vpn_key_outlined, size: 20),
                 label: Text(l.joinFamily),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        SoftCard(
+          color: context.palette.amberSoft.withValues(alpha: 0.55),
+          borderColor: context.palette.amberAccent.withValues(alpha: 0.35),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  IconBadge(
+                    icon: Icons.explore_outlined,
+                    background: context.palette.cardSurface.withValues(
+                      alpha: 0.9,
+                    ),
+                    foreground: context.palette.onAmberSoft,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.sandboxEntryCardTitle,
+                          style: text.titleMedium?.copyWith(
+                            color: context.palette.onAmberSoft,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l.sandboxEntryCardBody,
+                          style: text.bodySmall?.copyWith(
+                            color: context.palette.onAmberSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              FilledButton.tonalIcon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: context.palette.cardSurface,
+                  foregroundColor: context.palette.onAmberSoft,
+                ),
+                onPressed: () => context.push(Routes.sandbox),
+                icon: const Icon(Icons.explore_rounded, size: 19),
+                label: Text(l.sandboxEntryButton),
               ),
             ],
           ),
@@ -227,6 +282,9 @@ class _FamilyView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final vm = context.watch<HomeViewModel>();
+    final wrappedSummary = context.watch<WeeklyWrappedViewModel>().summaryFor(
+      l.formerMember,
+    );
     final scheme = Theme.of(context).colorScheme;
     final p = context.palette;
 
@@ -243,6 +301,16 @@ class _FamilyView extends StatelessWidget {
           delay: Duration(milliseconds: 70),
           child: _TalkDeckCard(),
         ),
+        if (wrappedSummary != null) ...[
+          const SizedBox(height: 14),
+          FadeSlideIn(
+            delay: const Duration(milliseconds: 35),
+            child: WeeklyWrappedCard(
+              summary: wrappedSummary,
+              onTap: () => context.push(Routes.wrapped),
+            ),
+          ),
+        ],
         const SizedBox(height: 14),
         const FadeSlideIn(
           delay: Duration(milliseconds: 105),

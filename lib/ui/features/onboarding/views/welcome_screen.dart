@@ -101,6 +101,17 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             const PressableScale(child: GoogleButton()),
+                            const SizedBox(height: 12),
+                            PressableScale(
+                              child: FilledButton.tonalIcon(
+                                onPressed: () => context.push(Routes.sandbox),
+                                icon: const Icon(
+                                  Icons.explore_outlined,
+                                  size: 20,
+                                ),
+                                label: Text(l.sandboxEntryWelcome),
+                              ),
+                            ),
                             const SizedBox(height: 8),
                             Center(
                               child: TextButton(

@@ -940,4 +940,201 @@ class AppLocalizationsZh extends AppLocalizations {
   String moodHistoryRowSummary(String name, int count, String todayMood) {
     return '$name：近 7 天打卡 $count 天，今天$todayMood';
   }
+
+  @override
+  String get wrappedCardTitle => '每周家庭回顾';
+
+  @override
+  String wrappedCardSubtitleActive(int checkIns, int moments) {
+    return '本周 $checkIns 次打卡 · $moments 条动态';
+  }
+
+  @override
+  String get wrappedCardSubtitleFresh => '回顾你们家庭这一周的点滴';
+
+  @override
+  String get wrappedCardAction => '查看';
+
+  @override
+  String get wrappedScreenTitle => '每周回顾';
+
+  @override
+  String wrappedSlideCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get wrappedPrevious => '上一页';
+
+  @override
+  String get wrappedNext => '下一页';
+
+  @override
+  String get wrappedDone => '完成';
+
+  @override
+  String get wrappedShare => '分享回顾';
+
+  @override
+  String get wrappedToneThriving => '默契满满的一周！';
+
+  @override
+  String get wrappedToneSteady => '稳步前行的这一周';
+
+  @override
+  String get wrappedToneFresh => '全新的一周正在开启';
+
+  @override
+  String get wrappedCoverSubThriving => '这一周，家人们一次次为彼此用心投入。';
+
+  @override
+  String get wrappedCoverSubSteady => '每一次小小的打卡与真诚回应，都在拉近彼此的距离。';
+
+  @override
+  String get wrappedCoverSubFresh => '每个家庭都有安静的一周，接下来选一件小事一起开始吧。';
+
+  @override
+  String get wrappedMetricCheckIns => '挑战打卡';
+
+  @override
+  String get wrappedMetricAssessments => '完成测评';
+
+  @override
+  String get wrappedMetricMoments => '家庭动态';
+
+  @override
+  String get wrappedChallengeSlideTitle => '挑战高光';
+
+  @override
+  String wrappedChallengeCompletion(int percent) {
+    return '全家完成度 $percent%';
+  }
+
+  @override
+  String get wrappedChallengeCompletedBadge => '本周已完成';
+
+  @override
+  String get wrappedChallengeInProgressBadge => '进行中';
+
+  @override
+  String get wrappedChallengeTopBadge => '最坚持';
+
+  @override
+  String get wrappedChallengeEmptyTitle => '准备好开启 7 天小挑战了吗？';
+
+  @override
+  String get wrappedChallengeEmptyBody => '从建议库挑一个贴合生活的小行动，全家一起坚持 7 天。';
+
+  @override
+  String get wrappedUnderstandingTitle => '彼此理解';
+
+  @override
+  String get wrappedGapAlignedBadge => '默契一致';
+
+  @override
+  String get wrappedGapTalkBadge => '聊聊会更懂彼此';
+
+  @override
+  String wrappedTrendUp(String name, String dimension, int delta) {
+    String _temp0 = intl.Intl.selectLogic(dimension, {
+      'warmth': '温暖回应',
+      'other': '规则要求',
+    });
+    return '相比上次，$name感受到的$_temp0提升了 $delta 分。';
+  }
+
+  @override
+  String wrappedTrendDown(String name, String dimension, int delta) {
+    String _temp0 = intl.Intl.selectLogic(dimension, {
+      'warmth': '温暖回应',
+      'other': '规则要求',
+    });
+    return '相比上次，$name感受到的$_temp0变化了 $delta 分。';
+  }
+
+  @override
+  String wrappedAssessmentsThisWeek(int count) {
+    return '最近 7 天共完成 $count 次测评';
+  }
+
+  @override
+  String get wrappedUnderstandingEmptyTitle => '看见彼此眼中的样子';
+
+  @override
+  String get wrappedUnderstandingEmptyBody => '当家长和孩子都完成测评后，你们的默契与差异亮点就会出现在这里。';
+
+  @override
+  String get wrappedNextWeekTitle => '开启下一周';
+
+  @override
+  String get wrappedNextWeekBody => '温暖而简短的日常对话，比长篇说教更能走近彼此。';
+
+  @override
+  String get wrappedCtaCheckIn => '去完成今日打卡';
+
+  @override
+  String get wrappedCtaStartChallenge => '去建议库挑一个挑战';
+
+  @override
+  String get wrappedCtaTakeAssessment => '去做一次测评';
+
+  @override
+  String get wrappedCtaCompare => '去对比页看看';
+
+  @override
+  String wrappedShareText(
+    String family,
+    String range,
+    int checkIns,
+    int assessments,
+    int moments,
+  ) {
+    return '$family · 每周家庭回顾（$range）\n• 挑战打卡 $checkIns 次\n• 本周测评 $assessments 次\n• 家庭动态 $moments 条\n\n用 FamilyFlow，让彼此更靠近。';
+  }
+
+  @override
+  String get sandboxEntryWelcome => '体验示例家庭';
+
+  @override
+  String get sandboxEntrySubtitle => '无需注册，用示例数据抢先体验首页、对比图、建议与每周回顾。';
+
+  @override
+  String get sandboxEntryCardTitle => '想先看看真实家庭的样子？';
+
+  @override
+  String get sandboxEntryCardBody => '在创建或加入家庭前，先体验示例家庭的对比图、7 天挑战和每周回顾。';
+
+  @override
+  String get sandboxEntryButton => '预览示例家庭';
+
+  @override
+  String get sandboxBannerBadge => '示例家庭 · 体验模式';
+
+  @override
+  String get sandboxBannerHint => '可交互预览，所有操作仅在本地演示，不会保存。';
+
+  @override
+  String get sandboxSwitchRole => '当前视角';
+
+  @override
+  String sandboxRoleParent(String name) {
+    return '$name（家长）';
+  }
+
+  @override
+  String sandboxRoleChild(String name) {
+    return '$name（孩子）';
+  }
+
+  @override
+  String get sandboxCreateAccount => '创建账号';
+
+  @override
+  String get sandboxExitDemo => '退出预览';
+
+  @override
+  String get sandboxDemoOnlySnack => '当前为体验模式：创建或加入家庭后即可保存真实进度。';
+
+  @override
+  String get sandboxCheckedInSnack => '已在体验模式中打卡！每周回顾数据已实时更新。';
 }
