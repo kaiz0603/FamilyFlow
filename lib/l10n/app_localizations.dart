@@ -1333,6 +1333,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @moodWeatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mood weather'**
+  String get moodWeatherTitle;
+
+  /// No description provided for @moodWeatherHomePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How does your sky feel today? Tap to share.'**
+  String get moodWeatherHomePrompt;
+
+  /// No description provided for @moodWeatherCheckedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{checked} of {total} checked in today'**
+  String moodWeatherCheckedCount(int checked, int total);
+
+  /// No description provided for @moodWeatherOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open forecast & notes'**
+  String get moodWeatherOpenAction;
+
+  /// No description provided for @moodWeatherAddNoteOrHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note & 7-day history'**
+  String get moodWeatherAddNoteOrHistory;
+
+  /// No description provided for @moodCheckInHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in for today'**
+  String get moodCheckInHeading;
+
+  /// No description provided for @moodUpdateHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Update today\'s weather'**
+  String get moodUpdateHeading;
+
+  /// No description provided for @moodWeatherComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick signal so your family knows how to meet you where you are.'**
+  String get moodWeatherComposerHint;
+
+  /// No description provided for @moodNeedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What would help today? (optional)'**
+  String get moodNeedHeading;
+
+  /// No description provided for @moodNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Short note (optional)'**
+  String get moodNoteLabel;
+
+  /// No description provided for @moodNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Big test tomorrow, or excited for dinner'**
+  String get moodNoteHint;
+
+  /// No description provided for @moodSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share weather'**
+  String get moodSaveAction;
+
+  /// No description provided for @moodUpdateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update weather'**
+  String get moodUpdateAction;
+
+  /// No description provided for @moodClearToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear today'**
+  String get moodClearToday;
+
+  /// No description provided for @moodWeatherSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mood weather saved.'**
+  String get moodWeatherSaved;
+
+  /// No description provided for @moodSunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny'**
+  String get moodSunny;
+
+  /// No description provided for @moodPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly cloudy'**
+  String get moodPartlyCloudy;
+
+  /// No description provided for @moodRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy'**
+  String get moodRainy;
+
+  /// No description provided for @moodStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stormy'**
+  String get moodStormy;
+
+  /// No description provided for @moodTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Foggy & tired'**
+  String get moodTired;
+
+  /// No description provided for @moodNeedSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet space'**
+  String get moodNeedSpace;
+
+  /// No description provided for @moodNeedListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening ear'**
+  String get moodNeedListen;
+
+  /// No description provided for @moodNeedHug.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm hug'**
+  String get moodNeedHug;
+
+  /// No description provided for @moodNeedCelebrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Good news'**
+  String get moodNeedCelebrate;
+
+  /// No description provided for @moodEmpathySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle care note'**
+  String get moodEmpathySectionTitle;
+
+  /// No description provided for @moodEmpathyStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is having a stormy day. Keeping your voice calm and offering a little patience can help ease the pressure.'**
+  String moodEmpathyStormy(String name);
+
+  /// No description provided for @moodEmpathyRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is having a rainy day. A kind check-in or small thoughtful gesture can go a long way.'**
+  String moodEmpathyRainy(String name);
+
+  /// No description provided for @moodEmpathyTired.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is running low on energy today. Keeping expectations light and giving room to rest can really help.'**
+  String moodEmpathyTired(String name);
+
+  /// No description provided for @moodEmpathySpace.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels {mood} today and could use some quiet space. Let them know you\'re nearby whenever they\'re ready.'**
+  String moodEmpathySpace(String name, String mood);
+
+  /// No description provided for @moodEmpathyListen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels {mood} today and would welcome a listening ear. Try hearing them out before offering fixes.'**
+  String moodEmpathyListen(String name, String mood);
+
+  /// No description provided for @moodEmpathyHug.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels {mood} today and could use a warm hug or small comforting gesture.'**
+  String moodEmpathyHug(String name, String mood);
+
+  /// No description provided for @moodEmpathyDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} checked in as {mood} today. A gentle moment of connection can make their day brighter.'**
+  String moodEmpathyDefault(String name, String mood);
+
+  /// No description provided for @moodTodayFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family sky today'**
+  String get moodTodayFamilyTitle;
+
+  /// No description provided for @moodNotCheckedInYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked in yet'**
+  String get moodNotCheckedInYet;
+
+  /// No description provided for @moodHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past 7 days'**
+  String get moodHistoryTitle;
+
+  /// No description provided for @moodHistoryRowSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {count} of 7 days checked in, today {todayMood}'**
+  String moodHistoryRowSummary(String name, int count, String todayMood);
 }
 
 class _AppLocalizationsDelegate

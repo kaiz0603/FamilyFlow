@@ -264,8 +264,15 @@ class FamilyRepository {
         .collection('assessments')
         .where('raterId', isEqualTo: uid)
         .get();
+    final moods = await _family(fid)
+        .collection('moodCheckIns')
+        .where('uid', isEqualTo: uid)
+        .get();
     final batch = _db.batch();
     for (final d in theirs.docs) {
+      batch.delete(d.reference);
+    }
+    for (final d in moods.docs) {
       batch.delete(d.reference);
     }
     return batch
@@ -288,6 +295,7 @@ class FamilyRepository {
         'joinRequests',
         'assessments',
         'challenges',
+        'moodCheckIns',
       ])
         for (final d in (await _family(fid).collection(sub).get()).docs)
           d.reference,

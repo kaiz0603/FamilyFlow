@@ -692,4 +692,130 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get delete => '删除';
+
+  @override
+  String get moodWeatherTitle => '今日情绪天气';
+
+  @override
+  String get moodWeatherHomePrompt => '今天心里的天气怎么样？点一下告诉家人。';
+
+  @override
+  String moodWeatherCheckedCount(int checked, int total) {
+    return '今天 $checked/$total 位家人已打卡';
+  }
+
+  @override
+  String get moodWeatherOpenAction => '查看详情与 7 天记录';
+
+  @override
+  String get moodWeatherAddNoteOrHistory => '写一句补充 · 7 天记录';
+
+  @override
+  String get moodCheckInHeading => '记录今天的天气';
+
+  @override
+  String get moodUpdateHeading => '更新今天的天气';
+
+  @override
+  String get moodWeatherComposerHint => '不用长篇大论，轻轻发个信号，让家人知道怎么陪你最舒服。';
+
+  @override
+  String get moodNeedHeading => '今天什么会让你更舒服？（可选）';
+
+  @override
+  String get moodNoteLabel => '补充一句（可选）';
+
+  @override
+  String get moodNoteHint => '比如：明天有考试有点紧张，或者今天发生了一件开心事';
+
+  @override
+  String get moodSaveAction => '打卡分享';
+
+  @override
+  String get moodUpdateAction => '更新打卡';
+
+  @override
+  String get moodClearToday => '撤销今天打卡';
+
+  @override
+  String get moodWeatherSaved => '今天的情绪天气已保存。';
+
+  @override
+  String get moodSunny => '晴朗';
+
+  @override
+  String get moodPartlyCloudy => '多云';
+
+  @override
+  String get moodRainy => '小雨';
+
+  @override
+  String get moodStormy => '雷雨';
+
+  @override
+  String get moodTired => '疲惫起雾';
+
+  @override
+  String get moodNeedSpace => '安静空间';
+
+  @override
+  String get moodNeedListen => '倾听陪伴';
+
+  @override
+  String get moodNeedHug => '温暖拥抱';
+
+  @override
+  String get moodNeedCelebrate => '分享喜悦';
+
+  @override
+  String get moodEmpathySectionTitle => '温柔提醒';
+
+  @override
+  String moodEmpathyStormy(String name) {
+    return '$name今天心里像在下雷雨。放轻语气、多留一点耐心，能帮对方卸下不少压力。';
+  }
+
+  @override
+  String moodEmpathyRainy(String name) {
+    return '$name今天心里有点小雨。一句轻声的关心或小小的体贴，可能会很暖心。';
+  }
+
+  @override
+  String moodEmpathyTired(String name) {
+    return '$name今天电量偏低。减少一点要求，给彼此留出喘口气和休息的空间会很有帮助。';
+  }
+
+  @override
+  String moodEmpathySpace(String name, String mood) {
+    return '$name今天状态是「$mood」，希望有一点安静空间。可以轻轻告诉对方：你随时在，等准备好再聊。';
+  }
+
+  @override
+  String moodEmpathyListen(String name, String mood) {
+    return '$name今天状态是「$mood」，希望有人倾听。先听对方说完，暂缓给建议，会更容易聊下去。';
+  }
+
+  @override
+  String moodEmpathyHug(String name, String mood) {
+    return '$name今天状态是「$mood」，一个温暖的拥抱或小小的安抚，可能正是对方此刻最需要的。';
+  }
+
+  @override
+  String moodEmpathyDefault(String name, String mood) {
+    return '$name今天打卡了「$mood」。找个轻松的片刻连接一下，会让今天更温暖。';
+  }
+
+  @override
+  String get moodTodayFamilyTitle => '今日家人晴雨表';
+
+  @override
+  String get moodNotCheckedInYet => '今天还没打卡';
+
+  @override
+  String get moodHistoryTitle => '近 7 天晴雨记录';
+
+  @override
+  String moodHistoryRowSummary(String name, int count, String todayMood) {
+    return '$name：近 7 天打卡 $count 天，今天$todayMood';
+  }
 }

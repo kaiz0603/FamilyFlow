@@ -325,6 +325,36 @@ service cloud.firestore {
         allow delete: if isParentMember(fid)
           || (signedIn() && resource.data.actorId == request.auth.uid);
       }
+
+      // Daily Mood Weather check-ins: one per member per calendar day ({YYYY-MM-DD}_{uid}).
+      match /moodCheckIns/{checkInId} {
+        function validMoodDate(d) {
+          return d is string && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+        }
+        function validMoodFields(m) {
+          return exactKeys(m, ['uid', 'date', 'mood', 'need', 'note', 'createdAt', 'updatedAt'])
+            && m.uid == request.auth.uid
+            && validMoodDate(m.date)
+            && checkInId == m.date + '_' + request.auth.uid
+            && m.mood in ['sunny', 'partly_cloudy', 'rainy', 'stormy', 'tired']
+            && (m.need == null || m.need in ['space', 'listen', 'hug', 'celebrate'])
+            && m.note is string && m.note.size() <= 120
+            && m.updatedAt == request.time;
+        }
+
+        allow read: if isMember(fid);
+        allow create: if isMember(fid)
+          && validMoodFields(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if isMember(fid)
+          && resource.data.uid == request.auth.uid
+          && validMoodFields(request.resource.data)
+          && request.resource.data.date == resource.data.date
+          && (request.resource.data.createdAt == resource.data.createdAt
+              || request.resource.data.createdAt == request.time);
+        allow delete: if isParentMember(fid)
+          || (signedIn() && resource.data.uid == request.auth.uid);
+      }
     }
   }
 }

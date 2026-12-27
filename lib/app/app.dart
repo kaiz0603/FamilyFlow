@@ -12,6 +12,7 @@ import '../data/repositories/auth_repository.dart';
 import '../data/repositories/challenge_repository.dart';
 import '../data/repositories/content_repository.dart';
 import '../data/repositories/family_repository.dart';
+import '../data/repositories/mood_weather_repository.dart';
 import '../data/repositories/profile_repository.dart';
 import '../data/repositories/reminder_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -28,6 +29,7 @@ class FamilyFlowApp extends StatefulWidget {
     required this.families,
     required this.assessments,
     required this.challenges,
+    required this.moods,
     required this.content,
     required this.reminders,
     required this.assistant,
@@ -39,6 +41,7 @@ class FamilyFlowApp extends StatefulWidget {
   final FamilyRepository families;
   final AssessmentRepository assessments;
   final ChallengeRepository challenges;
+  final MoodWeatherRepository moods;
   final ContentRepository content;
   final ReminderRepository reminders;
   final AssistantRepository assistant;
@@ -92,6 +95,7 @@ class _FamilyFlowAppState extends State<FamilyFlowApp> {
         Provider.value(value: widget.families),
         Provider.value(value: widget.assessments),
         Provider.value(value: widget.challenges),
+        Provider.value(value: widget.moods),
         Provider.value(value: widget.content),
         Provider.value(value: widget.reminders),
         Provider.value(value: widget.assistant),

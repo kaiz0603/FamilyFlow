@@ -16,6 +16,7 @@ import '../../../core/theme.dart';
 import '../../../core/ui_components.dart';
 import '../../../core/validators.dart';
 import '../../challenge/views/challenge_card.dart';
+import '../../mood_weather/views/mood_weather_card.dart';
 import '../view_models/home_view_model.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -233,18 +234,23 @@ class _FamilyView extends StatelessWidget {
         const FadeSlideIn(child: ChallengeCard()),
         const SizedBox(height: 16),
         const FadeSlideIn(
-          delay: Duration(milliseconds: 45),
+          delay: Duration(milliseconds: 35),
+          child: MoodWeatherCard(),
+        ),
+        const SizedBox(height: 16),
+        const FadeSlideIn(
+          delay: Duration(milliseconds: 70),
           child: _AssessmentCard(),
         ),
         const SizedBox(height: 14),
         const FadeSlideIn(
-          delay: Duration(milliseconds: 90),
+          delay: Duration(milliseconds: 105),
           child: _AssistantCard(),
         ),
         if (vm.isParent) ...[
           const SizedBox(height: 16),
           const FadeSlideIn(
-            delay: Duration(milliseconds: 135),
+            delay: Duration(milliseconds: 140),
             child: _InviteCard(),
           ),
         ],

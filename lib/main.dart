@@ -14,6 +14,7 @@ import 'data/repositories/auth_repository.dart';
 import 'data/repositories/challenge_repository.dart';
 import 'data/repositories/content_repository.dart';
 import 'data/repositories/family_repository.dart';
+import 'data/repositories/mood_weather_repository.dart';
 import 'data/repositories/profile_repository.dart';
 import 'data/repositories/reminder_repository.dart';
 import 'data/services/assistant_service.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
       families: FamilyRepository(FirebaseFirestore.instance),
       assessments: AssessmentRepository(FirebaseFirestore.instance),
       challenges: ChallengeRepository(FirebaseFirestore.instance),
+      moods: MoodWeatherRepository(FirebaseFirestore.instance),
       content: ContentRepository(),
       reminders: ReminderRepository(LocalNotificationService()),
       assistant: AssistantRepository(

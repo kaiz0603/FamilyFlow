@@ -17,6 +17,8 @@ import '../ui/features/compare/view_models/compare_view_model.dart';
 import '../ui/features/compare/views/compare_screen.dart';
 import '../ui/features/home/view_models/home_view_model.dart';
 import '../ui/features/home/views/home_screen.dart';
+import '../ui/features/mood_weather/view_models/mood_weather_view_model.dart';
+import '../ui/features/mood_weather/views/mood_weather_screen.dart';
 import '../ui/features/onboarding/view_models/auth_view_model.dart';
 import '../ui/features/onboarding/view_models/profile_setup_view_model.dart';
 import '../ui/features/onboarding/views/profile_setup_screen.dart';
@@ -37,6 +39,7 @@ abstract final class Routes {
   static const compare = '/compare';
   static const advice = '/advice';
   static const settings = '/settings';
+  static const moodWeather = '/mood-weather';
   static String assistant([int? focus]) =>
       focus == null ? '/assistant' : '/assistant?focus=$focus';
 
@@ -147,6 +150,17 @@ GoRouter createRouter(Session session) => GoRouter(
       ),
     ),
     GoRoute(
+      path: Routes.moodWeather,
+      builder: (context, _) => ChangeNotifierProvider(
+        create: (c) => MoodWeatherViewModel(
+          session: c.read(),
+          families: c.read(),
+          moods: c.read(),
+        ),
+        child: const MoodWeatherScreen(),
+      ),
+    ),
+    GoRoute(
       path: '/challenge/start',
       builder: (context, state) => ChangeNotifierProvider(
         create: (c) => ChallengeViewModel(
@@ -181,6 +195,13 @@ GoRouter createRouter(Session session) => GoRouter(
                       session: c.read(),
                       families: c.read(),
                       challenges: c.read(),
+                    ),
+                  ),
+                  ChangeNotifierProvider(
+                    create: (c) => MoodWeatherViewModel(
+                      session: c.read(),
+                      families: c.read(),
+                      moods: c.read(),
                     ),
                   ),
                 ],

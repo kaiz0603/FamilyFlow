@@ -737,4 +737,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get moodWeatherTitle => 'Today\'s mood weather';
+
+  @override
+  String get moodWeatherHomePrompt =>
+      'How does your sky feel today? Tap to share.';
+
+  @override
+  String moodWeatherCheckedCount(int checked, int total) {
+    return '$checked of $total checked in today';
+  }
+
+  @override
+  String get moodWeatherOpenAction => 'Open forecast & notes';
+
+  @override
+  String get moodWeatherAddNoteOrHistory => 'Add note & 7-day history';
+
+  @override
+  String get moodCheckInHeading => 'Check in for today';
+
+  @override
+  String get moodUpdateHeading => 'Update today\'s weather';
+
+  @override
+  String get moodWeatherComposerHint =>
+      'A quick signal so your family knows how to meet you where you are.';
+
+  @override
+  String get moodNeedHeading => 'What would help today? (optional)';
+
+  @override
+  String get moodNoteLabel => 'Short note (optional)';
+
+  @override
+  String get moodNoteHint => 'e.g. Big test tomorrow, or excited for dinner';
+
+  @override
+  String get moodSaveAction => 'Share weather';
+
+  @override
+  String get moodUpdateAction => 'Update weather';
+
+  @override
+  String get moodClearToday => 'Clear today';
+
+  @override
+  String get moodWeatherSaved => 'Today\'s mood weather saved.';
+
+  @override
+  String get moodSunny => 'Sunny';
+
+  @override
+  String get moodPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String get moodRainy => 'Rainy';
+
+  @override
+  String get moodStormy => 'Stormy';
+
+  @override
+  String get moodTired => 'Foggy & tired';
+
+  @override
+  String get moodNeedSpace => 'Quiet space';
+
+  @override
+  String get moodNeedListen => 'Listening ear';
+
+  @override
+  String get moodNeedHug => 'Warm hug';
+
+  @override
+  String get moodNeedCelebrate => 'Good news';
+
+  @override
+  String get moodEmpathySectionTitle => 'Gentle care note';
+
+  @override
+  String moodEmpathyStormy(String name) {
+    return '$name is having a stormy day. Keeping your voice calm and offering a little patience can help ease the pressure.';
+  }
+
+  @override
+  String moodEmpathyRainy(String name) {
+    return '$name is having a rainy day. A kind check-in or small thoughtful gesture can go a long way.';
+  }
+
+  @override
+  String moodEmpathyTired(String name) {
+    return '$name is running low on energy today. Keeping expectations light and giving room to rest can really help.';
+  }
+
+  @override
+  String moodEmpathySpace(String name, String mood) {
+    return '$name feels $mood today and could use some quiet space. Let them know you\'re nearby whenever they\'re ready.';
+  }
+
+  @override
+  String moodEmpathyListen(String name, String mood) {
+    return '$name feels $mood today and would welcome a listening ear. Try hearing them out before offering fixes.';
+  }
+
+  @override
+  String moodEmpathyHug(String name, String mood) {
+    return '$name feels $mood today and could use a warm hug or small comforting gesture.';
+  }
+
+  @override
+  String moodEmpathyDefault(String name, String mood) {
+    return '$name checked in as $mood today. A gentle moment of connection can make their day brighter.';
+  }
+
+  @override
+  String get moodTodayFamilyTitle => 'Family sky today';
+
+  @override
+  String get moodNotCheckedInYet => 'Not checked in yet';
+
+  @override
+  String get moodHistoryTitle => 'Past 7 days';
+
+  @override
+  String moodHistoryRowSummary(String name, int count, String todayMood) {
+    return '$name: $count of 7 days checked in, today $todayMood';
+  }
 }
