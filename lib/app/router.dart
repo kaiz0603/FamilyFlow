@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show ValueKey;
+import 'package:material_ui/material_ui.dart' show Localizations, ValueKey;
 import 'package:provider/provider.dart';
 
 import '../ui/core/shell_scaffold.dart';
@@ -23,8 +23,12 @@ import '../ui/features/onboarding/views/profile_setup_screen.dart';
 import '../ui/features/onboarding/views/sign_in_screen.dart';
 import '../ui/features/onboarding/views/sign_up_screen.dart';
 import '../ui/features/onboarding/views/welcome_screen.dart';
+import '../ui/features/sandbox/view_models/sandbox_view_model.dart';
+import '../ui/features/sandbox/views/sandbox_screen.dart';
 import '../ui/features/settings/view_models/settings_view_model.dart';
 import '../ui/features/settings/views/settings_screen.dart';
+import '../ui/features/wrapped/view_models/weekly_wrapped_view_model.dart';
+import '../ui/features/wrapped/views/weekly_wrapped_screen.dart';
 import 'session.dart';
 
 abstract final class Routes {
@@ -37,6 +41,10 @@ abstract final class Routes {
   static const compare = '/compare';
   static const advice = '/advice';
   static const settings = '/settings';
+  static const wrapped = '/wrapped';
+  static const sandbox = '/sandbox';
+  static String sandboxTab([String? tab]) =>
+      tab == null ? sandbox : '$sandbox?tab=$tab';
   static String assistant([int? focus]) =>
       focus == null ? '/assistant' : '/assistant?focus=$focus';
 
@@ -58,7 +66,9 @@ abstract final class Routes {
 String? gate(SessionStatus status, String location) => switch (status) {
   SessionStatus.loading => location == Routes.splash ? null : Routes.splash,
   SessionStatus.signedOut =>
-    Routes.signedOutOnly.contains(location) ? null : Routes.welcome,
+    Routes.signedOutOnly.contains(location) || location == Routes.sandbox
+        ? null
+        : Routes.welcome,
   SessionStatus.needsProfile =>
     location == Routes.profileSetup ? null : Routes.profileSetup,
   SessionStatus.ready =>
@@ -80,6 +90,39 @@ GoRouter createRouter(Session session) => GoRouter(
       builder: (context, _) => ChangeNotifierProvider(
         create: (c) => AuthViewModel(auth: c.read()),
         child: const WelcomeScreen(),
+      ),
+    ),
+    GoRoute(
+      path: Routes.sandbox,
+      builder: (context, state) {
+        final tab = switch (state.uri.queryParameters['tab']) {
+          'compare' => SandboxTab.compare,
+          'advice' => SandboxTab.advice,
+          _ => SandboxTab.home,
+        };
+        final lang =
+            context.read<Session>().locale?.languageCode ??
+            Localizations.localeOf(context).languageCode;
+        return ChangeNotifierProvider(
+          create: (c) => SandboxViewModel(
+            content: c.read(),
+            languageCode: lang,
+            initialTab: tab,
+          ),
+          child: const SandboxScreen(),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.wrapped,
+      builder: (context, _) => ChangeNotifierProvider(
+        create: (c) => WeeklyWrappedViewModel(
+          session: c.read(),
+          families: c.read(),
+          challenges: c.read(),
+          assessments: c.read(),
+        ),
+        child: const WeeklyWrappedScreen(),
       ),
     ),
     GoRoute(
@@ -181,6 +224,14 @@ GoRouter createRouter(Session session) => GoRouter(
                       session: c.read(),
                       families: c.read(),
                       challenges: c.read(),
+                    ),
+                  ),
+                  ChangeNotifierProvider(
+                    create: (c) => WeeklyWrappedViewModel(
+                      session: c.read(),
+                      families: c.read(),
+                      challenges: c.read(),
+                      assessments: c.read(),
                     ),
                   ),
                 ],

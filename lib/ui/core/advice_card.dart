@@ -15,10 +15,12 @@ class AdviceCard extends StatelessWidget {
     super.key,
     required this.advice,
     this.initiallyExpanded = false,
+    this.allowStartChallenge = true,
   });
 
   final Advice advice;
   final bool initiallyExpanded;
+  final bool allowStartChallenge;
 
   @override
   Widget build(BuildContext context) {
@@ -148,8 +150,9 @@ class AdviceCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Advice-only mode (no Family) has nobody to share a Challenge with.
-                if (context.watch<Session>().profile?.familyId != null) ...[
+                // Advice-only mode (no Family) or Sandbox has nobody to share a Challenge with.
+                if (allowStartChallenge &&
+                    context.watch<Session>().profile?.familyId != null) ...[
                   const SizedBox(height: 12),
                   Align(
                     alignment: Alignment.centerRight,

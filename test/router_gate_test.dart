@@ -14,6 +14,8 @@ void main() {
     }
     expect(gate(SessionStatus.signedOut, Routes.settings), Routes.welcome);
     expect(gate(SessionStatus.signedOut, Routes.profileSetup), Routes.welcome);
+    expect(gate(SessionStatus.signedOut, Routes.wrapped), Routes.welcome);
+    expect(gate(SessionStatus.signedOut, Routes.sandbox), isNull);
   });
 
   test('no profile is held at profile setup', () {
@@ -30,5 +32,7 @@ void main() {
     expect(gate(SessionStatus.ready, Routes.profileSetup), Routes.home);
     expect(gate(SessionStatus.ready, Routes.splash), Routes.home);
     expect(gate(SessionStatus.ready, Routes.settings), isNull);
+    expect(gate(SessionStatus.ready, Routes.wrapped), isNull);
+    expect(gate(SessionStatus.ready, Routes.sandbox), isNull);
   });
 }

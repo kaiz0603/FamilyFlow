@@ -419,5 +419,153 @@
   "assistantAskAbout": "Ask the Assistant",
   "assistantThinking": "Thinking…",
   "retry": "Retry",
-  "delete": "Delete"
+  "delete": "Delete",
+  "wrappedCardTitle": "Weekly Family Wrapped",
+  "wrappedCardSubtitleActive": "{checkIns} check-ins · {moments} moments this week",
+  "@wrappedCardSubtitleActive": {
+    "placeholders": {
+      "checkIns": {
+        "type": "int"
+      },
+      "moments": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedCardSubtitleFresh": "See your family's week in review",
+  "wrappedCardAction": "View",
+  "wrappedScreenTitle": "Weekly Wrapped",
+  "wrappedSlideCounter": "{current} / {total}",
+  "@wrappedSlideCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedPrevious": "Back",
+  "wrappedNext": "Next",
+  "wrappedDone": "Done",
+  "wrappedShare": "Share summary",
+  "wrappedToneThriving": "What a connected week!",
+  "wrappedToneSteady": "Steady steps together",
+  "wrappedToneFresh": "A fresh week ahead",
+  "wrappedCoverSubThriving": "Your family showed up for each other again and again.",
+  "wrappedCoverSubSteady": "Small check-ins and honest reflections keep your family close.",
+  "wrappedCoverSubFresh": "Every family has quiet weeks. Pick one small moment to share next.",
+  "wrappedMetricCheckIns": "Check-ins",
+  "wrappedMetricAssessments": "Assessments",
+  "wrappedMetricMoments": "Moments",
+  "wrappedChallengeSlideTitle": "Challenge spotlight",
+  "wrappedChallengeCompletion": "{percent}% team completion",
+  "@wrappedChallengeCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedChallengeCompletedBadge": "Week completed",
+  "wrappedChallengeInProgressBadge": "In progress",
+  "wrappedChallengeTopBadge": "Most steady",
+  "wrappedChallengeEmptyTitle": "Ready for a 7-day habit?",
+  "wrappedChallengeEmptyBody": "Pick one practical idea from Advice and check in together for a week.",
+  "wrappedUnderstandingTitle": "Understanding each other",
+  "wrappedGapAlignedBadge": "In sync",
+  "wrappedGapTalkBadge": "Worth a chat",
+  "wrappedTrendUp": "{name}'s {dimension, select, warmth{warmth} other{demandingness}} perception rose by {delta} pts since last time.",
+  "@wrappedTrendUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dimension": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedTrendDown": "{name}'s {dimension, select, warmth{warmth} other{demandingness}} perception shifted by {delta} pts since last time.",
+  "@wrappedTrendDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dimension": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedAssessmentsThisWeek": "{count} assessments logged in the last 7 days",
+  "@wrappedAssessmentsThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedUnderstandingEmptyTitle": "See both sides clearly",
+  "wrappedUnderstandingEmptyBody": "When parents and kids both complete an assessment, your alignment highlights appear here.",
+  "wrappedNextWeekTitle": "Into next week",
+  "wrappedNextWeekBody": "Small, warm conversations add up faster than big lectures.",
+  "wrappedCtaCheckIn": "Go check in today",
+  "wrappedCtaStartChallenge": "Browse Advice for a challenge",
+  "wrappedCtaTakeAssessment": "Take an assessment",
+  "wrappedCtaCompare": "Explore Compare",
+  "wrappedShareText": "{family} · Weekly Family Wrapped ({range})\n• {checkIns} challenge check-ins\n• {assessments} assessments this week\n• {moments} family moments\n\nGrowing closer with FamilyFlow.",
+  "@wrappedShareText": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "checkIns": {
+        "type": "int"
+      },
+      "assessments": {
+        "type": "int"
+      },
+      "moments": {
+        "type": "int"
+      }
+    }
+  },
+  "sandboxEntryWelcome": "Explore Sample Family",
+  "sandboxEntrySubtitle": "Try Home, Compare, Advice & Weekly Wrapped with demo data — no account needed.",
+  "sandboxEntryCardTitle": "Want to see it in action first?",
+  "sandboxEntryCardBody": "Explore a sample family with charts, a 7-day challenge, and Weekly Wrapped before creating your own.",
+  "sandboxEntryButton": "Preview sample family",
+  "sandboxBannerBadge": "Sample Family · Demo",
+  "sandboxBannerHint": "Interactive preview — nothing here is saved.",
+  "sandboxSwitchRole": "Viewing as",
+  "sandboxRoleParent": "{name} (Parent)",
+  "@sandboxRoleParent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxRoleChild": "{name} (Teen)",
+  "@sandboxRoleChild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxCreateAccount": "Create account",
+  "sandboxExitDemo": "Exit preview",
+  "sandboxDemoOnlySnack": "Demo mode: create or join a family to save your own progress.",
+  "sandboxCheckedInSnack": "Checked in for demo! Your Weekly Wrapped updated live."
 }

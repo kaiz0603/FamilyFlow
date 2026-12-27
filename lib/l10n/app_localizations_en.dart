@@ -737,4 +737,212 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get wrappedCardTitle => 'Weekly Family Wrapped';
+
+  @override
+  String wrappedCardSubtitleActive(int checkIns, int moments) {
+    return '$checkIns check-ins · $moments moments this week';
+  }
+
+  @override
+  String get wrappedCardSubtitleFresh => 'See your family\'s week in review';
+
+  @override
+  String get wrappedCardAction => 'View';
+
+  @override
+  String get wrappedScreenTitle => 'Weekly Wrapped';
+
+  @override
+  String wrappedSlideCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get wrappedPrevious => 'Back';
+
+  @override
+  String get wrappedNext => 'Next';
+
+  @override
+  String get wrappedDone => 'Done';
+
+  @override
+  String get wrappedShare => 'Share summary';
+
+  @override
+  String get wrappedToneThriving => 'What a connected week!';
+
+  @override
+  String get wrappedToneSteady => 'Steady steps together';
+
+  @override
+  String get wrappedToneFresh => 'A fresh week ahead';
+
+  @override
+  String get wrappedCoverSubThriving =>
+      'Your family showed up for each other again and again.';
+
+  @override
+  String get wrappedCoverSubSteady =>
+      'Small check-ins and honest reflections keep your family close.';
+
+  @override
+  String get wrappedCoverSubFresh =>
+      'Every family has quiet weeks. Pick one small moment to share next.';
+
+  @override
+  String get wrappedMetricCheckIns => 'Check-ins';
+
+  @override
+  String get wrappedMetricAssessments => 'Assessments';
+
+  @override
+  String get wrappedMetricMoments => 'Moments';
+
+  @override
+  String get wrappedChallengeSlideTitle => 'Challenge spotlight';
+
+  @override
+  String wrappedChallengeCompletion(int percent) {
+    return '$percent% team completion';
+  }
+
+  @override
+  String get wrappedChallengeCompletedBadge => 'Week completed';
+
+  @override
+  String get wrappedChallengeInProgressBadge => 'In progress';
+
+  @override
+  String get wrappedChallengeTopBadge => 'Most steady';
+
+  @override
+  String get wrappedChallengeEmptyTitle => 'Ready for a 7-day habit?';
+
+  @override
+  String get wrappedChallengeEmptyBody =>
+      'Pick one practical idea from Advice and check in together for a week.';
+
+  @override
+  String get wrappedUnderstandingTitle => 'Understanding each other';
+
+  @override
+  String get wrappedGapAlignedBadge => 'In sync';
+
+  @override
+  String get wrappedGapTalkBadge => 'Worth a chat';
+
+  @override
+  String wrappedTrendUp(String name, String dimension, int delta) {
+    String _temp0 = intl.Intl.selectLogic(dimension, {
+      'warmth': 'warmth',
+      'other': 'demandingness',
+    });
+    return '$name\'s $_temp0 perception rose by $delta pts since last time.';
+  }
+
+  @override
+  String wrappedTrendDown(String name, String dimension, int delta) {
+    String _temp0 = intl.Intl.selectLogic(dimension, {
+      'warmth': 'warmth',
+      'other': 'demandingness',
+    });
+    return '$name\'s $_temp0 perception shifted by $delta pts since last time.';
+  }
+
+  @override
+  String wrappedAssessmentsThisWeek(int count) {
+    return '$count assessments logged in the last 7 days';
+  }
+
+  @override
+  String get wrappedUnderstandingEmptyTitle => 'See both sides clearly';
+
+  @override
+  String get wrappedUnderstandingEmptyBody =>
+      'When parents and kids both complete an assessment, your alignment highlights appear here.';
+
+  @override
+  String get wrappedNextWeekTitle => 'Into next week';
+
+  @override
+  String get wrappedNextWeekBody =>
+      'Small, warm conversations add up faster than big lectures.';
+
+  @override
+  String get wrappedCtaCheckIn => 'Go check in today';
+
+  @override
+  String get wrappedCtaStartChallenge => 'Browse Advice for a challenge';
+
+  @override
+  String get wrappedCtaTakeAssessment => 'Take an assessment';
+
+  @override
+  String get wrappedCtaCompare => 'Explore Compare';
+
+  @override
+  String wrappedShareText(
+    String family,
+    String range,
+    int checkIns,
+    int assessments,
+    int moments,
+  ) {
+    return '$family · Weekly Family Wrapped ($range)\n• $checkIns challenge check-ins\n• $assessments assessments this week\n• $moments family moments\n\nGrowing closer with FamilyFlow.';
+  }
+
+  @override
+  String get sandboxEntryWelcome => 'Explore Sample Family';
+
+  @override
+  String get sandboxEntrySubtitle =>
+      'Try Home, Compare, Advice & Weekly Wrapped with demo data — no account needed.';
+
+  @override
+  String get sandboxEntryCardTitle => 'Want to see it in action first?';
+
+  @override
+  String get sandboxEntryCardBody =>
+      'Explore a sample family with charts, a 7-day challenge, and Weekly Wrapped before creating your own.';
+
+  @override
+  String get sandboxEntryButton => 'Preview sample family';
+
+  @override
+  String get sandboxBannerBadge => 'Sample Family · Demo';
+
+  @override
+  String get sandboxBannerHint =>
+      'Interactive preview — nothing here is saved.';
+
+  @override
+  String get sandboxSwitchRole => 'Viewing as';
+
+  @override
+  String sandboxRoleParent(String name) {
+    return '$name (Parent)';
+  }
+
+  @override
+  String sandboxRoleChild(String name) {
+    return '$name (Teen)';
+  }
+
+  @override
+  String get sandboxCreateAccount => 'Create account';
+
+  @override
+  String get sandboxExitDemo => 'Exit preview';
+
+  @override
+  String get sandboxDemoOnlySnack =>
+      'Demo mode: create or join a family to save your own progress.';
+
+  @override
+  String get sandboxCheckedInSnack =>
+      'Checked in for demo! Your Weekly Wrapped updated live.';
 }
