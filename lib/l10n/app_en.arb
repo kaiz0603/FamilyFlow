@@ -392,16 +392,28 @@
     }
   },
   "activityChallengeFinished": "A Challenge week finished",
+  "activityShowAll": "Show all ({count})",
+  "@activityShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityShowLess": "Show less",
   "settingsReminders": "Reminders",
   "remindersWeekly": "Weekly check-in",
   "remindersWeeklySubtitle": "Once a week: how is the family doing?",
   "remindersDaily": "Daily Challenge check-in",
   "remindersDailySubtitle": "Every day of a Challenge you take part in, until you check in.",
+  "remindersEvening": "Evening mood & talk",
+  "remindersEveningSubtitle": "A gentle evening nudge to share your mood weather or draw tonight's Talk Card.",
   "remindersDay": "Day",
   "remindersTime": "Time",
   "remindersPermissionDenied": "Notifications are blocked for this app. Allow them in the system settings to get Reminders.",
   "reminderWeeklyBody": "Take a minute to check in with your family.",
   "reminderDailyBody": "Don't forget today's Challenge check-in.",
+  "reminderEveningBody": "How's your sky tonight? Share your mood weather or draw a Talk Card.",
   "privacyPolicy": "Privacy policy",
   "errAssistantBusy": "The Assistant is busy right now. Please try again in a minute.",
   "errAssistantBlocked": "The Assistant can't answer that. Try saying it another way. If you or someone in your family feels unsafe, contact your local emergency services, a school counsellor or a professional now.",
@@ -594,13 +606,16 @@
     }
   },
   "wrappedCardTitle": "Weekly Family Wrapped",
-  "wrappedCardSubtitleActive": "{checkIns} check-ins · {moments} moments this week",
+  "wrappedCardSubtitleActive": "{checkIns, plural, =1{1 check-in} other{{checkIns} check-ins}} · {moods, plural, =1{1 mood} other{{moods} moods}} · {talks, plural, =1{1 talk} other{{talks} talks}}",
   "@wrappedCardSubtitleActive": {
     "placeholders": {
       "checkIns": {
         "type": "int"
       },
-      "moments": {
+      "moods": {
+        "type": "int"
+      },
+      "talks": {
         "type": "int"
       }
     }
@@ -630,8 +645,62 @@
   "wrappedCoverSubSteady": "Small check-ins and honest reflections keep your family close.",
   "wrappedCoverSubFresh": "Every family has quiet weeks. Pick one small moment to share next.",
   "wrappedMetricCheckIns": "Check-ins",
+  "wrappedMetricMoods": "Mood skies",
+  "wrappedMetricTalks": "Talks revealed",
   "wrappedMetricAssessments": "Assessments",
   "wrappedMetricMoments": "Moments",
+  "wrappedConnectionMoodTitle": "Family mood weather",
+  "wrappedMoodDominant": "Mostly {mood} this week",
+  "@wrappedMoodDominant": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "wrappedMoodSummary": "{count, plural, =1{1 check-in} other{{count} check-ins}} from {members, plural, =1{1 family member} other{{members} family members}}",
+  "@wrappedMoodSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "members": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedMoodRoughCareNote": "Showing up honestly on rainy or low-energy days builds quiet trust.",
+  "wrappedMoodEmptyTitle": "Check in with your family sky",
+  "wrappedMoodEmptyBody": "Tap a weather icon on Home each day so everyone knows how to meet you where you are.",
+  "wrappedConnectionTalkTitle": "Talk Deck moments",
+  "wrappedTalkSummaryRevealed": "{revealed, plural, =1{1 Talk Card revealed together} other{{revealed} Talk Cards revealed together}}",
+  "@wrappedTalkSummaryRevealed": {
+    "placeholders": {
+      "revealed": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedTalkReflectionsCount": "{count, plural, =1{1 honest thought sealed this week.} other{{count} honest thoughts sealed this week.}}",
+  "@wrappedTalkReflectionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedTalkSealedOnlyTitle": "{count, plural, =1{1 thought sealed so far} other{{count} thoughts sealed so far}}",
+  "@wrappedTalkSealedOnlyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wrappedTalkSealedOnlyBody": "One more family member answering unlocks a mutual reveal together.",
+  "wrappedTalkPendingCallout": "Someone in your family sealed a card waiting for your answer.",
+  "wrappedTalkEmptyTitle": "Ready for a gentle conversation?",
+  "wrappedTalkEmptyBody": "Draw a Talk Card on Home, seal your thought, and reveal answers together.",
   "wrappedChallengeSlideTitle": "Challenge spotlight",
   "wrappedChallengeCompletion": "{percent}% team completion",
   "@wrappedChallengeCompletion": {
@@ -690,10 +759,12 @@
   "wrappedNextWeekTitle": "Into next week",
   "wrappedNextWeekBody": "Small, warm conversations add up faster than big lectures.",
   "wrappedCtaCheckIn": "Go check in today",
+  "wrappedCtaRevealTalk": "Answer tonight's Talk Card",
+  "wrappedCtaCheckInMood": "Share today's mood weather",
   "wrappedCtaStartChallenge": "Browse Advice for a challenge",
   "wrappedCtaTakeAssessment": "Take an assessment",
   "wrappedCtaCompare": "Explore Compare",
-  "wrappedShareText": "{family} · Weekly Family Wrapped ({range})\n• {checkIns} challenge check-ins\n• {assessments} assessments this week\n• {moments} family moments\n\nGrowing closer with FamilyFlow.",
+  "wrappedShareText": "{family} · Weekly Family Wrapped ({range})\n• {checkIns} challenge check-ins\n• {moods} mood weather check-ins\n• {talks} Talk Cards revealed\n• {assessments} assessments this week\n\nGrowing closer with FamilyFlow.",
   "@wrappedShareText": {
     "placeholders": {
       "family": {
@@ -705,10 +776,13 @@
       "checkIns": {
         "type": "int"
       },
-      "assessments": {
+      "moods": {
         "type": "int"
       },
-      "moments": {
+      "talks": {
+        "type": "int"
+      },
+      "assessments": {
         "type": "int"
       }
     }

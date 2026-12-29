@@ -65,6 +65,7 @@ class _FamilyFlowAppState extends State<FamilyFlowApp> {
     session: _session,
     challenges: widget.challenges,
     reminders: widget.reminders,
+    moods: widget.moods,
   );
   late final GoRouter _router = createRouter(_session);
 

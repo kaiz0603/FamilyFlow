@@ -3,6 +3,8 @@ import '../assessment/scoring.dart';
 import 'assessment.dart';
 import 'challenge.dart';
 import 'family.dart';
+import 'mood_weather.dart';
+import 'talk_deck.dart';
 import 'user_profile.dart';
 
 /// Overall emotional tone of the Weekly Family Wrapped cover card.
@@ -11,6 +13,8 @@ enum WrappedTone { thriving, steady, freshStart }
 /// Contextual next step suggested on the final slide.
 enum WrappedNextStep {
   checkInChallenge,
+  revealTalkCard,
+  checkInMood,
   startChallenge,
   takeAssessment,
   exploreCompare,
@@ -86,6 +90,14 @@ class WeeklyWrappedSummary {
     required this.trendHighlight,
     required this.activitiesInWeek,
     required this.newMembersInWeek,
+    this.moodCheckInsInWeek = 0,
+    this.moodWeatherCounts = const {},
+    this.dominantMood,
+    this.moodParticipantsCount = 0,
+    this.roughMoodCount = 0,
+    this.talkRevealedInWeek = 0,
+    this.talkReflectionsInWeek = 0,
+    this.talkPendingForViewer = false,
     required this.tone,
     required this.nextStep,
   });
@@ -114,6 +126,19 @@ class WeeklyWrappedSummary {
 
   final int activitiesInWeek;
   final int newMembersInWeek;
+
+  /// Daily Mood Weather check-ins logged across the family in the past 7 days.
+  final int moodCheckInsInWeek;
+  final Map<MoodWeather, int> moodWeatherCounts;
+  final MoodWeather? dominantMood;
+  final int moodParticipantsCount;
+  final int roughMoodCount;
+
+  /// Mutual-reveal Talk Deck rounds & reflections logged in the past 7 days.
+  final int talkRevealedInWeek;
+  final int talkReflectionsInWeek;
+  final bool talkPendingForViewer;
+
   final WrappedTone tone;
   final WrappedNextStep nextStep;
 
@@ -124,7 +149,11 @@ class WeeklyWrappedSummary {
   int get challengeCompletionPercent => (challengeCompletionRate * 100).round();
 
   bool get hasWeeklyActivity =>
-      checkInsInWeek > 0 || assessmentsInWeek > 0 || activitiesInWeek > 0;
+      checkInsInWeek > 0 ||
+      assessmentsInWeek > 0 ||
+      activitiesInWeek > 0 ||
+      moodCheckInsInWeek > 0 ||
+      talkReflectionsInWeek > 0;
 }
 
 /// Builds a deterministic [WeeklyWrappedSummary] over the rolling 7-day window
@@ -135,6 +164,8 @@ WeeklyWrappedSummary buildWeeklyWrapped({
   required Challenge? challenge,
   required List<Assessment> assessments,
   required List<ActivityEntry> activity,
+  List<MoodCheckIn> moodCheckIns = const [],
+  List<TalkRound> talkRounds = const [],
   required String viewerUid,
   required String formerMemberLabel,
   DateTime? now,
@@ -295,6 +326,55 @@ WeeklyWrappedSummary buildWeeklyWrapped({
     }
   }
 
+  // Daily Mood Weather over the rolling 7-day calendar window.
+  final recentMoods = [
+    for (final m in moodCheckIns)
+      if (m.date.compareTo(weekStartStr) >= 0 &&
+          m.date.compareTo(todayStr) <= 0)
+        m,
+  ];
+  final moodCounts = <MoodWeather, int>{};
+  final moodUids = <String>{};
+  var roughMoodCount = 0;
+  var viewerCheckedMoodToday = false;
+  for (final m in recentMoods) {
+    moodCounts[m.mood] = (moodCounts[m.mood] ?? 0) + 1;
+    moodUids.add(m.uid);
+    if (m.mood.isRough) roughMoodCount++;
+    if (m.uid == viewerUid && m.date == todayStr) {
+      viewerCheckedMoodToday = true;
+    }
+  }
+  MoodWeather? dominantMood;
+  var dominantCount = 0;
+  final orderedMoodCounts = <MoodWeather, int>{};
+  for (final mood in MoodWeather.values) {
+    final c = moodCounts[mood] ?? 0;
+    if (c > 0) {
+      orderedMoodCounts[mood] = c;
+      if (c > dominantCount) {
+        dominantCount = c;
+        dominantMood = mood;
+      }
+    }
+  }
+
+  // Mutual-reveal Talk Deck activity over the rolling 7-day window.
+  final recentTalks = [
+    for (final r in talkRounds)
+      if (!r.createdAt.isBefore(weekStart)) r,
+  ];
+  var talkRevealedInWeek = 0;
+  var talkReflectionsInWeek = 0;
+  var talkPendingForViewer = false;
+  for (final r in recentTalks) {
+    talkReflectionsInWeek += r.responses.length;
+    if (r.responses.length >= 2) talkRevealedInWeek++;
+    if (r.othersAnsweredCount(viewerUid) > 0 && !r.hasAnswered(viewerUid)) {
+      talkPendingForViewer = true;
+    }
+  }
+
   final completionRate = challengePossibleCheckIns == 0
       ? 0.0
       : challengeTotalCheckIns / challengePossibleCheckIns;
@@ -302,11 +382,15 @@ WeeklyWrappedSummary buildWeeklyWrapped({
   final WrappedTone tone;
   if (checkInsInWeek >= 5 ||
       completionRate >= 0.6 ||
-      (checkInsInWeek >= 2 && assessmentsInWeek >= 1)) {
+      (checkInsInWeek >= 2 && assessmentsInWeek >= 1) ||
+      (recentMoods.length >= 5 && talkRevealedInWeek >= 1) ||
+      (checkInsInWeek + recentMoods.length + talkReflectionsInWeek >= 7)) {
     tone = WrappedTone.thriving;
   } else if (checkInsInWeek > 0 ||
       assessmentsInWeek > 0 ||
-      recentActivity.isNotEmpty) {
+      recentActivity.isNotEmpty ||
+      recentMoods.isNotEmpty ||
+      talkReflectionsInWeek > 0) {
     tone = WrappedTone.steady;
   } else {
     tone = WrappedTone.freshStart;
@@ -318,10 +402,14 @@ WeeklyWrappedSummary buildWeeklyWrapped({
   final WrappedNextStep nextStep;
   if (!challengeIsOver && relevantChallenge.canCheckIn(viewerUid, todayStr)) {
     nextStep = WrappedNextStep.checkInChallenge;
+  } else if (talkPendingForViewer) {
+    nextStep = WrappedNextStep.revealTalkCard;
   } else if (challengeIsOver) {
     nextStep = WrappedNextStep.startChallenge;
   } else if (assessments.isEmpty) {
     nextStep = WrappedNextStep.takeAssessment;
+  } else if (!viewerCheckedMoodToday) {
+    nextStep = WrappedNextStep.checkInMood;
   } else {
     nextStep = WrappedNextStep.exploreCompare;
   }
@@ -343,6 +431,14 @@ WeeklyWrappedSummary buildWeeklyWrapped({
     trendHighlight: bestTrend,
     activitiesInWeek: recentActivity.length,
     newMembersInWeek: newMembersInWeek,
+    moodCheckInsInWeek: recentMoods.length,
+    moodWeatherCounts: orderedMoodCounts,
+    dominantMood: dominantMood,
+    moodParticipantsCount: moodUids.length,
+    roughMoodCount: roughMoodCount,
+    talkRevealedInWeek: talkRevealedInWeek,
+    talkReflectionsInWeek: talkReflectionsInWeek,
+    talkPendingForViewer: talkPendingForViewer,
     tone: tone,
     nextStep: nextStep,
   );

@@ -21,6 +21,17 @@ class TalkRepository {
           .map((q) => q.docs.isEmpty ? null : _fromDoc(q.docs.first))
           .handleError((_) {}, test: _isPermissionDenied);
 
+  /// Streams Talk Deck rounds created on or after [since], newest first.
+  /// Single-field range query so no composite index is required.
+  Stream<List<TalkRound>> watchRecent(String fid, {required DateTime since}) =>
+      _rounds(fid)
+          .where('createdAt', isGreaterThanOrEqualTo: Timestamp.fromDate(since))
+          .orderBy('createdAt', descending: true)
+          .limit(30)
+          .snapshots()
+          .map((q) => [for (final d in q.docs) _fromDoc(d)])
+          .handleError((_) {}, test: _isPermissionDenied);
+
   /// Starts a new Talk Deck round with [cardId].
   Future<Result<String>> startRound({
     required String fid,

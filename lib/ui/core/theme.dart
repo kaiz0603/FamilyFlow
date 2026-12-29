@@ -2,6 +2,7 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoPageTransitionsBuilder;
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/assessment.dart';
@@ -467,6 +468,21 @@ extension AppThemeX on BuildContext {
 abstract final class AppTheme {
   static const _fontFamily = 'PlusJakartaSans';
 
+  /// System bar icon contrast matching FamilyFlow's translucent top chrome.
+  /// Transparent AppBars default to light icons unless explicitly overridden.
+  static SystemUiOverlayStyle overlayStyleFor(Brightness brightness) =>
+      brightness == Brightness.light
+      ? SystemUiOverlayStyle.dark.copyWith(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: AppPalette.light.cardSurface,
+          systemNavigationBarIconBrightness: Brightness.dark,
+        )
+      : SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: AppPalette.dark.cardSurface,
+          systemNavigationBarIconBrightness: Brightness.light,
+        );
+
   static final light = _build(
     brightness: Brightness.light,
     palette: AppPalette.light,
@@ -672,6 +688,7 @@ abstract final class AppTheme {
         backgroundColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
+        systemOverlayStyle: overlayStyleFor(brightness),
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,

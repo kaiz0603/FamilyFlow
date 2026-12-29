@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:material_ui/material_ui.dart';
 
 import 'motion.dart';
@@ -30,44 +31,49 @@ class AmbientBackdrop extends StatelessWidget {
       AmbientMood.calm => (p.ambientTeal, p.ambientAmber),
     };
 
-    return ColoredBox(
-      color: p.canvas,
-      child: Stack(
-        children: [
-          Positioned(
-            top: -110,
-            left: -90,
-            width: 320,
-            height: 320,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [leftGlow, leftGlow.withValues(alpha: 0)],
+    final overlay = AppTheme.overlayStyleFor(Theme.of(context).brightness);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: overlay,
+      child: ColoredBox(
+        color: p.canvas,
+        child: Stack(
+          children: [
+            Positioned(
+              top: -110,
+              left: -90,
+              width: 320,
+              height: 320,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [leftGlow, leftGlow.withValues(alpha: 0)],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: -70,
-            right: -100,
-            width: 310,
-            height: 310,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [rightGlow, rightGlow.withValues(alpha: 0)],
+            Positioned(
+              top: -70,
+              right: -100,
+              width: 310,
+              height: 310,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [rightGlow, rightGlow.withValues(alpha: 0)],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          child,
-        ],
+            child,
+          ],
+        ),
       ),
     );
   }

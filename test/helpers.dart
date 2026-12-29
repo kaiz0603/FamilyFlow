@@ -15,6 +15,7 @@ import 'package:familyflow/data/repositories/reminder_repository.dart';
 import 'package:familyflow/data/repositories/talk_repository.dart';
 import 'package:familyflow/data/services/google_auth_service.dart';
 import 'package:familyflow/data/services/notification_service.dart';
+import 'package:familyflow/domain/models/reminder.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +41,8 @@ Map<String, Object?> profileDoc({
 class FakeNotificationService implements NotificationService {
   bool permissionGranted = true;
   int permissionRequests = 0;
-  final scheduled = <({int id, DateTime at, String body, bool weekly})>[];
+  final scheduled =
+      <({int id, DateTime at, String body, ReminderRepeat repeat})>[];
   int cancelAllCalls = 0;
 
   @override
@@ -55,8 +57,8 @@ class FakeNotificationService implements NotificationService {
     required DateTime at,
     required String title,
     required String body,
-    required bool weekly,
-  }) async => scheduled.add((id: id, at: at, body: body, weekly: weekly));
+    required ReminderRepeat repeat,
+  }) async => scheduled.add((id: id, at: at, body: body, repeat: repeat));
 
   @override
   Future<void> cancelAll() async {

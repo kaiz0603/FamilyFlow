@@ -1166,6 +1166,18 @@ abstract class AppLocalizations {
   /// **'A Challenge week finished'**
   String get activityChallengeFinished;
 
+  /// No description provided for @activityShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String activityShowAll(int count);
+
+  /// No description provided for @activityShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get activityShowLess;
+
   /// No description provided for @settingsReminders.
   ///
   /// In en, this message translates to:
@@ -1196,6 +1208,18 @@ abstract class AppLocalizations {
   /// **'Every day of a Challenge you take part in, until you check in.'**
   String get remindersDailySubtitle;
 
+  /// No description provided for @remindersEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening mood & talk'**
+  String get remindersEvening;
+
+  /// No description provided for @remindersEveningSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle evening nudge to share your mood weather or draw tonight\'s Talk Card.'**
+  String get remindersEveningSubtitle;
+
   /// No description provided for @remindersDay.
   ///
   /// In en, this message translates to:
@@ -1225,6 +1249,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t forget today\'s Challenge check-in.'**
   String get reminderDailyBody;
+
+  /// No description provided for @reminderEveningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How\'s your sky tonight? Share your mood weather or draw a Talk Card.'**
+  String get reminderEveningBody;
 
   /// No description provided for @privacyPolicy.
   ///
@@ -1793,8 +1823,8 @@ abstract class AppLocalizations {
   /// No description provided for @wrappedCardSubtitleActive.
   ///
   /// In en, this message translates to:
-  /// **'{checkIns} check-ins · {moments} moments this week'**
-  String wrappedCardSubtitleActive(int checkIns, int moments);
+  /// **'{checkIns, plural, =1{1 check-in} other{{checkIns} check-ins}} · {moods, plural, =1{1 mood} other{{moods} moods}} · {talks, plural, =1{1 talk} other{{talks} talks}}'**
+  String wrappedCardSubtitleActive(int checkIns, int moods, int talks);
 
   /// No description provided for @wrappedCardSubtitleFresh.
   ///
@@ -1886,6 +1916,18 @@ abstract class AppLocalizations {
   /// **'Check-ins'**
   String get wrappedMetricCheckIns;
 
+  /// No description provided for @wrappedMetricMoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood skies'**
+  String get wrappedMetricMoods;
+
+  /// No description provided for @wrappedMetricTalks.
+  ///
+  /// In en, this message translates to:
+  /// **'Talks revealed'**
+  String get wrappedMetricTalks;
+
   /// No description provided for @wrappedMetricAssessments.
   ///
   /// In en, this message translates to:
@@ -1897,6 +1939,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Moments'**
   String get wrappedMetricMoments;
+
+  /// No description provided for @wrappedConnectionMoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family mood weather'**
+  String get wrappedConnectionMoodTitle;
+
+  /// No description provided for @wrappedMoodDominant.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly {mood} this week'**
+  String wrappedMoodDominant(String mood);
+
+  /// No description provided for @wrappedMoodSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 check-in} other{{count} check-ins}} from {members, plural, =1{1 family member} other{{members} family members}}'**
+  String wrappedMoodSummary(int count, int members);
+
+  /// No description provided for @wrappedMoodRoughCareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing up honestly on rainy or low-energy days builds quiet trust.'**
+  String get wrappedMoodRoughCareNote;
+
+  /// No description provided for @wrappedMoodEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in with your family sky'**
+  String get wrappedMoodEmptyTitle;
+
+  /// No description provided for @wrappedMoodEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a weather icon on Home each day so everyone knows how to meet you where you are.'**
+  String get wrappedMoodEmptyBody;
+
+  /// No description provided for @wrappedConnectionTalkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk Deck moments'**
+  String get wrappedConnectionTalkTitle;
+
+  /// No description provided for @wrappedTalkSummaryRevealed.
+  ///
+  /// In en, this message translates to:
+  /// **'{revealed, plural, =1{1 Talk Card revealed together} other{{revealed} Talk Cards revealed together}}'**
+  String wrappedTalkSummaryRevealed(int revealed);
+
+  /// No description provided for @wrappedTalkReflectionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 honest thought sealed this week.} other{{count} honest thoughts sealed this week.}}'**
+  String wrappedTalkReflectionsCount(int count);
+
+  /// No description provided for @wrappedTalkSealedOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thought sealed so far} other{{count} thoughts sealed so far}}'**
+  String wrappedTalkSealedOnlyTitle(int count);
+
+  /// No description provided for @wrappedTalkSealedOnlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One more family member answering unlocks a mutual reveal together.'**
+  String get wrappedTalkSealedOnlyBody;
+
+  /// No description provided for @wrappedTalkPendingCallout.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone in your family sealed a card waiting for your answer.'**
+  String get wrappedTalkPendingCallout;
+
+  /// No description provided for @wrappedTalkEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a gentle conversation?'**
+  String get wrappedTalkEmptyTitle;
+
+  /// No description provided for @wrappedTalkEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a Talk Card on Home, seal your thought, and reveal answers together.'**
+  String get wrappedTalkEmptyBody;
 
   /// No description provided for @wrappedChallengeSlideTitle.
   ///
@@ -2006,6 +2132,18 @@ abstract class AppLocalizations {
   /// **'Go check in today'**
   String get wrappedCtaCheckIn;
 
+  /// No description provided for @wrappedCtaRevealTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer tonight\'s Talk Card'**
+  String get wrappedCtaRevealTalk;
+
+  /// No description provided for @wrappedCtaCheckInMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Share today\'s mood weather'**
+  String get wrappedCtaCheckInMood;
+
   /// No description provided for @wrappedCtaStartChallenge.
   ///
   /// In en, this message translates to:
@@ -2027,13 +2165,14 @@ abstract class AppLocalizations {
   /// No description provided for @wrappedShareText.
   ///
   /// In en, this message translates to:
-  /// **'{family} · Weekly Family Wrapped ({range})\n• {checkIns} challenge check-ins\n• {assessments} assessments this week\n• {moments} family moments\n\nGrowing closer with FamilyFlow.'**
+  /// **'{family} · Weekly Family Wrapped ({range})\n• {checkIns} challenge check-ins\n• {moods} mood weather check-ins\n• {talks} Talk Cards revealed\n• {assessments} assessments this week\n\nGrowing closer with FamilyFlow.'**
   String wrappedShareText(
     String family,
     String range,
     int checkIns,
+    int moods,
+    int talks,
     int assessments,
-    int moments,
   );
 
   /// No description provided for @sandboxEntryWelcome.

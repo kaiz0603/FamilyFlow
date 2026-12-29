@@ -9,11 +9,13 @@ import '../../../../app/router.dart';
 import '../../../../domain/assessment/scoring.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../domain/models/challenge.dart';
+import '../../../../domain/models/mood_weather.dart';
 import '../../../../domain/models/weekly_wrapped.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/motion.dart';
 import '../../../core/theme.dart';
 import '../../../core/ui_components.dart';
+import '../../mood_weather/mood_weather_style.dart';
 import '../view_models/weekly_wrapped_view_model.dart';
 
 /// Full-screen interactive Weekly Family Wrapped story view.
@@ -58,23 +60,28 @@ class WeeklyWrappedScreen extends StatelessWidget {
     return WeeklyWrappedStoryView(
       summary: summary,
       onNextStepAction: (step) {
+        final router = GoRouter.of(context);
         Navigator.of(context).pop();
         switch (step) {
           case WrappedNextStep.checkInChallenge:
-            context.go(Routes.home);
+            router.go(Routes.home);
+          case WrappedNextStep.revealTalkCard:
+            router.push(Routes.talkDeck());
+          case WrappedNextStep.checkInMood:
+            router.push(Routes.moodWeather);
           case WrappedNextStep.startChallenge:
-            context.go(Routes.advice);
+            router.go(Routes.advice);
           case WrappedNextStep.takeAssessment:
-            context.go(Routes.home);
+            router.go(Routes.home);
           case WrappedNextStep.exploreCompare:
-            context.go(Routes.compare);
+            router.go(Routes.compare);
         }
       },
     );
   }
 }
 
-/// Pure presentation widget for the 4-slide Weekly Family Wrapped experience.
+/// Pure presentation widget for the 5-slide Weekly Family Wrapped experience.
 class WeeklyWrappedStoryView extends StatefulWidget {
   const WeeklyWrappedStoryView({
     super.key,
@@ -87,7 +94,7 @@ class WeeklyWrappedStoryView extends StatefulWidget {
   final void Function(WrappedNextStep step)? onNextStepAction;
   final bool isDemo;
 
-  static const slideCount = 4;
+  static const slideCount = 5;
 
   @override
   State<WeeklyWrappedStoryView> createState() => _WeeklyWrappedStoryViewState();
@@ -127,8 +134,9 @@ class _WeeklyWrappedStoryViewState extends State<WeeklyWrappedStoryView> {
           s.familyName,
           range,
           s.checkInsInWeek,
+          s.moodCheckInsInWeek,
+          s.talkRevealedInWeek,
           s.assessmentsInWeek,
-          s.activitiesInWeek,
         ),
       ),
     );
@@ -148,7 +156,8 @@ class _WeeklyWrappedStoryViewState extends State<WeeklyWrappedStoryView> {
     final mood = switch (_page) {
       0 => AmbientMood.sunrise,
       1 => AmbientMood.warmth,
-      2 => AmbientMood.aurora,
+      2 => AmbientMood.companion,
+      3 => AmbientMood.aurora,
       _ => AmbientMood.calm,
     };
 
@@ -236,6 +245,7 @@ class _WeeklyWrappedStoryViewState extends State<WeeklyWrappedStoryView> {
                   children: [
                     _CoverSlide(summary: widget.summary, range: range),
                     _ChallengeSlide(summary: widget.summary),
+                    _ConnectionSlide(summary: widget.summary),
                     _UnderstandingSlide(summary: widget.summary),
                     _NextWeekSlide(
                       summary: widget.summary,
@@ -361,7 +371,7 @@ class _CoverSlide extends StatelessWidget {
             delay: const Duration(milliseconds: 55),
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final narrow = constraints.maxWidth < 340;
+                final narrow = constraints.maxWidth < 300;
                 final tiles = [
                   _MetricTile(
                     icon: Icons.check_circle_outline_rounded,
@@ -371,18 +381,25 @@ class _CoverSlide extends StatelessWidget {
                     foreground: scheme.onPrimaryContainer,
                   ),
                   _MetricTile(
-                    icon: Icons.quiz_outlined,
-                    value: '${summary.assessmentsInWeek}',
-                    label: l.wrappedMetricAssessments,
+                    icon: summary.dominantMood?.icon ?? Icons.wb_sunny_outlined,
+                    value: '${summary.moodCheckInsInWeek}',
+                    label: l.wrappedMetricMoods,
+                    background: p.amberSoft,
+                    foreground: p.onAmberSoft,
+                  ),
+                  _MetricTile(
+                    icon: Icons.style_outlined,
+                    value: '${summary.talkRevealedInWeek}',
+                    label: l.wrappedMetricTalks,
                     background: p.lavenderSoft,
                     foreground: p.onLavenderSoft,
                   ),
                   _MetricTile(
-                    icon: Icons.celebration_outlined,
-                    value: '${summary.activitiesInWeek}',
-                    label: l.wrappedMetricMoments,
-                    background: p.amberSoft,
-                    foreground: p.onAmberSoft,
+                    icon: Icons.quiz_outlined,
+                    value: '${summary.assessmentsInWeek}',
+                    label: l.wrappedMetricAssessments,
+                    background: p.skySoft,
+                    foreground: p.onSkySoft,
                   ),
                 ];
                 if (narrow) {
@@ -396,13 +413,25 @@ class _CoverSlide extends StatelessWidget {
                     ],
                   );
                 }
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                return Column(
                   children: [
-                    for (final (i, t) in tiles.indexed) ...[
-                      if (i > 0) const SizedBox(width: 10),
-                      Expanded(child: t),
-                    ],
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: tiles[0]),
+                        const SizedBox(width: 10),
+                        Expanded(child: tiles[1]),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: tiles[2]),
+                        const SizedBox(width: 10),
+                        Expanded(child: tiles[3]),
+                      ],
+                    ),
                   ],
                 );
               },
@@ -657,6 +686,159 @@ class _ChallengeSlide extends StatelessWidget {
   }
 }
 
+class _ConnectionSlide extends StatelessWidget {
+  const _ConnectionSlide({required this.summary});
+
+  final WeeklyWrappedSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = context.palette;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final dominant = summary.dominantMood;
+    final dominantColors = dominant?.colors(p, scheme);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SoftCard(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SoftPill(
+                  icon: dominant?.icon ?? Icons.wb_sunny_outlined,
+                  label: l.wrappedConnectionMoodTitle,
+                  background: dominantColors?.bg ?? p.skySoft,
+                  foreground: dominantColors?.fg ?? p.onSkySoft,
+                ),
+                const SizedBox(height: 14),
+                if (summary.moodCheckInsInWeek == 0 || dominant == null) ...[
+                  Text(l.wrappedMoodEmptyTitle, style: text.titleLarge),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.wrappedMoodEmptyBody,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ] else ...[
+                  Text(
+                    l.wrappedMoodDominant(dominant.label(l)),
+                    style: text.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l.wrappedMoodSummary(
+                      summary.moodCheckInsInWeek,
+                      summary.moodParticipantsCount,
+                    ),
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final mood in MoodWeather.values)
+                        if ((summary.moodWeatherCounts[mood] ?? 0) > 0)
+                          SoftPill(
+                            icon: mood.icon,
+                            label:
+                                '${mood.label(l)} ×${summary.moodWeatherCounts[mood]}',
+                            background: mood.colors(p, scheme).bg,
+                            foreground: mood.colors(p, scheme).fg,
+                          ),
+                    ],
+                  ),
+                  if (summary.roughMoodCount > 0) ...[
+                    const SizedBox(height: 14),
+                    SoftCallout(
+                      icon: Icons.favorite_outline_rounded,
+                      background: p.warmAccentSoft,
+                      foreground: p.onWarmAccentSoft,
+                      iconColor: p.onWarmAccentSoft,
+                      text: l.wrappedMoodRoughCareNote,
+                    ),
+                  ],
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          SoftCard(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SoftPill(
+                  icon: Icons.style_outlined,
+                  label: l.wrappedConnectionTalkTitle,
+                  background: p.lavenderSoft,
+                  foreground: p.onLavenderSoft,
+                ),
+                const SizedBox(height: 14),
+                if (summary.talkReflectionsInWeek == 0) ...[
+                  Text(l.wrappedTalkEmptyTitle, style: text.titleLarge),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.wrappedTalkEmptyBody,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ] else if (summary.talkRevealedInWeek > 0) ...[
+                  Text(
+                    l.wrappedTalkSummaryRevealed(summary.talkRevealedInWeek),
+                    style: text.titleLarge,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.wrappedTalkReflectionsCount(
+                      summary.talkReflectionsInWeek,
+                    ),
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ] else ...[
+                  Text(
+                    l.wrappedTalkSealedOnlyTitle(summary.talkReflectionsInWeek),
+                    style: text.titleLarge,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.wrappedTalkSealedOnlyBody,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+                if (summary.talkPendingForViewer) ...[
+                  const SizedBox(height: 14),
+                  SoftCallout(
+                    icon: Icons.mark_chat_unread_outlined,
+                    background: p.lavenderSoft,
+                    foreground: p.onLavenderSoft,
+                    iconColor: p.onLavenderSoft,
+                    text: l.wrappedTalkPendingCallout,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _UnderstandingSlide extends StatelessWidget {
   const _UnderstandingSlide({required this.summary});
 
@@ -803,6 +985,14 @@ class _NextWeekSlide extends StatelessWidget {
       WrappedNextStep.checkInChallenge => (
         l.wrappedCtaCheckIn,
         Icons.check_circle_outline_rounded,
+      ),
+      WrappedNextStep.revealTalkCard => (
+        l.wrappedCtaRevealTalk,
+        Icons.style_outlined,
+      ),
+      WrappedNextStep.checkInMood => (
+        l.wrappedCtaCheckInMood,
+        Icons.wb_sunny_outlined,
       ),
       WrappedNextStep.startChallenge => (
         l.wrappedCtaStartChallenge,

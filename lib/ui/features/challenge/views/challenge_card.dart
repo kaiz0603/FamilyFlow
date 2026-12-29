@@ -32,6 +32,7 @@ class ChallengeCard extends StatelessWidget {
       final dayNum = (c.days.indexOf(vm.today) + 1).clamp(1, c.days.length);
       final checkedToday = c.checkedIn(vm.me!.uid, vm.today);
       return HeroSurfaceCard(
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -54,23 +55,23 @@ class ChallengeCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 11),
             Text(c.title, style: text.titleLarge?.copyWith(color: p.onHero)),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Container(
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
               ),
               child: _Grid(challenge: c, today: vm.today, onHero: true),
             ),
             if (vm.error != null) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               ErrorLine(vm.error),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             if (vm.canCheckIn)
               PressableScale(
                 child: FilledButton.icon(
@@ -131,6 +132,7 @@ class ChallengeCard extends StatelessWidget {
     }
 
     return SoftCard(
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -140,6 +142,9 @@ class ChallengeCard extends StatelessWidget {
                 icon: c == null
                     ? Icons.flag_outlined
                     : Icons.emoji_events_rounded,
+                size: 38,
+                iconSize: 20,
+                radius: 12,
                 background: c == null ? scheme.primaryContainer : p.amberSoft,
                 foreground: c == null
                     ? scheme.onPrimaryContainer
@@ -164,9 +169,9 @@ class ChallengeCard extends StatelessWidget {
             ],
           ),
           if (c != null) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
             Container(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
               decoration: BoxDecoration(
                 color: p.subtleSurface,
                 borderRadius: BorderRadius.circular(14),
@@ -175,10 +180,10 @@ class ChallengeCard extends StatelessWidget {
             ),
           ],
           if (vm.error != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             ErrorLine(vm.error),
           ],
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: () => context.go(Routes.advice),
             icon: const Icon(Icons.lightbulb_outline_rounded, size: 19),
@@ -253,7 +258,7 @@ class _Grid extends StatelessWidget {
             ),
             child: ExcludeSemantics(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
+                padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
                     Expanded(
@@ -380,8 +385,18 @@ class _CheckDot extends StatelessWidget {
 }
 
 /// Home: newest Activity first, live while the app is open (PRD F8.1, F8.2).
-class ActivityList extends StatelessWidget {
+/// Collapses to the latest 4 items by default so Home stays compact.
+class ActivityList extends StatefulWidget {
   const ActivityList({super.key});
+
+  static const _collapsedLimit = 4;
+
+  @override
+  State<ActivityList> createState() => _ActivityListState();
+}
+
+class _ActivityListState extends State<ActivityList> {
+  bool _expanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -391,15 +406,30 @@ class ActivityList extends StatelessWidget {
     final p = context.palette;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final when = DateFormat.MMMd(locale).add_Hm();
+    final total = vm.activity.length;
+    final hasOverflow = total > ActivityList._collapsedLimit;
+    final visible = _expanded || !hasOverflow
+        ? vm.activity
+        : vm.activity.sublist(0, ActivityList._collapsedLimit);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(title: l.activityTitle),
+        SectionHeader(
+          title: l.activityTitle,
+          trailing: hasOverflow
+              ? TextButton(
+                  onPressed: () => setState(() => _expanded = !_expanded),
+                  child: Text(
+                    _expanded ? l.activityShowLess : l.activityShowAll(total),
+                  ),
+                )
+              : null,
+        ),
         SoftCard(
           padding: vm.activity.isEmpty
-              ? const EdgeInsets.all(20)
-              : const EdgeInsets.symmetric(vertical: 6),
+              ? const EdgeInsets.all(16)
+              : const EdgeInsets.symmetric(vertical: 4),
           child: vm.activity.isEmpty
               ? Row(
                   children: [
@@ -407,8 +437,8 @@ class ActivityList extends StatelessWidget {
                       icon: Icons.history_rounded,
                       background: p.subtleSurface,
                       foreground: scheme.onSurfaceVariant,
-                      size: 38,
-                      iconSize: 19,
+                      size: 36,
+                      iconSize: 18,
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -422,16 +452,18 @@ class ActivityList extends StatelessWidget {
                 )
               : Column(
                   children: [
-                    for (final (i, a) in vm.activity.indexed) ...[
+                    for (final (i, a) in visible.indexed) ...[
                       if (i > 0)
                         const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          padding: EdgeInsets.symmetric(horizontal: 14),
                           child: Divider(),
                         ),
                       ListTile(
+                        dense: true,
+                        visualDensity: VisualDensity.compact,
                         contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 2,
+                          horizontal: 14,
+                          vertical: 0,
                         ),
                         leading: _activityBadge(a.type, scheme, p),
                         title: Text(

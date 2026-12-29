@@ -1,9 +1,12 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
 import 'package:familyflow/domain/assessment/scoring.dart';
 import 'package:familyflow/domain/models/assessment.dart';
 import 'package:familyflow/domain/models/challenge.dart';
 import 'package:familyflow/domain/models/family.dart';
+import 'package:familyflow/domain/models/mood_weather.dart';
 import 'package:familyflow/domain/models/sample_family.dart';
+import 'package:familyflow/domain/models/talk_deck.dart';
 import 'package:familyflow/domain/models/user_profile.dart';
 import 'package:familyflow/domain/models/weekly_wrapped.dart';
 import 'package:familyflow/l10n/app_localizations.dart';
@@ -174,6 +177,137 @@ void main() {
         expect(summary.nextStep, WrappedNextStep.startChallenge);
       },
     );
+
+    test(
+      'aggregates rolling 7-day Mood Weather & Talk Deck and routes next step',
+      () {
+        final today = localDate(fixedNow);
+        final moods = [
+          MoodCheckIn(
+            id: 'm1',
+            uid: 'p1',
+            date: today,
+            mood: MoodWeather.sunny,
+            updatedAt: fixedNow,
+          ),
+          MoodCheckIn(
+            id: 'm2',
+            uid: 'c1',
+            date: addDays(today, -1),
+            mood: MoodWeather.sunny,
+            updatedAt: fixedNow.subtract(const Duration(days: 1)),
+          ),
+          MoodCheckIn(
+            id: 'm3',
+            uid: 'c1',
+            date: addDays(today, -2),
+            mood: MoodWeather.rainy,
+            updatedAt: fixedNow.subtract(const Duration(days: 2)),
+          ),
+          // Outside rolling 7-day window: excluded.
+          MoodCheckIn(
+            id: 'm-old',
+            uid: 'p1',
+            date: addDays(today, -9),
+            mood: MoodWeather.stormy,
+            updatedAt: fixedNow.subtract(const Duration(days: 9)),
+          ),
+        ];
+
+        final talks = [
+          TalkRound(
+            id: 't1',
+            cardId: 'w1',
+            startedBy: 'p1',
+            responses: const {'p1': 'Proud of you', 'c1': 'Thanks mom'},
+            createdAt: fixedNow.subtract(const Duration(days: 1)),
+          ),
+          TalkRound(
+            id: 't2',
+            cardId: 'a1',
+            startedBy: 'c1',
+            responses: const {'c1': 'Waiting for you!'},
+            createdAt: fixedNow.subtract(const Duration(hours: 2)),
+          ),
+          // Outside rolling 7-day window: excluded.
+          TalkRound(
+            id: 't-old',
+            cardId: 'w2',
+            startedBy: 'p1',
+            responses: const {'p1': 'a', 'c1': 'b'},
+            createdAt: fixedNow.subtract(const Duration(days: 10)),
+          ),
+        ];
+
+        final summary = buildWeeklyWrapped(
+          family: family,
+          members: members,
+          challenge: null,
+          assessments: const [],
+          activity: const [],
+          moodCheckIns: moods,
+          talkRounds: talks,
+          viewerUid: 'p1',
+          formerMemberLabel: 'Former member',
+          now: fixedNow,
+        );
+
+        expect(summary.hasWeeklyActivity, isTrue);
+        expect(summary.moodCheckInsInWeek, 3);
+        expect(summary.dominantMood, MoodWeather.sunny);
+        expect(summary.moodParticipantsCount, 2);
+        expect(summary.roughMoodCount, 1);
+        expect(summary.moodWeatherCounts, {
+          MoodWeather.sunny: 2,
+          MoodWeather.rainy: 1,
+        });
+        expect(summary.talkRevealedInWeek, 1);
+        expect(summary.talkReflectionsInWeek, 3);
+        expect(summary.talkPendingForViewer, isTrue);
+        expect(summary.tone, WrappedTone.steady);
+        expect(summary.nextStep, WrappedNextStep.revealTalkCard);
+
+        // When challenge is checked in, assessment exists, no pending talk,
+        // and viewer hasn't logged mood today -> suggest checkInMood.
+        final activeChallenge = Challenge(
+          id: 'ch2',
+          adviceId: 'adv1',
+          title: 'Walk',
+          createdBy: 'p1',
+          participants: const ['p1'],
+          startDate: today,
+          endDate: addDays(today, 6),
+          finished: false,
+          checkIns: {
+            'p1': [today],
+          },
+        );
+        final assessment = Assessment(
+          id: 'a1',
+          raterId: 'p1',
+          subjectParentId: 'p1',
+          perspective: Perspective.self,
+          warmth: 80,
+          demandingness: 70,
+          style: ParentingStyle.authoritative,
+          contentVersion: '1.0',
+          createdAt: fixedNow,
+        );
+        final moodStepSummary = buildWeeklyWrapped(
+          family: family,
+          members: members,
+          challenge: activeChallenge,
+          assessments: [assessment],
+          activity: const [],
+          moodCheckIns: [moods[1]],
+          talkRounds: [talks[0]],
+          viewerUid: 'p1',
+          formerMemberLabel: 'Former member',
+          now: fixedNow,
+        );
+        expect(moodStepSummary.nextStep, WrappedNextStep.checkInMood);
+      },
+    );
   });
 
   group('SampleFamilyData & SandboxViewModel', () {
@@ -270,7 +404,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('You checked in today.'), findsOneWidget);
 
-        // Open Weekly Wrapped from Sandbox Home and step through all 4 slides.
+        // Open Weekly Wrapped from Sandbox Home and step through all 5 slides.
         await tester.scrollUntilVisible(
           find.text('Weekly Family Wrapped'),
           200,
@@ -280,21 +414,27 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Weekly Family Wrapped'));
         await tester.pumpAndSettle();
-        expect(find.text('1 / 4'), findsOneWidget);
+        expect(find.text('1 / 5'), findsOneWidget);
 
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
-        expect(find.text('2 / 4'), findsOneWidget);
+        expect(find.text('2 / 5'), findsOneWidget);
         expect(find.text('Challenge spotlight'), findsOneWidget);
 
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
-        expect(find.text('3 / 4'), findsOneWidget);
+        expect(find.text('3 / 5'), findsOneWidget);
+        expect(find.text('Family mood weather'), findsOneWidget);
+        expect(find.text('Talk Deck moments'), findsOneWidget);
+
+        await tester.tap(find.text('Next'));
+        await tester.pumpAndSettle();
+        expect(find.text('4 / 5'), findsOneWidget);
         expect(find.text('Understanding each other'), findsOneWidget);
 
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
-        expect(find.text('4 / 4'), findsOneWidget);
+        expect(find.text('5 / 5'), findsOneWidget);
         expect(find.text('Into next week'), findsOneWidget);
 
         await tester.tap(find.text('Done'));
@@ -390,6 +530,32 @@ void main() {
             'createdAt': now,
           });
 
+      await app.db
+          .collection('families')
+          .doc('f1')
+          .collection('moodCheckIns')
+          .doc('${today}_p1')
+          .set({
+            'uid': 'p1',
+            'date': today,
+            'mood': 'sunny',
+            'need': null,
+            'note': '',
+            'createdAt': Timestamp.fromDate(now),
+            'updatedAt': Timestamp.fromDate(now),
+          });
+      await app.db
+          .collection('families')
+          .doc('f1')
+          .collection('talkRounds')
+          .doc('r1')
+          .set({
+            'cardId': 'w1',
+            'startedBy': 'p1',
+            'responses': {'p1': 'Proud of us', 'c1': 'Me too'},
+            'createdAt': Timestamp.fromDate(now),
+          });
+
       await tester.pumpWidget(app.widget(locale: const Locale('en')));
       await tester.pumpAndSettle();
 
@@ -401,8 +567,68 @@ void main() {
 
       expect(find.text('Weekly Wrapped'), findsOneWidget);
       expect(find.text('Home Sweet Home'), findsOneWidget);
-      expect(find.text('1 / 4'), findsOneWidget);
+      expect(find.text('1 / 5'), findsOneWidget);
+
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('3 / 5'), findsOneWidget);
+      expect(find.text('Mostly Sunny this week'), findsOneWidget);
+      expect(find.text('1 Talk Card revealed together'), findsOneWidget);
     });
+
+    testWidgets(
+      'Home compact ActivityList collapses >4 items and expands on tap',
+      (tester) async {
+        final app = TestApp(
+          signedInUid: 'p1',
+          profile: {
+            ...profileDoc(name: 'Alice', role: 'parent'),
+            'familyId': 'f1',
+          },
+        );
+        final now = DateTime.now();
+        await app.db.collection('families').doc('f1').set({
+          'name': 'Compact Home',
+          'createdBy': 'p1',
+          'createdAt': now,
+        });
+        await app.db
+            .collection('families')
+            .doc('f1')
+            .collection('members')
+            .doc('p1')
+            .set({'role': 'parent', 'displayName': 'Alice', 'joinedAt': now});
+        for (var i = 0; i < 6; i++) {
+          await app.db
+              .collection('families')
+              .doc('f1')
+              .collection('activity')
+              .add({
+                'type': 'assessment_done',
+                'actorId': 'p1',
+                'refId': 'a$i',
+                'createdAt': Timestamp.fromDate(
+                  now.subtract(Duration(minutes: i)),
+                ),
+              });
+        }
+
+        await tester.pumpWidget(app.widget(locale: const Locale('en')));
+        await tester.pumpAndSettle();
+
+        await tester.scrollUntilVisible(find.text('Show all (6)'), 300);
+        expect(find.text('Show all (6)'), findsOneWidget);
+        expect(find.text('Alice finished an Assessment'), findsNWidgets(4));
+
+        await tester.ensureVisible(find.text('Show all (6)'));
+        await tester.tap(find.text('Show all (6)'));
+        await tester.pumpAndSettle();
+        expect(find.text('Show less'), findsOneWidget);
+        expect(find.text('Alice finished an Assessment'), findsNWidgets(6));
+      },
+    );
 
     for (final locale in [const Locale('en'), const Locale('zh')]) {
       testWidgets(
@@ -423,7 +649,7 @@ void main() {
           // Home tab at 200%.
           expect(find.text(l.sandboxBannerBadge), findsOneWidget);
 
-          // Open Weekly Wrapped and step through all 4 slides at 200%.
+          // Open Weekly Wrapped and step through all 5 slides at 200%.
           await tester.scrollUntilVisible(
             find.text(l.wrappedCardTitle),
             250,
@@ -435,7 +661,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.byType(WeeklyWrappedStoryView), findsOneWidget);
 
-          for (var i = 0; i < 3; i++) {
+          for (var i = 0; i < 4; i++) {
             await tester.tap(find.text(l.wrappedNext));
             await tester.pumpAndSettle();
           }

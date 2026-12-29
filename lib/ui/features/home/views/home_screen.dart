@@ -64,7 +64,7 @@ class _Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
     children: [ErrorLine(context.watch<HomeViewModel>().error), ...children],
   );
 }
@@ -288,48 +288,78 @@ class _FamilyView extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final p = context.palette;
 
+    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+
     return _Page(
       children: [
         const FadeSlideIn(child: ChallengeCard()),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         const FadeSlideIn(
           delay: Duration(milliseconds: 35),
           child: MoodWeatherCard(),
         ),
-        const SizedBox(height: 14),
-        const FadeSlideIn(
-          delay: Duration(milliseconds: 70),
-          child: _TalkDeckCard(),
-        ),
-        if (wrappedSummary != null) ...[
-          const SizedBox(height: 14),
-          FadeSlideIn(
-            delay: const Duration(milliseconds: 35),
-            child: WeeklyWrappedCard(
-              summary: wrappedSummary,
-              onTap: () => context.push(Routes.wrapped),
-            ),
+        const SizedBox(height: 12),
+        FadeSlideIn(
+          delay: const Duration(milliseconds: 70),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final twoUp =
+                  wrappedSummary != null &&
+                  constraints.maxWidth >= 340 &&
+                  scale <= 1.35;
+              if (twoUp) {
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Expanded(child: _TalkDeckCard(compact: true)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: WeeklyWrappedCard(
+                          summary: wrappedSummary,
+                          compact: true,
+                          onTap: () => context.push(Routes.wrapped),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const _TalkDeckCard(),
+                  if (wrappedSummary != null) ...[
+                    const SizedBox(height: 12),
+                    WeeklyWrappedCard(
+                      summary: wrappedSummary,
+                      onTap: () => context.push(Routes.wrapped),
+                    ),
+                  ],
+                ],
+              );
+            },
           ),
-        ],
-        const SizedBox(height: 14),
+        ),
+        const SizedBox(height: 12),
         const FadeSlideIn(
           delay: Duration(milliseconds: 105),
           child: _AssessmentCard(),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         const FadeSlideIn(
           delay: Duration(milliseconds: 140),
           child: _AssistantCard(),
         ),
         if (vm.isParent) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           const FadeSlideIn(
             delay: Duration(milliseconds: 175),
             child: _InviteCard(),
           ),
         ],
         if (vm.isParent && vm.pendingRequests.isNotEmpty) ...[
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
           SectionHeader(
             title: l.pendingRequestsTitle,
             trailing: SoftPill(
@@ -339,21 +369,27 @@ class _FamilyView extends StatelessWidget {
             ),
           ),
           SoftCard(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.symmetric(vertical: 4),
             child: Column(
               children: [
                 for (final (i, r) in vm.pendingRequests.indexed) ...[
                   if (i > 0)
                     const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      padding: EdgeInsets.symmetric(horizontal: 14),
                       child: Divider(),
                     ),
                   ListTile(
+                    dense: true,
+                    visualDensity: VisualDensity.compact,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 2,
+                      horizontal: 14,
+                      vertical: 0,
                     ),
-                    leading: MemberAvatar(name: r.displayName, seed: r.uid),
+                    leading: MemberAvatar(
+                      name: r.displayName,
+                      seed: r.uid,
+                      radius: 18,
+                    ),
                     title: Text(r.displayName),
                     subtitle: Text(_roleLabel(l, r.role)),
                     trailing: Row(
@@ -379,7 +415,7 @@ class _FamilyView extends StatelessWidget {
             ),
           ),
         ],
-        const SizedBox(height: 22),
+        const SizedBox(height: 18),
         SectionHeader(
           title: l.membersTitle,
           trailing: SoftPill(
@@ -389,21 +425,27 @@ class _FamilyView extends StatelessWidget {
           ),
         ),
         SoftCard(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             children: [
               for (final (i, m) in vm.members.indexed) ...[
                 if (i > 0)
                   const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    padding: EdgeInsets.symmetric(horizontal: 14),
                     child: Divider(),
                   ),
                 ListTile(
+                  dense: true,
+                  visualDensity: VisualDensity.compact,
                   contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 2,
+                    horizontal: 14,
+                    vertical: 0,
                   ),
-                  leading: MemberAvatar(name: m.displayName, seed: m.uid),
+                  leading: MemberAvatar(
+                    name: m.displayName,
+                    seed: m.uid,
+                    radius: 18,
+                  ),
                   title: Text(
                     m.uid == vm.me?.uid
                         ? '${m.displayName} ${l.youSuffix}'
@@ -422,7 +464,7 @@ class _FamilyView extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 18),
         const ActivityList(),
       ],
     );
@@ -466,6 +508,7 @@ class _InviteCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
 
     return SoftCard(
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -473,6 +516,9 @@ class _InviteCard extends StatelessWidget {
             children: [
               IconBadge(
                 icon: Icons.vpn_key_outlined,
+                size: 38,
+                iconSize: 20,
+                radius: 12,
                 background: p.amberSoft,
                 foreground: p.onAmberSoft,
               ),
@@ -482,60 +528,72 @@ class _InviteCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(l.inviteTitle, style: text.titleMedium),
-                    const SizedBox(height: 2),
                     Text(l.inviteBody, style: text.bodySmall),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           if (invite == null)
             FilledButton.tonalIcon(
               style: FilledButton.styleFrom(
                 backgroundColor: scheme.primaryContainer,
                 foregroundColor: scheme.onPrimaryContainer,
+                minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
               ),
               onPressed: vm.busy ? null : vm.createInvite,
-              icon: const Icon(Icons.vpn_key_rounded, size: 19),
+              icon: const Icon(Icons.vpn_key_rounded, size: 18),
               label: Text(l.generateCode),
             )
           else ...[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: p.subtleSurface,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: p.cardBorder),
               ),
-              child: Column(
+              child: Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   SelectableText(
                     invite.code,
                     semanticsLabel: invite.code.split('').join(' '),
-                    textAlign: TextAlign.center,
-                    style: text.headlineMedium?.copyWith(
-                      letterSpacing: 6,
+                    style: text.titleLarge?.copyWith(
+                      letterSpacing: 5,
                       color: scheme.primary,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
-                  const SizedBox(height: 4),
                   Text(
                     l.inviteExpires(
                       DateFormat.yMMMd(locale).format(invite.expiresAt),
                     ),
-                    textAlign: TextAlign.center,
                     style: text.bodySmall,
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                    ),
                     onPressed: vm.busy ? null : vm.createInvite,
                     child: Text(l.newCode),
                   ),
@@ -543,6 +601,13 @@ class _InviteCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                    ),
                     onPressed: () => SharePlus.instance.share(
                       ShareParams(text: l.inviteShareText(invite.code)),
                     ),
@@ -561,7 +626,9 @@ class _InviteCard extends StatelessWidget {
 
 /// Twilight lavender spotlight card for Tonight's Mutual-Reveal Talk Deck.
 class _TalkDeckCard extends StatelessWidget {
-  const _TalkDeckCard();
+  const _TalkDeckCard({this.compact = false});
+
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -586,27 +653,38 @@ class _TalkDeckCard extends StatelessWidget {
         child: SoftCard(
           color: p.lavenderSoft,
           borderColor: p.lavenderAccent.withValues(alpha: 0.30),
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(compact ? 14 : 15),
           onTap: () => context.push(Routes.talkDeck()),
-          child: Row(
-            children: [
-              IconBadge(
-                icon: Icons.style_outlined,
-                background: p.cardSurface.withValues(alpha: 0.90),
-                foreground: p.onLavenderSoft,
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
+          child: compact
+              ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Row(
+                      children: [
+                        IconBadge(
+                          icon: Icons.style_outlined,
+                          size: 36,
+                          iconSize: 19,
+                          radius: 11,
+                          background: p.cardSurface.withValues(alpha: 0.90),
+                          foreground: p.onLavenderSoft,
+                        ),
+                        const Spacer(),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: p.onLavenderSoft,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
                     Text(
                       l.talkDeckTitle,
-                      style: text.titleMedium?.copyWith(
-                        color: p.onLavenderSoft,
-                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleSmall?.copyWith(color: p.onLavenderSoft),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 4),
                     Text(
                       subtitle,
                       maxLines: 2,
@@ -614,12 +692,41 @@ class _TalkDeckCard extends StatelessWidget {
                       style: text.bodySmall?.copyWith(color: p.onLavenderSoft),
                     ),
                   ],
+                )
+              : Row(
+                  children: [
+                    IconBadge(
+                      icon: Icons.style_outlined,
+                      background: p.cardSurface.withValues(alpha: 0.90),
+                      foreground: p.onLavenderSoft,
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l.talkDeckTitle,
+                            style: text.titleMedium?.copyWith(
+                              color: p.onLavenderSoft,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodySmall?.copyWith(
+                              color: p.onLavenderSoft,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Icon(Icons.chevron_right_rounded, color: p.onLavenderSoft),
+                  ],
                 ),
-              ),
-              const SizedBox(width: 8),
-              Icon(Icons.chevron_right_rounded, color: p.onLavenderSoft),
-            ],
-          ),
         ),
       ),
     );
@@ -655,7 +762,7 @@ class _AssistantCard extends StatelessWidget {
           borderColor: allowed
               ? p.warmAccent.withValues(alpha: 0.35)
               : p.cardBorder,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           onTap: allowed ? () => context.push(Routes.assistant()) : null,
           child: Row(
             children: [
@@ -741,18 +848,18 @@ class _AssessmentCard extends StatelessWidget {
           ];
 
     return SoftCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (!vm.isParent) ...[
             Text(l.rateParentsTitle, style: text.titleMedium),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
           ],
           for (final (i, r) in rows.indexed) ...[
             if (i > 0)
               const Padding(
-                padding: EdgeInsets.symmetric(vertical: 12),
+                padding: EdgeInsets.symmetric(vertical: 10),
                 child: Divider(),
               ),
             Row(

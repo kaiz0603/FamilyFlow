@@ -17,6 +17,7 @@ class ProfileSetupViewModel extends ChangeNotifier {
   final String _uid;
   final AuthRepository _auth;
   final ProfileRepository _profiles;
+  bool _disposed = false;
 
   bool _busy = false;
   bool get busy => _busy;
@@ -37,7 +38,7 @@ class ProfileSetupViewModel extends ChangeNotifier {
     }
     _busy = true;
     _error = null;
-    notifyListeners();
+    _notify();
     final result = await _profiles.create(
       uid: _uid,
       displayName: displayName,
@@ -47,7 +48,7 @@ class ProfileSetupViewModel extends ChangeNotifier {
     );
     _busy = false;
     if (result case Err(:final error)) _error = error;
-    notifyListeners();
+    _notify();
     return result is Ok ? SetupOutcome.saved : SetupOutcome.failed;
   }
 
@@ -59,4 +60,14 @@ class ProfileSetupViewModel extends ChangeNotifier {
   }
 
   Future<void> useAnotherAccount() => _auth.signOut();
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 }
