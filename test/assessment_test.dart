@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:familyflow/app/session.dart';
 import 'package:familyflow/data/repositories/assessment_repository.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
@@ -12,7 +14,25 @@ import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'compare_test.dart' show addAssessment;
 import 'helpers.dart';
+
+/// A list that never arrives, e.g. a slow first load.
+class _SilentRepository extends AssessmentRepository {
+  _SilentRepository(super.db);
+
+  final list = StreamController<List<Assessment>>();
+
+  @override
+  Stream<List<Assessment>> watchFamily(String fid) => list.stream;
+}
+
+void answerAll(AssessmentViewModel vm, int value) {
+  vm.start();
+  for (var i = 0; i < 24; i++) {
+    vm.answer(value);
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized(); // rootBundle for content
@@ -50,8 +70,9 @@ void main() {
   Future<AssessmentViewModel> runFor(
     String uid,
     String subject,
-    String name,
-  ) async {
+    String name, {
+    AssessmentRepository? assessments,
+  }) async {
     final session = Session(
       auth: AuthRepository(
         MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: uid)),
@@ -62,7 +83,7 @@ void main() {
     final vm = AssessmentViewModel(
       session: session,
       content: ContentRepository(),
-      assessments: repo,
+      assessments: assessments ?? repo,
       subjectParentId: subject,
       subjectName: name,
     );
@@ -84,6 +105,7 @@ void main() {
       }
       expect(vm.allAnswered, isTrue);
       await vm.submit();
+      await pumpEventQueue(); // submit does not wait for the write
 
       expect(vm.step, AssessmentStep.result);
       expect(vm.scores!.warmth, 67); // 8 × 5 and 4 reverse items flipped to 1
@@ -107,6 +129,44 @@ void main() {
       expect(activity['type'], 'assessment_done');
     },
   );
+
+  test(
+    'previous is the Assessment before this one, also on a second retake',
+    () async {
+      await addAssessment(db, rater: 'kid', w: 35, d: 45, at: DateTime(2026));
+      final first = await runFor('kid', 'mom', 'Mom');
+      answerAll(first, 3);
+      await first.submit();
+      await pumpEventQueue(); // the list now holds the new one too
+      expect(first.previous!.warmth, 35);
+
+      final second = await runFor('kid', 'mom', 'Mom');
+      answerAll(second, 5);
+      await second.submit();
+      await pumpEventQueue();
+      expect(second.previous!.warmth, 50);
+    },
+  );
+
+  test('a first Assessment has no previous', () async {
+    final vm = await runFor('kid', 'mom', 'Mom');
+    answerAll(vm, 3);
+    await vm.submit();
+    expect(vm.step, AssessmentStep.result);
+    expect(vm.previous, isNull);
+  });
+
+  test('submitting does not wait for the list; leaving cancels it', () async {
+    final silent = _SilentRepository(db);
+    final vm = await runFor('kid', 'mom', 'Mom', assessments: silent);
+    answerAll(vm, 3);
+    await vm.submit();
+    expect(vm.step, AssessmentStep.result);
+    expect(vm.previous, isNull);
+    expect(silent.list.hasListener, isTrue);
+    vm.dispose();
+    expect(silent.list.hasListener, isFalse);
+  });
 
   test('clearDrafts removes the drafts of one user only', () async {
     await repo.saveDraft('kid', 'mom', {'q1': 3});
