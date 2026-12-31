@@ -132,68 +132,65 @@ void main() {
       expect(plan(_challenge(), DateTime(2026, 11, 26, 8)), isEmpty);
     });
 
-    test(
-      'evening: today at 20:00, skipping tonight via other 6 weekdays when mood done',
-      () {
-        const evening = ReminderSettings(eveningOn: true);
-        final today = planReminders(
-          evening,
-          uid: 'kai',
-          challenge: null,
-          now: _now,
-        );
-        expect(today, hasLength(1));
-        expect(today.single.id, eveningReminderId);
-        expect(today.single.kind, ReminderKind.evening);
-        expect(today.single.repeat, ReminderRepeat.daily);
-        expect(today.single.at, DateTime(2026, 11, 20, 20));
+    test('evening: today at 20:00, skipping tonight via other 6 weekdays when mood done', () {
+      const evening = ReminderSettings(eveningOn: true);
+      final today = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: _now,
+      );
+      expect(today, hasLength(1));
+      expect(today.single.id, eveningReminderId);
+      expect(today.single.kind, ReminderKind.evening);
+      expect(today.single.repeat, ReminderRepeat.daily);
+      expect(today.single.at, DateTime(2026, 11, 20, 20));
 
-        final pastTime = planReminders(
-          evening,
-          uid: 'kai',
-          challenge: null,
-          now: DateTime(2026, 11, 20, 20, 5),
-        );
-        expect(pastTime, hasLength(1));
-        expect(pastTime.single.repeat, ReminderRepeat.daily);
-        expect(pastTime.single.at, DateTime(2026, 11, 21, 20));
+      final pastTime = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: DateTime(2026, 11, 20, 20, 5),
+      );
+      expect(pastTime, hasLength(1));
+      expect(pastTime.single.repeat, ReminderRepeat.daily);
+      expect(pastTime.single.at, DateTime(2026, 11, 21, 20));
 
-        // Checked in before tonight's slot: schedule the other 6 weekdays weekly
-        // so OS DateTimeComponents.time never misfires tonight.
-        final moodDone = planReminders(
-          evening,
-          uid: 'kai',
-          challenge: null,
-          now: _now,
-          checkedMoodToday: true,
-        );
-        expect(moodDone, hasLength(6));
-        expect(
-          moodDone.every(
-            (r) =>
-                r.kind == ReminderKind.evening &&
-                r.repeat == ReminderRepeat.weekly,
-          ),
-          isTrue,
-        );
-        expect(moodDone.map((r) => r.at), [
-          for (var d = 21; d <= 26; d++) DateTime(2026, 11, d, 20),
-        ]);
-        expect(moodDone.map((r) => r.id).toSet().length, 6);
+      // Checked in before tonight's slot: schedule the other 6 weekdays weekly
+      // so OS DateTimeComponents.time never misfires tonight.
+      final moodDone = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: _now,
+        checkedMoodToday: true,
+      );
+      expect(moodDone, hasLength(6));
+      expect(
+        moodDone.every(
+          (r) =>
+              r.kind == ReminderKind.evening &&
+              r.repeat == ReminderRepeat.weekly,
+        ),
+        isTrue,
+      );
+      expect(moodDone.map((r) => r.at), [
+        for (var d = 21; d <= 26; d++) DateTime(2026, 11, d, 20),
+      ]);
+      expect(moodDone.map((r) => r.id).toSet().length, 6);
 
-        // Checked in after tonight's slot already passed: single daily alarm.
-        final moodDoneLate = planReminders(
-          evening,
-          uid: 'kai',
-          challenge: null,
-          now: DateTime(2026, 11, 20, 20, 5),
-          checkedMoodToday: true,
-        );
-        expect(moodDoneLate, hasLength(1));
-        expect(moodDoneLate.single.repeat, ReminderRepeat.daily);
-        expect(moodDoneLate.single.at, DateTime(2026, 11, 21, 20));
-      },
-    );
+      // Checked in after tonight's slot already passed: single daily alarm.
+      final moodDoneLate = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: DateTime(2026, 11, 20, 20, 5),
+        checkedMoodToday: true,
+      );
+      expect(moodDoneLate, hasLength(1));
+      expect(moodDoneLate.single.repeat, ReminderRepeat.daily);
+      expect(moodDoneLate.single.at, DateTime(2026, 11, 21, 20));
+    });
   });
 
   group('ReminderRepository', () {
@@ -377,10 +374,7 @@ void main() {
           isTrue,
         );
         expect(service.scheduled.first.at, DateTime(2026, 11, 21, 20));
-        expect(
-          service.scheduled.any((s) => s.at.day == 20),
-          isFalse,
-        );
+        expect(service.scheduled.any((s) => s.at.day == 20), isFalse);
       },
     );
 

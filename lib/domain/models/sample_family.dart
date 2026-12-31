@@ -318,8 +318,12 @@ class SampleFamilyData {
         cardId: 'w1',
         startedBy: mom.uid,
         responses: {
-          mom.uid: isZh ? '昨晚一起散步听你聊社团的事特别开心。' : 'Loved hearing about your club on our walk.',
-          teen.uid: isZh ? '你没有急着给建议，听我吐槽完轻松多了。' : 'You just listened without jumping in to fix it.',
+          mom.uid: isZh
+              ? '昨晚一起散步听你聊社团的事特别开心。'
+              : 'Loved hearing about your club on our walk.',
+          teen.uid: isZh
+              ? '你没有急着给建议，听我吐槽完轻松多了。'
+              : 'You just listened without jumping in to fix it.',
         },
         createdAt: todayDate.subtract(const Duration(days: 1, hours: 4)),
       ),
@@ -328,7 +332,9 @@ class SampleFamilyData {
         cardId: 'a1',
         startedBy: teen.uid,
         responses: {
-          teen.uid: isZh ? '谢谢爸爸帮我修好了自行车！' : 'Thanks for fixing my bike before school!',
+          teen.uid: isZh
+              ? '谢谢爸爸帮我修好了自行车！'
+              : 'Thanks for fixing my bike before school!',
         },
         createdAt: todayDate.subtract(const Duration(hours: 4)),
       ),
