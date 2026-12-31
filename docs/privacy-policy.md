@@ -4,7 +4,7 @@ title: FamilyFlow Privacy Policy
 
 # FamilyFlow Privacy Policy
 
-[中文](privacy-policy-zh.html) · Last updated: 29 December 2026
+[中文](privacy-policy-zh.html) · Last updated: 1 January 2027
 
 FamilyFlow is a free app for parents and for children aged 13 and over. It has no ads. We do not sell your data, and we share it only as described below.
 
@@ -40,8 +40,8 @@ Members of your family see your display name, role, scores, style, challenges, c
 In Google Firebase (Authentication, Cloud Firestore and Crashlytics), operated by Google LLC as our data processor. Firestore data is stored in Singapore (asia-southeast1). Assistant messages pass through Cloudflare (Cloudflare, Inc., our data processor) at the Cloudflare location nearest you and are not stored there.
 
 ## How long we keep it
-- Your assessments and Daily Mood Weather check-ins: until you leave (or are removed from) the family, or clear a day's check-in. When the last parent leaves, the whole family and all its data are deleted.
-- Talk Deck rounds, challenges and activity entries: until the family is deleted (or a parent/starter deletes a Talk Deck round).
+- Your assessments, Daily Mood Weather check-ins and Talk Deck reflections: until you leave (or are removed from) the family. You can also clear today's mood check-in at any time. When the last parent leaves, the whole family and all its data are deleted.
+- Talk Deck rounds (the card drawn, who started it and the reflections of people still in the family), challenges and activity entries: until the family is deleted (or a parent/starter deletes a Talk Deck round).
 - Everything else (account and profile): until you delete your account.
 - Crash and error reports: 90 days.
 

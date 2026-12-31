@@ -321,11 +321,22 @@ service cloud.firestore {
             && request.resource.data.responses.diff(resource.data.responses).affectedKeys().hasOnly([request.auth.uid])
             && validName(next, 160);
         }
+        // Takes out one whole answer, never edits one: a Member their own, a Parent
+        // Member anyone's (they can already delete the round), to remove a Member.
+        function isAnswerRemoval() {
+          let change = request.resource.data.responses.diff(resource.data.responses);
+          return onlyChanged(['responses'])
+            && change.affectedKeys().size() == 1
+            && change.removedKeys() == change.affectedKeys()
+            && (change.removedKeys().hasOnly([request.auth.uid]) || isParentMember(fid));
+        }
 
         allow read: if isMember(fid);
         allow create: if isMember(fid) && validTalkRound(request.resource.data);
+        // A replayed answer or removal changes nothing.
         allow update: if isMember(fid)
           && (isOwnResponse()
+            || isAnswerRemoval()
             || onlyChanged([])
             || (resource.data.startedBy == request.auth.uid && isReplay()));
         allow delete: if isParentMember(fid)

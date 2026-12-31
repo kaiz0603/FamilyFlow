@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
+import 'package:familyflow/data/repositories/family_repository.dart';
 import 'package:familyflow/domain/models/talk_deck.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -125,6 +126,48 @@ void main() {
         expect(find.text('Seal my thought'), findsOneWidget);
       },
     );
+
+    testWidgets('a revealed round still reads well as Members go', (
+      tester,
+    ) async {
+      final app = TestApp(signedInUid: 'mom');
+      await seedFamily(app.db);
+      await app.db.doc('families/f1/talkRounds/r1').set({
+        'cardId': 'w1',
+        'startedBy': 'kai',
+        'responses': {'mom': 'From Mom', 'kai': 'From Kai', 'mia': 'From Mia'},
+        'createdAt': Timestamp.now(),
+      });
+      await tester.pumpWidget(app.widget(locale: const Locale('en')));
+      await tester.pumpAndSettle();
+      final entry = find.text("Tonight's Talk Card");
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.text('From Kai'), findsOneWidget);
+
+      // Two answers left: still revealed, without Kai or a "former member" row.
+      final families = FamilyRepository(app.db);
+      await families.removeMember('f1', 'mom', 'kai');
+      await tester.pumpAndSettle();
+      expect(find.text('Revealed together'), findsOneWidget);
+      expect(find.text('From Mia'), findsOneWidget);
+      expect(find.text('From Kai'), findsNothing);
+      expect(find.textContaining('Former member'), findsNothing);
+
+      // One left: sealed again, waiting for somebody else to answer.
+      await families.removeMember('f1', 'mom', 'mia');
+      await tester.pumpAndSettle();
+      expect(find.text('Revealed together'), findsNothing);
+      expect(find.text('Your thought is sealed'), findsOneWidget);
+      expect(find.text('From Mom'), findsOneWidget);
+    });
 
     testWidgets(
       '14-year-old child can open a gap-matched Talk Card from Compare',

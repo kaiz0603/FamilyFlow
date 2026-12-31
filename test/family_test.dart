@@ -163,6 +163,68 @@ void main() {
     expect(activity.docs.single['refId'], 'kid');
   });
 
+  group('Talk Deck answers of a Member who goes', () {
+    late String fid;
+
+    Future<void> addRound(String id, String startedBy, List<String> uids) =>
+        db.doc('families/$fid/talkRounds/$id').set({
+          'cardId': 'w1',
+          'startedBy': startedBy,
+          'responses': {for (final u in uids) u: 'From $u'},
+          'createdAt': Timestamp.now(),
+        });
+
+    Future<Map<String, Object?>> answers() async => {
+      for (final d
+          in (await db.collection('families/$fid/talkRounds').get()).docs)
+        d.id: d['responses'],
+    };
+
+    setUp(() async {
+      fid = await createFamily();
+      await db.doc('families/$fid/members/kid').set({
+        'role': 'child',
+        'displayName': 'kid',
+      });
+      await addRound('both', 'mom', ['mom', 'kid']);
+      await addRound('onlyTheirs', 'kid', ['kid']);
+      await addRound('startedByThem', 'kid', ['mom', 'dad', 'kid']);
+      await addRound('notTheirs', 'mom', ['mom']);
+    });
+
+    // Every round stays: only the leaver's text goes.
+    const left = {
+      'both': {'mom': 'From mom'},
+      'onlyTheirs': <String, String>{},
+      'startedByThem': {'mom': 'From mom', 'dad': 'From dad'},
+      'notTheirs': {'mom': 'From mom'},
+    };
+
+    test('go when they leave', () async {
+      final me = profile('kid', Role.child, familyId: fid);
+      expect(await families.leaveFamily(fid, me), isA<Ok<void>>());
+      expect(await answers(), left);
+    });
+
+    test('go when a Parent removes them', () async {
+      expect(await families.removeMember(fid, 'mom', 'kid'), isA<Ok<void>>());
+      expect(await answers(), left);
+    });
+
+    test('go from more rounds than one batch holds', () async {
+      for (var i = 0; i < 901; i++) {
+        await addRound('r$i', 'mom', ['kid']);
+      }
+      expect(await families.leave(fid, 'kid'), isA<Ok<void>>());
+      expect(
+        (await answers()).values.where((r) => (r! as Map).containsKey('kid')),
+        isEmpty,
+      );
+      expect(await read('families/$fid/members/kid'), isNull);
+      expect((await read('users/kid'))!['familyId'], isNull);
+    });
+  });
+
   test('a child or a non-last parent just leaves', () async {
     final fid = await createFamily();
     await db.doc('families/$fid/members/dad').set({

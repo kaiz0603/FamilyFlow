@@ -4,7 +4,7 @@ title: FamilyFlow 隐私政策
 
 # FamilyFlow 隐私政策
 
-[English](privacy-policy.html) · 最后更新：2026 年 12 月 29 日
+[English](privacy-policy.html) · 最后更新：2027 年 1 月 1 日
 
 FamilyFlow 是一款免费应用，面向父母和 13 岁及以上的孩子。应用没有广告。我们不会出售你的数据，只会按下文说明的方式分享。
 
@@ -40,8 +40,8 @@ FamilyFlow 是一款免费应用，面向父母和 13 岁及以上的孩子。�
 存放在 Google Firebase（Authentication、Cloud Firestore 和 Crashlytics），由 Google LLC 作为我们的数据处理方运营。Firestore 数据存放在新加坡（asia-southeast1）。助手消息会经过离你最近的 Cloudflare 节点（Cloudflare, Inc.，我们的数据处理方），不会在那里保存。
 
 ## 保存多久
-- 你的测评记录与今日情绪天气打卡：保存到你离开（或被移出）家庭为止；你也可以随时撤销当天的情绪打卡。最后一位父母离开时，整个家庭及其全部数据会被删除。
-- Talk Deck 回合、家庭挑战与家庭动态：保存到家庭被删除为止（家长或发起人也可删除 Talk Deck 回合）。
+- 你的测评记录、今日情绪天气打卡与 Talk Deck 想法：保存到你离开（或被移出）家庭为止；你也可以随时撤销当天的情绪打卡。最后一位父母离开时，整个家庭及其全部数据会被删除。
+- Talk Deck 回合（抽出的话题卡、发起人，以及仍在家庭中的成员的想法）、家庭挑战与家庭动态：保存到家庭被删除为止（家长或发起人也可删除 Talk Deck 回合）。
 - 其他数据（账号与个人资料）：保存到你删除账号为止。
 - 崩溃和错误报告：90 天。
 
