@@ -1,6 +1,12 @@
 import 'dart:async';
 
+import 'package:familyflow/data/repositories/auth_repository.dart';
+import 'package:familyflow/data/repositories/profile_repository.dart';
+import 'package:familyflow/domain/models/user_profile.dart';
 import 'package:familyflow/l10n/app_localizations.dart';
+import 'package:familyflow/ui/features/onboarding/view_models/auth_view_model.dart';
+import 'package:familyflow/ui/features/onboarding/view_models/profile_setup_view_model.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -249,6 +255,39 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('About you'), findsOneWidget);
     });
+
+    test('AuthViewModel does not throw when disposed mid-request', () async {
+      final auth = _Auth()..hold = Completer();
+      final vm = AuthViewModel(auth: AuthRepository(auth));
+
+      final future = vm.signUp('new@example.com', 'long-enough');
+      vm.dispose();
+      auth.hold!.complete();
+
+      expect(await future, isTrue);
+    });
+
+    test(
+      'ProfileSetupViewModel does not throw when disposed mid-submit',
+      () async {
+        final db = FakeFirebaseFirestore();
+        final vm = ProfileSetupViewModel(
+          uid: 'u1',
+          auth: AuthRepository(_Auth(signedIn: true)),
+          profiles: ProfileRepository(db),
+        );
+
+        final future = vm.submit(
+          role: Role.parent,
+          displayName: 'Alex',
+          birthYear: DateTime.now().year - 35,
+          locale: 'en',
+        );
+        vm.dispose();
+
+        expect(await future, SetupOutcome.saved);
+      },
+    );
   });
 
   group('account deletion', () {
@@ -267,6 +306,8 @@ void main() {
       await tester.tap(find.widgetWithText(NavigationDestination, 'Settings'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text(en.deleteAccount), 200);
+      await tester.ensureVisible(find.text(en.deleteAccount));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(en.deleteAccount));
       await tester.pumpAndSettle();
     }

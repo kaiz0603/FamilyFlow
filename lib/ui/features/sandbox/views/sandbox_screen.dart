@@ -255,6 +255,8 @@ class _SandboxHomeTab extends StatelessWidget {
                       Navigator.of(context).pop();
                       switch (step) {
                         case WrappedNextStep.checkInChallenge:
+                        case WrappedNextStep.revealTalkCard:
+                        case WrappedNextStep.checkInMood:
                         case WrappedNextStep.takeAssessment:
                           vm.setTab(SandboxTab.home);
                         case WrappedNextStep.startChallenge:

@@ -29,19 +29,22 @@ class MoodWeatherCard extends StatelessWidget {
     final badgeStyle = myToday?.mood.colors(p, scheme);
 
     return SoftCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           InkWell(
             onTap: () => context.push(Routes.moodWeather),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: 2),
               child: Row(
                 children: [
                   IconBadge(
                     icon: myToday?.mood.icon ?? Icons.wb_sunny_outlined,
+                    size: 38,
+                    iconSize: 20,
+                    radius: 12,
                     background: badgeStyle?.bg ?? p.skySoft,
                     foreground: badgeStyle?.fg ?? p.onSkySoft,
                   ),
@@ -51,7 +54,6 @@ class MoodWeatherCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(l.moodWeatherTitle, style: text.titleMedium),
-                        const SizedBox(height: 2),
                         Text(
                           vm.checkedInTodayCount > 0
                               ? l.moodWeatherCheckedCount(
@@ -74,58 +76,81 @@ class MoodWeatherCard extends StatelessWidget {
             ),
           ),
           if (vm.error != null) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             ErrorLine(vm.error),
           ],
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final mood in MoodWeather.values)
-                MoodWeatherChoiceChip(
-                  mood: mood,
-                  selected: myToday?.mood == mood,
-                  enabled: !vm.busy,
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    vm.quickCheckIn(mood);
-                  },
-                ),
-            ],
+          const SizedBox(height: 10),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+              if (constraints.maxWidth >= 300 && scale <= 1.35) {
+                return Row(
+                  children: [
+                    for (final (i, mood) in MoodWeather.values.indexed) ...[
+                      if (i > 0) const SizedBox(width: 6),
+                      Expanded(
+                        child: _CompactMoodTile(
+                          mood: mood,
+                          selected: myToday?.mood == mood,
+                          enabled: !vm.busy,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            vm.quickCheckIn(mood);
+                          },
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              }
+              return Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final mood in MoodWeather.values)
+                    MoodWeatherChoiceChip(
+                      mood: mood,
+                      selected: myToday?.mood == mood,
+                      enabled: !vm.busy,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        vm.quickCheckIn(mood);
+                      },
+                    ),
+                ],
+              );
+            },
           ),
           if (vm.todayEntries.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            const Divider(),
-            const SizedBox(height: 12),
-            Column(
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
               children: [
-                for (final (i, entry) in vm.todayEntries.indexed) ...[
-                  if (i > 0) const SizedBox(height: 8),
-                  _FamilySkyRow(
+                for (final entry in vm.todayEntries)
+                  _FamilySkyPill(
                     name: entry.member.uid == vm.me?.uid
                         ? '${entry.member.displayName} ${l.youSuffix}'
                         : entry.member.displayName,
                     seed: entry.member.uid,
                     checkIn: entry.checkIn,
                   ),
-                ],
               ],
             ),
           ],
           if (vm.roughTodayOthers.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             MoodEmpathyBanner(
               memberName: vm.roughTodayOthers.first.member.displayName,
               checkIn: vm.roughTodayOthers.first.checkIn,
             ),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: 2),
           Align(
             alignment: Alignment.centerRight,
             child: TextButton.icon(
               onPressed: () => context.push(Routes.moodWeather),
-              icon: const Icon(Icons.calendar_today_rounded, size: 17),
+              icon: const Icon(Icons.calendar_today_rounded, size: 16),
               label: Text(
                 myToday == null
                     ? l.moodWeatherOpenAction
@@ -139,8 +164,82 @@ class MoodWeatherCard extends StatelessWidget {
   }
 }
 
+/// Compact single-row weather button (min 48dp height) showing all 5 moods
+/// at a glance on Home without introducing a nested horizontal scrollable.
+class _CompactMoodTile extends StatelessWidget {
+  const _CompactMoodTile({
+    required this.mood,
+    required this.selected,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final MoodWeather mood;
+  final bool selected;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final p = context.palette;
+    final colors = mood.colors(p, scheme);
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    final dur = reduce ? Duration.zero : AppMotion.micro;
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: enabled,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: enabled ? onTap : null,
+          borderRadius: BorderRadius.circular(14),
+          child: AnimatedContainer(
+            duration: dur,
+            curve: AppMotion.easeOut,
+            constraints: const BoxConstraints(minHeight: 54),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
+            decoration: BoxDecoration(
+              color: selected ? colors.bg : p.subtleSurface,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: selected ? colors.accent : p.cardBorder,
+                width: selected ? 1.8 : 1.0,
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  mood.icon,
+                  size: 19,
+                  color: selected ? colors.fg : scheme.onSurfaceVariant,
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  mood.label(l),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: selected ? colors.fg : scheme.onSurface,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Accessible, tactile weather option pill (minimum 48dp height) shared between
-/// the Home quick strip and the full check-in composer.
+/// the Home quick strip (at large text sizes) and the full check-in composer.
 class MoodWeatherChoiceChip extends StatelessWidget {
   const MoodWeatherChoiceChip({
     super.key,
@@ -177,7 +276,7 @@ class MoodWeatherChoiceChip extends StatelessWidget {
             duration: dur,
             curve: AppMotion.easeOut,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
             decoration: BoxDecoration(
               color: selected ? colors.bg : p.subtleSurface,
               borderRadius: BorderRadius.circular(14),
@@ -242,8 +341,8 @@ class MoodEmpathyBanner extends StatelessWidget {
   }
 }
 
-class _FamilySkyRow extends StatelessWidget {
-  const _FamilySkyRow({
+class _FamilySkyPill extends StatelessWidget {
+  const _FamilySkyPill({
     required this.name,
     required this.seed,
     required this.checkIn,
@@ -261,54 +360,45 @@ class _FamilySkyRow extends StatelessWidget {
     final colors = checkIn.mood.colors(p, scheme);
     final text = Theme.of(context).textTheme;
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        MemberAvatar(name: name, seed: seed, radius: 15),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    name,
-                    style: text.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SoftPill(
-                    icon: checkIn.mood.icon,
-                    label: checkIn.mood.label(l),
-                    background: colors.bg,
-                    foreground: colors.fg,
-                  ),
-                  if (checkIn.need case final need?)
-                    SoftPill(
-                      icon: need.icon,
-                      label: need.label(l),
-                      background: p.subtleSurface,
-                      foreground: scheme.onSurface,
-                    ),
-                ],
+    return Container(
+      padding: const EdgeInsets.fromLTRB(5, 4, 10, 4),
+      decoration: BoxDecoration(
+        color: colors.bg,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MemberAvatar(name: name, seed: seed, radius: 11),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.labelMedium?.copyWith(
+                color: colors.fg,
+                fontWeight: FontWeight.w700,
               ),
-              if (checkIn.note.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(
-                  checkIn.note,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.bodySmall,
-                ),
-              ],
-            ],
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 5),
+          Icon(checkIn.mood.icon, size: 14, color: colors.fg),
+          const SizedBox(width: 3),
+          Flexible(
+            child: Text(
+              checkIn.mood.label(l),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.labelSmall?.copyWith(color: colors.fg),
+            ),
+          ),
+          if (checkIn.need case final need?) ...[
+            const SizedBox(width: 4),
+            Icon(need.icon, size: 13, color: colors.fg),
+          ],
+        ],
+      ),
     );
   }
 }

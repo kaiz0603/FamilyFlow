@@ -100,6 +100,8 @@ void main() {
       await tester.tap(find.widgetWithText(NavigationDestination, 'Settings'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text(en.deleteAccount), 200);
+      await tester.ensureVisible(find.text(en.deleteAccount));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(en.deleteAccount));
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsNothing);

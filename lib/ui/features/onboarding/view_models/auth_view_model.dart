@@ -9,6 +9,7 @@ class AuthViewModel extends ChangeNotifier {
   AuthViewModel({required this._auth});
 
   final AuthRepository _auth;
+  bool _disposed = false;
 
   bool _busy = false;
   bool get busy => _busy;
@@ -30,11 +31,21 @@ class AuthViewModel extends ChangeNotifier {
   Future<bool> _run(Future<Result<void>> Function() op) async {
     _busy = true;
     _error = null;
-    notifyListeners();
+    _notify();
     final result = await op();
     _busy = false;
     if (result case Err(:final error)) _error = error;
-    notifyListeners();
+    _notify();
     return result is Ok;
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

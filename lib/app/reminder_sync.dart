@@ -4,19 +4,22 @@ import 'dart:ui' show Locale;
 import 'package:flutter/foundation.dart';
 
 import '../data/repositories/challenge_repository.dart';
+import '../data/repositories/mood_weather_repository.dart';
 import '../data/repositories/reminder_repository.dart';
 import '../domain/models/challenge.dart';
+import '../domain/models/mood_weather.dart';
 import '../l10n/app_localizations.dart';
 import 'session.dart';
 
 /// Keeps the scheduled notifications in step with the signed-in user, their
-/// settings and the Family's Challenge. Lives for the whole app, so Reminders
-/// follow a Challenge that starts or ends while Home is not on screen.
+/// settings, the Family's Challenge, and today's Mood Weather check-in. Lives
+/// for the whole app, so Reminders follow changes even while Home is off screen.
 class ReminderSync {
   ReminderSync({
     required this._session,
     required this._challenges,
     required this._reminders,
+    this._moods,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now {
     _session.addListener(_onSession);
@@ -25,11 +28,14 @@ class ReminderSync {
 
   final Session _session;
   final ChallengeRepository _challenges;
+  final MoodWeatherRepository? _moods;
   final ReminderRepository _reminders;
   final DateTime Function() _now;
 
   StreamSubscription<Challenge?>? _sub;
+  StreamSubscription<List<MoodCheckIn>>? _moodSub;
   Challenge? _challenge;
+  bool _checkedMoodToday = false;
   String? _key;
   Future<void> _queue = Future.value();
 
@@ -49,15 +55,32 @@ class ReminderSync {
     _key = key;
     _sub?.cancel();
     _sub = null;
+    _moodSub?.cancel();
+    _moodSub = null;
     _challenge = null;
+    _checkedMoodToday = false;
     if (fid == null) {
       refresh();
     } else {
+      final uid = _session.profile?.uid;
       // The first event runs refresh(); later ones are Challenge changes.
       _sub = _challenges.watchCurrent(fid).listen((c) {
         _challenge = c;
         refresh();
       });
+      if (_moods case final moods? when uid != null) {
+        final today = localDate(_now());
+        _moodSub = moods.watchRecent(fid, sinceDate: today).listen((items) {
+          final currentToday = localDate(_now());
+          final checked = items.any(
+            (m) => m.uid == uid && m.date == currentToday,
+          );
+          if (checked != _checkedMoodToday) {
+            _checkedMoodToday = checked;
+            refresh();
+          }
+        });
+      }
     }
   }
 
@@ -80,14 +103,17 @@ class ReminderSync {
         title: l.appTitle,
         weeklyBody: l.reminderWeeklyBody,
         dailyBody: l.reminderDailyBody,
+        eveningBody: l.reminderEveningBody,
       ),
       challenge: _challenge,
       now: _now(),
+      checkedMoodToday: _checkedMoodToday,
     );
   }
 
   void dispose() {
     _session.removeListener(_onSession);
     _sub?.cancel();
+    _moodSub?.cancel();
   }
 }

@@ -1,3 +1,5 @@
+import 'package:familyflow/ui/core/theme.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -81,5 +83,31 @@ void main() {
     expect(find.widgetWithText(AppBar, '设置'), findsOneWidget);
     final stored = await app.db.collection('users').doc('u1').get();
     expect(stored.data()!['locale'], 'zh');
+  });
+
+  testWidgets('light and dark themes set contrasting status bar icons', (
+    tester,
+  ) async {
+    final lightOverlay = AppTheme.light.appBarTheme.systemOverlayStyle;
+    final darkOverlay = AppTheme.dark.appBarTheme.systemOverlayStyle;
+    expect(lightOverlay?.statusBarColor, Colors.transparent);
+    expect(lightOverlay?.statusBarIconBrightness, Brightness.dark);
+    expect(lightOverlay?.statusBarBrightness, Brightness.light);
+    expect(darkOverlay?.statusBarColor, Colors.transparent);
+    expect(darkOverlay?.statusBarIconBrightness, Brightness.light);
+    expect(darkOverlay?.statusBarBrightness, Brightness.dark);
+
+    // Welcome screen has no AppBar, so AmbientBackdrop must set the region.
+    await tester.pumpWidget(TestApp().widget(locale: const Locale('en')));
+    await tester.pumpAndSettle();
+    final regions = tester
+        .widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+        )
+        .toList();
+    expect(
+      regions.any((r) => r.value.statusBarIconBrightness == Brightness.dark),
+      isTrue,
+    );
   });
 }

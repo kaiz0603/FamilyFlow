@@ -645,6 +645,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityChallengeFinished => 'A Challenge week finished';
 
   @override
+  String activityShowAll(int count) {
+    return 'Show all ($count)';
+  }
+
+  @override
+  String get activityShowLess => 'Show less';
+
+  @override
   String get settingsReminders => 'Reminders';
 
   @override
@@ -659,6 +667,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get remindersDailySubtitle =>
       'Every day of a Challenge you take part in, until you check in.';
+
+  @override
+  String get remindersEvening => 'Evening mood & talk';
+
+  @override
+  String get remindersEveningSubtitle =>
+      'A gentle evening nudge to share your mood weather or draw tonight\'s Talk Card.';
 
   @override
   String get remindersDay => 'Day';
@@ -676,6 +691,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderDailyBody => 'Don\'t forget today\'s Challenge check-in.';
+
+  @override
+  String get reminderEveningBody =>
+      'How\'s your sky tonight? Share your mood weather or draw a Talk Card.';
 
   @override
   String get privacyPolicy => 'Privacy policy';
@@ -1006,8 +1025,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedCardTitle => 'Weekly Family Wrapped';
 
   @override
-  String wrappedCardSubtitleActive(int checkIns, int moments) {
-    return '$checkIns check-ins · $moments moments this week';
+  String wrappedCardSubtitleActive(int checkIns, int moods, int talks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      checkIns,
+      locale: localeName,
+      other: '$checkIns check-ins',
+      one: '1 check-in',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      moods,
+      locale: localeName,
+      other: '$moods moods',
+      one: '1 mood',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      talks,
+      locale: localeName,
+      other: '$talks talks',
+      one: '1 talk',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
   }
 
   @override
@@ -1061,10 +1098,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedMetricCheckIns => 'Check-ins';
 
   @override
+  String get wrappedMetricMoods => 'Mood skies';
+
+  @override
+  String get wrappedMetricTalks => 'Talks revealed';
+
+  @override
   String get wrappedMetricAssessments => 'Assessments';
 
   @override
   String get wrappedMetricMoments => 'Moments';
+
+  @override
+  String get wrappedConnectionMoodTitle => 'Family mood weather';
+
+  @override
+  String wrappedMoodDominant(String mood) {
+    return 'Mostly $mood this week';
+  }
+
+  @override
+  String wrappedMoodSummary(int count, int members) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count check-ins',
+      one: '1 check-in',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      members,
+      locale: localeName,
+      other: '$members family members',
+      one: '1 family member',
+    );
+    return '$_temp0 from $_temp1';
+  }
+
+  @override
+  String get wrappedMoodRoughCareNote =>
+      'Showing up honestly on rainy or low-energy days builds quiet trust.';
+
+  @override
+  String get wrappedMoodEmptyTitle => 'Check in with your family sky';
+
+  @override
+  String get wrappedMoodEmptyBody =>
+      'Tap a weather icon on Home each day so everyone knows how to meet you where you are.';
+
+  @override
+  String get wrappedConnectionTalkTitle => 'Talk Deck moments';
+
+  @override
+  String wrappedTalkSummaryRevealed(int revealed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      revealed,
+      locale: localeName,
+      other: '$revealed Talk Cards revealed together',
+      one: '1 Talk Card revealed together',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wrappedTalkReflectionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count honest thoughts sealed this week.',
+      one: '1 honest thought sealed this week.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wrappedTalkSealedOnlyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count thoughts sealed so far',
+      one: '1 thought sealed so far',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wrappedTalkSealedOnlyBody =>
+      'One more family member answering unlocks a mutual reveal together.';
+
+  @override
+  String get wrappedTalkPendingCallout =>
+      'Someone in your family sealed a card waiting for your answer.';
+
+  @override
+  String get wrappedTalkEmptyTitle => 'Ready for a gentle conversation?';
+
+  @override
+  String get wrappedTalkEmptyBody =>
+      'Draw a Talk Card on Home, seal your thought, and reveal answers together.';
 
   @override
   String get wrappedChallengeSlideTitle => 'Challenge spotlight';
@@ -1140,6 +1270,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedCtaCheckIn => 'Go check in today';
 
   @override
+  String get wrappedCtaRevealTalk => 'Answer tonight\'s Talk Card';
+
+  @override
+  String get wrappedCtaCheckInMood => 'Share today\'s mood weather';
+
+  @override
   String get wrappedCtaStartChallenge => 'Browse Advice for a challenge';
 
   @override
@@ -1153,10 +1289,11 @@ class AppLocalizationsEn extends AppLocalizations {
     String family,
     String range,
     int checkIns,
+    int moods,
+    int talks,
     int assessments,
-    int moments,
   ) {
-    return '$family · Weekly Family Wrapped ($range)\n• $checkIns challenge check-ins\n• $assessments assessments this week\n• $moments family moments\n\nGrowing closer with FamilyFlow.';
+    return '$family · Weekly Family Wrapped ($range)\n• $checkIns challenge check-ins\n• $moods mood weather check-ins\n• $talks Talk Cards revealed\n• $assessments assessments this week\n\nGrowing closer with FamilyFlow.';
   }
 
   @override

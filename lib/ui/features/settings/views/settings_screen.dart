@@ -366,6 +366,35 @@ class _Reminders extends StatelessWidget {
                   onTap: () =>
                       _pickTime(context, r.dailyMinutes, vm.setDailyMinutes),
                 ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Divider(),
+              ),
+              SwitchListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                title: Text(l.remindersEvening),
+                subtitle: Text(l.remindersEveningSubtitle),
+                value: r.eveningOn,
+                onChanged: (v) {
+                  HapticFeedback.selectionClick();
+                  vm.setEvening(v);
+                },
+              ),
+              if (r.eveningOn)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  title: Text(l.remindersTime),
+                  trailing: SoftPill(
+                    label: time(r.eveningMinutes),
+                    background: p.subtleSurface,
+                    foreground: scheme.onSurface,
+                  ),
+                  onTap: () => _pickTime(
+                    context,
+                    r.eveningMinutes,
+                    vm.setEveningMinutes,
+                  ),
+                ),
               if (vm.notificationsBlocked)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),

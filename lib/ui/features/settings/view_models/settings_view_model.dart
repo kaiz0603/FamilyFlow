@@ -72,6 +72,10 @@ class SettingsViewModel extends ChangeNotifier {
       _changeReminders((s) => s.copyWith(dailyOn: on), askPermission: on);
   Future<void> setDailyMinutes(int m) =>
       _changeReminders((s) => s.copyWith(dailyMinutes: m));
+  Future<void> setEvening(bool on) =>
+      _changeReminders((s) => s.copyWith(eveningOn: on), askPermission: on);
+  Future<void> setEveningMinutes(int m) =>
+      _changeReminders((s) => s.copyWith(eveningMinutes: m));
 
   /// Turning a Reminder on asks for permission first; if refused, it stays off.
   Future<void> _changeReminders(
@@ -83,11 +87,11 @@ class SettingsViewModel extends ChangeNotifier {
     _notificationsBlocked = false;
     if (askPermission && !await _reminders.requestPermission()) {
       _notificationsBlocked = true;
-      notifyListeners();
+      _notify();
       return;
     }
     _reminderSettings = change(_reminderSettings);
-    notifyListeners();
+    _notify();
     await _reminders.save(uid, _reminderSettings);
     await _reminderSync.refresh();
   }
@@ -154,14 +158,18 @@ class SettingsViewModel extends ChangeNotifier {
     super.dispose();
   }
 
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
   Future<bool> _run(Future<Result<void>> Function() op) async {
     _busy = true;
     _error = null;
-    notifyListeners();
+    _notify();
     final result = await op();
     _busy = false;
     if (result case Err(:final error)) _error = error;
-    notifyListeners();
+    _notify();
     return result is Ok;
   }
 }

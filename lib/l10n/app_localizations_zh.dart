@@ -608,6 +608,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get activityChallengeFinished => '一周的亲子挑战结束了';
 
   @override
+  String activityShowAll(int count) {
+    return '展开全部（$count）';
+  }
+
+  @override
+  String get activityShowLess => '收起';
+
+  @override
   String get settingsReminders => '提醒';
 
   @override
@@ -623,6 +631,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersDailySubtitle => '参与亲子挑战的每一天提醒你，打卡后当天不再提醒。';
 
   @override
+  String get remindersEvening => '晚间情绪与对话';
+
+  @override
+  String get remindersEveningSubtitle => '每晚温柔提醒你记录情绪天气，或和家人抽一张今晚话题卡。';
+
+  @override
   String get remindersDay => '星期';
 
   @override
@@ -636,6 +650,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reminderDailyBody => '别忘了今天的挑战打卡。';
+
+  @override
+  String get reminderEveningBody => '今晚心情天气怎么样？记录一下，或和家人抽一张话题卡吧。';
 
   @override
   String get privacyPolicy => '隐私政策';
@@ -945,8 +962,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wrappedCardTitle => '每周家庭回顾';
 
   @override
-  String wrappedCardSubtitleActive(int checkIns, int moments) {
-    return '本周 $checkIns 次打卡 · $moments 条动态';
+  String wrappedCardSubtitleActive(int checkIns, int moods, int talks) {
+    return '挑战 $checkIns 次 · 情绪 $moods 次 · 对话 $talks 轮';
   }
 
   @override
@@ -997,10 +1014,68 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wrappedMetricCheckIns => '挑战打卡';
 
   @override
+  String get wrappedMetricMoods => '情绪打卡';
+
+  @override
+  String get wrappedMetricTalks => '揭晓对话';
+
+  @override
   String get wrappedMetricAssessments => '完成测评';
 
   @override
   String get wrappedMetricMoments => '家庭动态';
+
+  @override
+  String get wrappedConnectionMoodTitle => '本周情绪天气';
+
+  @override
+  String wrappedMoodDominant(String mood) {
+    return '本周以「$mood」为主';
+  }
+
+  @override
+  String wrappedMoodSummary(int count, int members) {
+    return '共 $count 次情绪打卡 · $members 位家人参与';
+  }
+
+  @override
+  String get wrappedMoodRoughCareNote => '在疲惫或下雨的日子里依然愿意表达，本身就是彼此信任的证明。';
+
+  @override
+  String get wrappedMoodEmptyTitle => '记录每天的心情天气';
+
+  @override
+  String get wrappedMoodEmptyBody => '每天在首页轻点一下天气图标，让家人轻松了解你今天的状态。';
+
+  @override
+  String get wrappedConnectionTalkTitle => '破冰对话时刻';
+
+  @override
+  String wrappedTalkSummaryRevealed(int revealed) {
+    return '本周双向揭晓 $revealed 张话题卡';
+  }
+
+  @override
+  String wrappedTalkReflectionsCount(int count) {
+    return '家人们一共封存了 $count 条真诚想法。';
+  }
+
+  @override
+  String wrappedTalkSealedOnlyTitle(int count) {
+    return '已封存 $count 条想法';
+  }
+
+  @override
+  String get wrappedTalkSealedOnlyBody => '再有一位家人写下想法，就能一起双向揭晓。';
+
+  @override
+  String get wrappedTalkPendingCallout => '有家人封存了话题卡，正等你写下想法一起揭晓。';
+
+  @override
+  String get wrappedTalkEmptyTitle => '今晚来抽一张破冰卡吧';
+
+  @override
+  String get wrappedTalkEmptyBody => '在首页抽一张温和的话题卡，各自封存想法后再双向揭晓。';
 
   @override
   String get wrappedChallengeSlideTitle => '挑战高光';
@@ -1073,6 +1148,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wrappedCtaCheckIn => '去完成今日打卡';
 
   @override
+  String get wrappedCtaRevealTalk => '去回应今晚的话题卡';
+
+  @override
+  String get wrappedCtaCheckInMood => '去记录今日情绪天气';
+
+  @override
   String get wrappedCtaStartChallenge => '去建议库挑一个挑战';
 
   @override
@@ -1086,10 +1167,11 @@ class AppLocalizationsZh extends AppLocalizations {
     String family,
     String range,
     int checkIns,
+    int moods,
+    int talks,
     int assessments,
-    int moments,
   ) {
-    return '$family · 每周家庭回顾（$range）\n• 挑战打卡 $checkIns 次\n• 本周测评 $assessments 次\n• 家庭动态 $moments 条\n\n用 FamilyFlow，让彼此更靠近。';
+    return '$family · 每周家庭回顾（$range）\n• 挑战打卡 $checkIns 次\n• 情绪天气 $moods 次\n• 破冰对话揭晓 $talks 轮\n• 本周测评 $assessments 次\n\n用 FamilyFlow，让彼此更靠近。';
   }
 
   @override

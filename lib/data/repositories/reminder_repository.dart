@@ -10,11 +10,13 @@ class ReminderTexts {
     required this.title,
     required this.weeklyBody,
     required this.dailyBody,
+    required this.eveningBody,
   });
 
   final String title;
   final String weeklyBody;
   final String dailyBody;
+  final String eveningBody;
 }
 
 /// Reminder settings (device only, per user, docs/PRIVACY.md) and the
@@ -37,6 +39,8 @@ class ReminderRepository {
       weeklyMinutes: p.getInt(_key(uid, 'weeklyMinutes')) ?? d.weeklyMinutes,
       dailyOn: p.getBool(_key(uid, 'dailyOn')) ?? d.dailyOn,
       dailyMinutes: p.getInt(_key(uid, 'dailyMinutes')) ?? d.dailyMinutes,
+      eveningOn: p.getBool(_key(uid, 'eveningOn')) ?? d.eveningOn,
+      eveningMinutes: p.getInt(_key(uid, 'eveningMinutes')) ?? d.eveningMinutes,
     );
   }
 
@@ -47,6 +51,8 @@ class ReminderRepository {
     await p.setInt(_key(uid, 'weeklyMinutes'), s.weeklyMinutes);
     await p.setBool(_key(uid, 'dailyOn'), s.dailyOn);
     await p.setInt(_key(uid, 'dailyMinutes'), s.dailyMinutes);
+    await p.setBool(_key(uid, 'eveningOn'), s.eveningOn);
+    await p.setInt(_key(uid, 'eveningMinutes'), s.eveningMinutes);
   }
 
   /// Account deletion: forget this user's settings.
@@ -65,6 +71,7 @@ class ReminderRepository {
     ReminderTexts texts, {
     required Challenge? challenge,
     required DateTime now,
+    bool checkedMoodToday = false,
   }) async {
     await _service.cancelAll();
     final plan = planReminders(
@@ -72,15 +79,19 @@ class ReminderRepository {
       uid: uid,
       challenge: challenge,
       now: now,
+      checkedMoodToday: checkedMoodToday,
     );
     for (final r in plan) {
-      final weekly = r.kind == ReminderKind.weekly;
       await _service.schedule(
         id: r.id,
         at: r.at,
         title: texts.title,
-        body: weekly ? texts.weeklyBody : texts.dailyBody,
-        weekly: weekly,
+        body: switch (r.kind) {
+          ReminderKind.weekly => texts.weeklyBody,
+          ReminderKind.daily => texts.dailyBody,
+          ReminderKind.evening => texts.eveningBody,
+        },
+        repeat: r.repeat,
       );
     }
   }

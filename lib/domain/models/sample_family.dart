@@ -3,6 +3,8 @@ import '../assessment/scoring.dart';
 import 'assessment.dart';
 import 'challenge.dart';
 import 'family.dart';
+import 'mood_weather.dart';
+import 'talk_deck.dart';
 import 'user_profile.dart';
 import 'weekly_wrapped.dart';
 
@@ -17,6 +19,8 @@ class SampleFamilyData {
     required this.assessments,
     required this.challenge,
     required this.activity,
+    required this.moodCheckIns,
+    required this.talkRounds,
     required this.today,
     required this.now,
   });
@@ -30,6 +34,8 @@ class SampleFamilyData {
   final List<Assessment> assessments;
   final Challenge challenge;
   final List<ActivityEntry> activity;
+  final List<MoodCheckIn> moodCheckIns;
+  final List<TalkRound> talkRounds;
   final String today;
   final DateTime now;
 
@@ -257,6 +263,83 @@ class SampleFamilyData {
       ),
     ];
 
+    final moodCheckIns = [
+      MoodCheckIn(
+        id: MoodCheckIn.docId(todayStr, kid.uid),
+        uid: kid.uid,
+        date: todayStr,
+        mood: MoodWeather.sunny,
+        need: MoodNeed.celebrate,
+        note: isZh ? '今天体育课跑了第一！' : 'Won our relay race at school!',
+        updatedAt: todayDate.subtract(const Duration(hours: 2)),
+      ),
+      MoodCheckIn(
+        id: MoodCheckIn.docId(todayStr, dad.uid),
+        uid: dad.uid,
+        date: todayStr,
+        mood: MoodWeather.partlyCloudy,
+        updatedAt: todayDate.subtract(const Duration(hours: 3)),
+      ),
+      MoodCheckIn(
+        id: MoodCheckIn.docId(addDays(todayStr, -1), teen.uid),
+        uid: teen.uid,
+        date: addDays(todayStr, -1),
+        mood: MoodWeather.rainy,
+        need: MoodNeed.listen,
+        note: isZh ? '数学测验有点难' : 'Tough math quiz today',
+        updatedAt: todayDate.subtract(const Duration(days: 1, hours: 1)),
+      ),
+      MoodCheckIn(
+        id: MoodCheckIn.docId(addDays(todayStr, -1), mom.uid),
+        uid: mom.uid,
+        date: addDays(todayStr, -1),
+        mood: MoodWeather.sunny,
+        updatedAt: todayDate.subtract(const Duration(days: 1, hours: 2)),
+      ),
+      MoodCheckIn(
+        id: MoodCheckIn.docId(addDays(todayStr, -2), mom.uid),
+        uid: mom.uid,
+        date: addDays(todayStr, -2),
+        mood: MoodWeather.sunny,
+        updatedAt: todayDate.subtract(const Duration(days: 2, hours: 2)),
+      ),
+      MoodCheckIn(
+        id: MoodCheckIn.docId(addDays(todayStr, -3), teen.uid),
+        uid: teen.uid,
+        date: addDays(todayStr, -3),
+        mood: MoodWeather.partlyCloudy,
+        updatedAt: todayDate.subtract(const Duration(days: 3, hours: 2)),
+      ),
+    ];
+
+    final talkRounds = [
+      TalkRound(
+        id: 'demo-talk-1',
+        cardId: 'w1',
+        startedBy: mom.uid,
+        responses: {
+          mom.uid: isZh
+              ? '昨晚一起散步听你聊社团的事特别开心。'
+              : 'Loved hearing about your club on our walk.',
+          teen.uid: isZh
+              ? '你没有急着给建议，听我吐槽完轻松多了。'
+              : 'You just listened without jumping in to fix it.',
+        },
+        createdAt: todayDate.subtract(const Duration(days: 1, hours: 4)),
+      ),
+      TalkRound(
+        id: 'demo-talk-2',
+        cardId: 'a1',
+        startedBy: teen.uid,
+        responses: {
+          teen.uid: isZh
+              ? '谢谢爸爸帮我修好了自行车！'
+              : 'Thanks for fixing my bike before school!',
+        },
+        createdAt: todayDate.subtract(const Duration(hours: 4)),
+      ),
+    ];
+
     return SampleFamilyData(
       family: family,
       members: [mom, dad, teen, kid],
@@ -265,6 +348,8 @@ class SampleFamilyData {
       assessments: assessments,
       challenge: challenge,
       activity: activity,
+      moodCheckIns: moodCheckIns,
+      talkRounds: talkRounds,
       today: todayStr,
       now: todayDate,
     );
@@ -299,6 +384,8 @@ class SampleFamilyData {
     challenge: currentChallenge,
     assessments: assessments,
     activity: activity,
+    moodCheckIns: moodCheckIns,
+    talkRounds: talkRounds,
     viewerUid: viewerUid,
     formerMemberLabel: formerMemberLabel,
     now: now,

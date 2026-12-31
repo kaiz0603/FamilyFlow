@@ -2,9 +2,11 @@ import 'package:familyflow/app/reminder_sync.dart';
 import 'package:familyflow/app/session.dart';
 import 'package:familyflow/data/repositories/auth_repository.dart';
 import 'package:familyflow/data/repositories/challenge_repository.dart';
+import 'package:familyflow/data/repositories/mood_weather_repository.dart';
 import 'package:familyflow/data/repositories/profile_repository.dart';
 import 'package:familyflow/data/repositories/reminder_repository.dart';
 import 'package:familyflow/domain/models/challenge.dart';
+import 'package:familyflow/domain/models/mood_weather.dart';
 import 'package:familyflow/domain/models/reminder.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
@@ -129,12 +131,77 @@ void main() {
       expect(plan(_challenge(finished: true)), isEmpty);
       expect(plan(_challenge(), DateTime(2026, 11, 26, 8)), isEmpty);
     });
+
+    test('evening: today at 20:00, skipping tonight via other 6 weekdays when mood done', () {
+      const evening = ReminderSettings(eveningOn: true);
+      final today = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: _now,
+      );
+      expect(today, hasLength(1));
+      expect(today.single.id, eveningReminderId);
+      expect(today.single.kind, ReminderKind.evening);
+      expect(today.single.repeat, ReminderRepeat.daily);
+      expect(today.single.at, DateTime(2026, 11, 20, 20));
+
+      final pastTime = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: DateTime(2026, 11, 20, 20, 5),
+      );
+      expect(pastTime, hasLength(1));
+      expect(pastTime.single.repeat, ReminderRepeat.daily);
+      expect(pastTime.single.at, DateTime(2026, 11, 21, 20));
+
+      // Checked in before tonight's slot: schedule the other 6 weekdays weekly
+      // so OS DateTimeComponents.time never misfires tonight.
+      final moodDone = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: _now,
+        checkedMoodToday: true,
+      );
+      expect(moodDone, hasLength(6));
+      expect(
+        moodDone.every(
+          (r) =>
+              r.kind == ReminderKind.evening &&
+              r.repeat == ReminderRepeat.weekly,
+        ),
+        isTrue,
+      );
+      expect(moodDone.map((r) => r.at), [
+        for (var d = 21; d <= 26; d++) DateTime(2026, 11, d, 20),
+      ]);
+      expect(moodDone.map((r) => r.id).toSet().length, 6);
+
+      // Checked in after tonight's slot already passed: single daily alarm.
+      final moodDoneLate = planReminders(
+        evening,
+        uid: 'kai',
+        challenge: null,
+        now: DateTime(2026, 11, 20, 20, 5),
+        checkedMoodToday: true,
+      );
+      expect(moodDoneLate, hasLength(1));
+      expect(moodDoneLate.single.repeat, ReminderRepeat.daily);
+      expect(moodDoneLate.single.at, DateTime(2026, 11, 21, 20));
+    });
   });
 
   group('ReminderRepository', () {
     late FakeNotificationService service;
     late ReminderRepository repo;
-    const texts = ReminderTexts(title: 'T', weeklyBody: 'W', dailyBody: 'D');
+    const texts = ReminderTexts(
+      title: 'T',
+      weeklyBody: 'W',
+      dailyBody: 'D',
+      eveningBody: 'E',
+    );
 
     setUp(() {
       SharedPreferences.setMockInitialValues({});
@@ -147,31 +214,58 @@ void main() {
       () async {
         expect((await repo.load('kai')).weeklyOn, isFalse);
         expect((await repo.load('kai')).dailyOn, isFalse);
+        expect((await repo.load('kai')).eveningOn, isFalse);
         await repo.save(
           'kai',
           const ReminderSettings(
             weeklyOn: true,
             weekday: 3,
             weeklyMinutes: 450,
+            eveningOn: true,
+            eveningMinutes: 21 * 60 + 15,
           ),
         );
         final kai = await repo.load('kai');
         expect((kai.weeklyOn, kai.weekday, kai.weeklyMinutes), (true, 3, 450));
+        expect((kai.eveningOn, kai.eveningMinutes), (true, 21 * 60 + 15));
         expect((await repo.load('mom')).weeklyOn, isFalse);
+        expect((await repo.load('mom')).eveningOn, isFalse);
         await repo.clear('kai');
         expect((await repo.load('kai')).weeklyOn, isFalse);
+        expect((await repo.load('kai')).eveningOn, isFalse);
       },
     );
 
     test('apply replaces what was scheduled', () async {
       await repo.save(
         'kai',
-        const ReminderSettings(weeklyOn: true, dailyOn: true),
+        const ReminderSettings(weeklyOn: true, dailyOn: true, eveningOn: true),
       );
       await repo.apply('kai', texts, challenge: _challenge(), now: _now);
-      expect(service.scheduled.where((s) => s.weekly), hasLength(1));
-      expect(service.scheduled.where((s) => !s.weekly), hasLength(6));
-      expect(service.scheduled.firstWhere((s) => s.weekly).body, 'W');
+      expect(
+        service.scheduled.where((s) => s.repeat == ReminderRepeat.weekly),
+        hasLength(1),
+      );
+      expect(
+        service.scheduled.where((s) => s.repeat == ReminderRepeat.daily),
+        hasLength(1),
+      );
+      expect(
+        service.scheduled.where((s) => s.repeat == ReminderRepeat.none),
+        hasLength(6),
+      );
+      expect(
+        service.scheduled
+            .firstWhere((s) => s.repeat == ReminderRepeat.weekly)
+            .body,
+        'W',
+      );
+      expect(
+        service.scheduled
+            .firstWhere((s) => s.repeat == ReminderRepeat.daily)
+            .body,
+        'E',
+      );
 
       await repo.save('kai', const ReminderSettings(dailyOn: true));
       await repo.apply('kai', texts, challenge: null, now: _now);
@@ -204,6 +298,7 @@ void main() {
       sync = ReminderSync(
         session: session,
         challenges: ChallengeRepository(db),
+        moods: MoodWeatherRepository(db),
         reminders: ReminderRepository(service),
         now: () => _now,
       );
@@ -215,11 +310,15 @@ void main() {
       session.dispose();
     });
 
-    int daily() => service.scheduled.where((s) => !s.weekly).length;
+    int daily() =>
+        service.scheduled.where((s) => s.repeat == ReminderRepeat.none).length;
 
     test('schedules the weekly and the daily Reminders', () async {
       await start();
-      expect(service.scheduled.where((s) => s.weekly), hasLength(1));
+      expect(
+        service.scheduled.where((s) => s.repeat == ReminderRepeat.weekly),
+        hasLength(1),
+      );
       expect(daily(), 6);
     });
 
@@ -241,7 +340,41 @@ void main() {
         await pumpEventQueue();
         // Finished: the daily Reminders go, the weekly one stays.
         expect(daily(), 0);
-        expect(service.scheduled.where((s) => s.weekly), hasLength(1));
+        expect(
+          service.scheduled.where((s) => s.repeat == ReminderRepeat.weekly),
+          hasLength(1),
+        );
+      },
+    );
+
+    test(
+      'evening reminder rolls to tomorrow once today mood is checked in',
+      () async {
+        await start(
+          prefs: {
+            'reminder:kai:dailyOn': false,
+            'reminder:kai:weeklyOn': false,
+            'reminder:kai:eveningOn': true,
+          },
+        );
+        expect(service.scheduled, hasLength(1));
+        expect(service.scheduled.single.repeat, ReminderRepeat.daily);
+        expect(service.scheduled.single.at, DateTime(2026, 11, 20, 20));
+
+        await MoodWeatherRepository(db).saveCheckIn(
+          fid: 'f1',
+          uid: 'kai',
+          date: '2026-11-20',
+          mood: MoodWeather.sunny,
+        );
+        await pumpEventQueue();
+        expect(service.scheduled, hasLength(6));
+        expect(
+          service.scheduled.every((s) => s.repeat == ReminderRepeat.weekly),
+          isTrue,
+        );
+        expect(service.scheduled.first.at, DateTime(2026, 11, 21, 20));
+        expect(service.scheduled.any((s) => s.at.day == 20), isFalse);
       },
     );
 
@@ -284,6 +417,7 @@ void main() {
         final app = await open(tester);
         expect(tile('Weekly check-in').value, isFalse);
         expect(tile('Daily Challenge check-in').value, isFalse);
+        expect(tile('Evening mood & talk').value, isFalse);
         expect(find.text('Day'), findsNothing);
 
         await tester.tap(
@@ -295,7 +429,9 @@ void main() {
         expect(tile('Weekly check-in').value, isTrue);
         expect(find.text('Day'), findsOneWidget);
         expect(
-          app.notifications.scheduled.where((s) => s.weekly),
+          app.notifications.scheduled.where(
+            (s) => s.repeat == ReminderRepeat.weekly,
+          ),
           hasLength(1),
         );
         expect(
@@ -310,6 +446,28 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(app.notifications.scheduled, isEmpty);
+
+        // Evening mood & talk switch schedules a daily repeating reminder.
+        await tester.scrollUntilVisible(find.text('Evening mood & talk'), 200);
+        await tester.ensureVisible(find.text('Evening mood & talk'));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.widgetWithText(SwitchListTile, 'Evening mood & talk'),
+        );
+        await tester.pumpAndSettle();
+        expect(tile('Evening mood & talk').value, isTrue);
+        expect(
+          app.notifications.scheduled.where(
+            (s) => s.repeat == ReminderRepeat.daily,
+          ),
+          hasLength(1),
+        );
+        expect(
+          (await SharedPreferences.getInstance()).getBool(
+            'reminder:u1:eveningOn',
+          ),
+          isTrue,
+        );
       },
     );
 
@@ -336,6 +494,7 @@ void main() {
       expect(find.text('提醒'), findsOneWidget);
       expect(find.text('每周回顾'), findsOneWidget);
       expect(find.text('每日挑战打卡'), findsOneWidget);
+      expect(find.text('晚间情绪与对话'), findsOneWidget);
     });
   });
 }
