@@ -2,6 +2,10 @@
 
 Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up by one with every release.
 
+## 1.3.0 — not released yet
+
+- Pulse Check: 30 days after an Assessment, Home invites you to repeat it. After any retake, the result shows what changed since last time.
+
 ## 1.2.0 — 2026-12-27
 
 - UI/UX redesign: warm botanical-teal and porcelain palette (light & dark modes), ambient backdrops, smooth motion respecting reduced-motion settings, and 200% text-scale accessibility polish across all screens.
