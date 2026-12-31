@@ -365,6 +365,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dimDemandingness => 'Demandingness';
 
   @override
+  String sinceLastTitle(String date) {
+    return 'Since last time ($date)';
+  }
+
+  @override
+  String sinceLastSame(String dimension) {
+    return '$dimension: about the same';
+  }
+
+  @override
+  String sinceLastDiff(String dimension, String direction, int from, int to) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'higher': 'higher',
+      'other': 'lower',
+    });
+    return '$dimension: $_temp0 than last time ($from → $to)';
+  }
+
+  @override
   String get styleAuthoritative => 'Authoritative';
 
   @override

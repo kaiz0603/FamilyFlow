@@ -728,6 +728,24 @@ abstract class AppLocalizations {
   /// **'Demandingness'**
   String get dimDemandingness;
 
+  /// No description provided for @sinceLastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Since last time ({date})'**
+  String sinceLastTitle(String date);
+
+  /// No description provided for @sinceLastSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{dimension}: about the same'**
+  String sinceLastSame(String dimension);
+
+  /// No description provided for @sinceLastDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'{dimension}: {direction, select, higher{higher} other{lower}} than last time ({from} → {to})'**
+  String sinceLastDiff(String dimension, String direction, int from, int to);
+
   /// No description provided for @styleAuthoritative.
   ///
   /// In en, this message translates to:

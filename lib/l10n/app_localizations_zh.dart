@@ -343,6 +343,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dimDemandingness => '规则要求';
 
   @override
+  String sinceLastTitle(String date) {
+    return '和上次相比（$date）';
+  }
+
+  @override
+  String sinceLastSame(String dimension) {
+    return '$dimension：和上次差不多';
+  }
+
+  @override
+  String sinceLastDiff(String dimension, String direction, int from, int to) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'higher': '高',
+      'other': '低',
+    });
+    return '$dimension：比上次$_temp0（$from → $to）';
+  }
+
+  @override
   String get styleAuthoritative => '民主权威型';
 
   @override

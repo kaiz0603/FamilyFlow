@@ -1,3 +1,4 @@
+import 'package:familyflow/data/repositories/assessment_repository.dart';
 import 'package:familyflow/domain/assessment/pulse.dart';
 import 'package:familyflow/domain/models/assessment.dart';
 import 'package:familyflow/l10n/app_localizations.dart';
@@ -24,6 +25,22 @@ Assessment a(
   contentVersion: version,
   createdAt: DateTime(2026),
 );
+
+/// Opens Home and scrolls to the Assessment card.
+Future<void> openHome(
+  WidgetTester tester,
+  TestApp app,
+  String uid, {
+  Locale locale = const Locale('en'),
+}) async {
+  await tester.pumpWidget(app.widget(locale: locale));
+  await tester.pumpAndSettle();
+  final l = lookupAppLocalizations(locale);
+  final title = find.text(uid == 'mom' ? l.selfCheckTitle : l.rateParentsTitle);
+  await tester.scrollUntilVisible(title, 200);
+  await tester.ensureVisible(title);
+  await tester.pumpAndSettle();
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -81,32 +98,13 @@ void main() {
       return DateTime(t.year, t.month, t.day - n, 12);
     }
 
-    /// Opens Home and scrolls to the Assessment card.
-    Future<void> openHome(
-      WidgetTester tester,
-      String uid, {
-      Locale locale = const Locale('en'),
-    }) async {
-      await tester.pumpWidget(
-        TestApp(signedInUid: uid, db: db).widget(locale: locale),
-      );
-      await tester.pumpAndSettle();
-      final l = lookupAppLocalizations(locale);
-      final title = find.text(
-        uid == 'mom' ? l.selfCheckTitle : l.rateParentsTitle,
-      );
-      await tester.scrollUntilVisible(title, 200);
-      await tester.ensureVisible(title);
-      await tester.pumpAndSettle();
-    }
-
     /// The theme's primary colour, not the tonal override.
     bool emphasised(WidgetTester t, Finder button) =>
         t.widget<FilledButton>(button).style?.backgroundColor == null;
 
     testWidgets('a parent who is due', (tester) async {
       await addAssessment(db, rater: 'mom', w: 60, d: 60, at: daysAgo(32));
-      await openHome(tester, 'mom');
+      await openHome(tester, TestApp(signedInUid: 'mom', db: db), 'mom');
       expect(
         find.text('Last time was 32 days ago. See what changed'),
         findsOneWidget,
@@ -120,7 +118,7 @@ void main() {
 
     testWidgets('a parent who is not due yet', (tester) async {
       await addAssessment(db, rater: 'mom', w: 60, d: 60, at: daysAgo(29));
-      await openHome(tester, 'mom');
+      await openHome(tester, TestApp(signedInUid: 'mom', db: db), 'mom');
       expect(find.textContaining('Last: '), findsOneWidget);
       expect(find.textContaining('See what changed'), findsNothing);
       expect(
@@ -130,7 +128,7 @@ void main() {
     });
 
     testWidgets('a parent who never did one', (tester) async {
-      await openHome(tester, 'mom');
+      await openHome(tester, TestApp(signedInUid: 'mom', db: db), 'mom');
       expect(find.text('Not done yet'), findsOneWidget);
       expect(find.textContaining('See what changed'), findsNothing);
     });
@@ -139,7 +137,7 @@ void main() {
       tester,
     ) async {
       await addAssessment(db, rater: 'kai', w: 60, d: 60, at: daysAgo(30));
-      await openHome(tester, 'kai');
+      await openHome(tester, TestApp(signedInUid: 'kai', db: db), 'kai');
       expect(
         find.text('Last time was 30 days ago. See what changed'),
         findsOneWidget,
@@ -168,7 +166,12 @@ void main() {
         d: 60,
         at: daysAgo(3),
       );
-      await openHome(tester, 'kai', locale: const Locale('zh'));
+      await openHome(
+        tester,
+        TestApp(signedInUid: 'kai', db: db),
+        'kai',
+        locale: const Locale('zh'),
+      );
       expect(find.text('上次测评是 32 天前，看看有没有变化'), findsOneWidget);
       expect(find.textContaining('上次：'), findsOneWidget);
       final buttons = find.widgetWithText(FilledButton, '重新测评');
@@ -176,6 +179,93 @@ void main() {
       expect([
         for (var i = 0; i < 2; i++) emphasised(tester, buttons.at(i)),
       ], unorderedEquals([true, false]));
+    });
+  });
+
+  group('Result card', () {
+    late FakeFirebaseFirestore db;
+
+    setUp(() async {
+      db = FakeFirebaseFirestore();
+      await seedFamily(db);
+    });
+
+    /// Submits a finished draft about Mom that scores 50 / 50.
+    Future<void> openResult(
+      WidgetTester tester,
+      String uid, {
+      Locale locale = const Locale('en'),
+    }) async {
+      final l = lookupAppLocalizations(locale);
+      final app = TestApp(signedInUid: uid, db: db); // resets the preferences
+      await AssessmentRepository(db).saveDraft(uid, 'mom', {
+        for (final d in ['w', 'd'])
+          for (var i = 1; i <= 12; i++) '$d${'$i'.padLeft(2, '0')}': 3,
+      });
+      await openHome(tester, app, uid, locale: locale);
+      final open = find.byWidgetPredicate(
+        (w) =>
+            w is Text &&
+            [l.retake, uid == 'mom' ? l.takeIt : l.rateAction].contains(w.data),
+      );
+      for (final f in [
+        open,
+        find.text(l.resumeAssessment),
+        find.text(l.seeResult),
+      ]) {
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pumpAndSettle();
+      }
+    }
+
+    testWidgets('a parent: higher, and 9 points is about the same', (
+      tester,
+    ) async {
+      final last = DateTime(2026, 11, 30);
+      await addAssessment(db, rater: 'mom', w: 35, d: 41, at: last);
+      await openResult(tester, 'mom');
+      expect(find.text('Since last time (Nov 30, 2026)'), findsOneWidget);
+      expect(
+        find.text('Warmth: higher than last time (35 → 50)'),
+        findsOneWidget,
+      );
+      expect(find.text('Demandingness: about the same'), findsOneWidget);
+    });
+
+    testWidgets('zh, 200%: a child: lower, and 10 points is higher', (
+      tester,
+    ) async {
+      phoneAt200(tester);
+      final last = DateTime(2026, 11, 30);
+      await addAssessment(db, rater: 'kai', w: 80, d: 40, at: last);
+      await openResult(tester, 'kai', locale: const Locale('zh'));
+      final title = find.text('和上次相比（2026年11月30日）');
+      await tester.scrollUntilVisible(title, 200);
+      expect(title, findsOneWidget);
+      expect(find.text('温暖回应：比上次低（80 → 50）'), findsOneWidget);
+      expect(find.text('规则要求：比上次高（40 → 50）'), findsOneWidget);
+    });
+
+    testWidgets('a first Assessment has no card', (tester) async {
+      await openResult(tester, 'mom');
+      expect(find.text('Warmth'), findsOneWidget);
+      expect(find.textContaining('Since last time'), findsNothing);
+    });
+
+    testWidgets('another major version has no card', (tester) async {
+      await addAssessment(
+        db,
+        rater: 'mom',
+        w: 35,
+        d: 41,
+        version: '2.0',
+        at: DateTime(2026, 11, 30),
+      );
+      await openResult(tester, 'mom');
+      expect(find.text('Warmth'), findsOneWidget);
+      expect(find.textContaining('Since last time'), findsNothing);
     });
   });
 }
