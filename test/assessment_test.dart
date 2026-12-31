@@ -6,9 +6,11 @@ import 'package:familyflow/data/repositories/auth_repository.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
 import 'package:familyflow/data/repositories/family_repository.dart';
 import 'package:familyflow/data/repositories/profile_repository.dart';
+import 'package:familyflow/domain/assessment/scoring.dart';
 import 'package:familyflow/domain/models/assessment.dart';
 import 'package:familyflow/domain/models/user_profile.dart';
 import 'package:familyflow/ui/features/assessment/view_models/assessment_view_model.dart';
+import 'package:familyflow/utils/result.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +27,35 @@ class _SilentRepository extends AssessmentRepository {
 
   @override
   Stream<List<Assessment>> watchFamily(String fid) => list.stream;
+}
+
+/// The list already holds the new Assessment when `save` returns, as with the
+/// real SDK's local cache.
+class _InstantListRepository extends AssessmentRepository {
+  _InstantListRepository(super.db);
+
+  @override
+  Future<Result<String>> save({
+    required String fid,
+    required String uid,
+    required Perspective perspective,
+    required String subjectParentId,
+    required Map<String, int> answers,
+    required Scores scores,
+    required String contentVersion,
+  }) async {
+    final result = await super.save(
+      fid: fid,
+      uid: uid,
+      perspective: perspective,
+      subjectParentId: subjectParentId,
+      answers: answers,
+      scores: scores,
+      contentVersion: contentVersion,
+    );
+    await pumpEventQueue();
+    return result;
+  }
 }
 
 void answerAll(AssessmentViewModel vm, int value) {
@@ -134,16 +165,15 @@ void main() {
     'previous is the Assessment before this one, also on a second retake',
     () async {
       await addAssessment(db, rater: 'kid', w: 35, d: 45, at: DateTime(2026));
-      final first = await runFor('kid', 'mom', 'Mom');
+      final instant = _InstantListRepository(db);
+      final first = await runFor('kid', 'mom', 'Mom', assessments: instant);
       answerAll(first, 3);
       await first.submit();
-      await pumpEventQueue(); // the list now holds the new one too
       expect(first.previous!.warmth, 35);
 
-      final second = await runFor('kid', 'mom', 'Mom');
+      final second = await runFor('kid', 'mom', 'Mom', assessments: instant);
       answerAll(second, 5);
       await second.submit();
-      await pumpEventQueue();
       expect(second.previous!.warmth, 50);
     },
   );

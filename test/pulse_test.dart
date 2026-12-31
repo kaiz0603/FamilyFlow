@@ -98,9 +98,15 @@ void main() {
       return DateTime(t.year, t.month, t.day - n, 12);
     }
 
-    /// The theme's primary colour, not the tonal override.
-    bool emphasised(WidgetTester t, Finder button) =>
-        t.widget<FilledButton>(button).style?.backgroundColor == null;
+    /// Painted in the theme's primary colour, not the tonal one.
+    bool emphasised(WidgetTester t, Finder button) {
+      final material = find.descendant(
+        of: button,
+        matching: find.byType(Material),
+      );
+      return t.widget<Material>(material.first).color ==
+          Theme.of(t.element(button)).colorScheme.primary;
+    }
 
     testWidgets('a parent who is due', (tester) async {
       await addAssessment(db, rater: 'mom', w: 60, d: 60, at: daysAgo(32));
