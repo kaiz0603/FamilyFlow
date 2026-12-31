@@ -29,6 +29,8 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
+      # The runner is on UTC; New York has a clock change in March.
+      - run: TZ=America/New_York flutter test test/pulse_test.dart
       - run: flutter build apk --flavor prod --debug --dart-define=ENV=prod
 
   rules:
