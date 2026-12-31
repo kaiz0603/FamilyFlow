@@ -119,6 +119,7 @@
   "selfCheckTitle": "家长自评",
   "notDoneYet": "还没有做",
   "lastResult": "上次：{style} · {date}",
+  "pulseDue": "上次测评是 {days} 天前，看看有没有变化",
   "takeIt": "开始",
   "retake": "重新测评",
   "rateParentsTitle": "评一评家长",

@@ -413,6 +413,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pulseDue(int days) {
+    return 'Last time was $days days ago. See what changed';
+  }
+
+  @override
   String get takeIt => 'Start';
 
   @override

@@ -387,6 +387,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String pulseDue(int days) {
+    return '上次测评是 $days 天前，看看有没有变化';
+  }
+
+  @override
   String get takeIt => '开始';
 
   @override

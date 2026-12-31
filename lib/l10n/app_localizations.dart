@@ -812,6 +812,12 @@ abstract class AppLocalizations {
   /// **'Last: {style} · {date}'**
   String lastResult(String style, String date);
 
+  /// No description provided for @pulseDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time was {days} days ago. See what changed'**
+  String pulseDue(int days);
+
   /// No description provided for @takeIt.
   ///
   /// In en, this message translates to:

@@ -203,6 +203,14 @@
       }
     }
   },
+  "pulseDue": "Last time was {days} days ago. See what changed",
+  "@pulseDue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "takeIt": "Start",
   "retake": "Retake",
   "rateParentsTitle": "Rate your parents",

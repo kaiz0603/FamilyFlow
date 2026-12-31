@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../app/session.dart';
 import '../../../../data/repositories/assessment_repository.dart';
 import '../../../../data/repositories/family_repository.dart';
+import '../../../../domain/assessment/pulse.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../domain/models/family.dart';
 import '../../../../domain/models/user_profile.dart';
@@ -19,7 +20,8 @@ class HomeViewModel extends ChangeNotifier {
     required this._session,
     required this._families,
     required this._assessmentRepo,
-  }) {
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now {
     _session.addListener(_follow);
     _follow();
   }
@@ -27,6 +29,7 @@ class HomeViewModel extends ChangeNotifier {
   final Session _session;
   final FamilyRepository _families;
   final AssessmentRepository _assessmentRepo;
+  final DateTime Function() _now;
   final List<StreamSubscription<Object?>> _subs = [];
   String? _followedKey;
 
@@ -65,6 +68,15 @@ class HomeViewModel extends ChangeNotifier {
             a.subjectParentId == parentUid,
       )
       .firstOrNull;
+
+  /// Days since [latest] when a Pulse Check is due, otherwise null.
+  int? pulseDaysFor(Assessment? latest) {
+    if (latest == null) return null;
+    final now = _now();
+    return isPulseDue(latest.createdAt, now)
+        ? calendarDaysBetween(latest.createdAt, now)
+        : null;
+  }
 
   bool _busy = false;
   bool get busy => _busy;
