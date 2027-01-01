@@ -77,86 +77,94 @@ class _GiveKudosSheetState extends State<_GiveKudosSheet> {
     ];
     String opening(String starter) => starter.replaceFirst(RegExp(r'…+$'), '');
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        0,
-        20,
-        20 +
-            MediaQuery.viewInsetsOf(context).bottom +
-            MediaQuery.paddingOf(context).bottom,
-      ),
-      child: ValueListenableBuilder(
-        valueListenable: _text,
-        builder: (context, value, _) {
-          final written = value.text.trim();
-          final onlyStarter = starters.any((s) => opening(s).trim() == written);
-          final tooLong = written.length > Kudos.maxTextLength;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ErrorLine(vm.error),
-              Text(l.kudosRecipient, style: text.titleMedium),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final m in others)
-                    ChoiceChip(
-                      label: Text(m.displayName, softWrap: true, maxLines: 3),
-                      selected: m.uid == toUid,
-                      onSelected: (_) => setState(() => _toUid = m.uid),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final s in starters)
-                    ActionChip(
-                      label: Text(s, softWrap: true, maxLines: 3),
-                      // Never replaces the user's own words.
-                      onPressed: written.isEmpty || onlyStarter
-                          ? () => _text.value = TextEditingValue(
-                              text: opening(s),
-                              selection: TextSelection.collapsed(
-                                offset: opening(s).length,
-                              ),
-                            )
-                          : null,
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _text,
-                minLines: 2,
-                maxLines: 4,
-                decoration: InputDecoration(
-                  labelText: l.kudosHint,
-                  // Not maxLength: that counts an emoji as 1, the rules as 2+.
-                  counterText: '${written.length}/${Kudos.maxTextLength}',
-                  helperText: onlyStarter ? l.kudosFinish : null,
-                  errorText: tooLong ? l.kudosTooLong : null,
+    // The keyboard inset stays outside the scroll view: otherwise the field
+    // counts as visible behind the keyboard and is never scrolled up.
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          20 + MediaQuery.paddingOf(context).bottom,
+        ),
+        child: ValueListenableBuilder(
+          valueListenable: _text,
+          builder: (context, value, _) {
+            final written = value.text.trim();
+            final onlyStarter = starters.any(
+              (s) => opening(s).trim() == written,
+            );
+            final tooLong = written.length > Kudos.maxTextLength;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ErrorLine(vm.error),
+                Text(l.kudosRecipient, style: text.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final m in others)
+                      ChoiceChip(
+                        label: Text(m.displayName, softWrap: true, maxLines: 3),
+                        selected: m.uid == toUid,
+                        onSelected: (_) => setState(() => _toUid = m.uid),
+                      ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 12),
-              SoftCallout(icon: Icons.visibility_outlined, text: l.kudosNotice),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed:
-                    toUid == null ||
-                        onlyStarter ||
-                        _sending ||
-                        !Kudos.isValidText(written)
-                    ? null
-                    : () => _send(vm, toUid),
-                child: Text(l.assistantSend),
-              ),
-            ],
-          );
-        },
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final s in starters)
+                      ActionChip(
+                        label: Text(s, softWrap: true, maxLines: 3),
+                        // Never replaces the user's own words.
+                        onPressed: written.isEmpty || onlyStarter
+                            ? () => _text.value = TextEditingValue(
+                                text: opening(s),
+                                selection: TextSelection.collapsed(
+                                  offset: opening(s).length,
+                                ),
+                              )
+                            : null,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _text,
+                  minLines: 2,
+                  maxLines: 4,
+                  decoration: InputDecoration(
+                    labelText: l.kudosHint,
+                    // Not maxLength: that counts an emoji as 1, the rules as 2+.
+                    counterText: '${written.length}/${Kudos.maxTextLength}',
+                    helperText: onlyStarter ? l.kudosFinish : null,
+                    errorText: tooLong ? l.kudosTooLong : null,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SoftCallout(
+                  icon: Icons.visibility_outlined,
+                  text: l.kudosNotice,
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed:
+                      toUid == null ||
+                          onlyStarter ||
+                          _sending ||
+                          !Kudos.isValidText(written)
+                      ? null
+                      : () => _send(vm, toUid),
+                  child: Text(l.assistantSend),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

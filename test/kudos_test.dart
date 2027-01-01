@@ -487,6 +487,30 @@ void main() {
       expect(t.getBottomLeft(send).dy, lessThanOrEqualTo(screen - 48));
     });
 
+    testWidgets('the typed text stays above the keyboard at 200% text', (
+      t,
+    ) async {
+      phoneAt200(t);
+      final l = await openJar(t);
+      await openSheet(t, l);
+      final field = find.byType(EditableText);
+      await t.ensureVisible(field);
+      await t.tap(field);
+      const keyboard = 380.0;
+      t.view.viewInsets = FakeViewPadding(
+        bottom: keyboard * t.view.devicePixelRatio,
+      );
+      await t.pumpAndSettle();
+      await t.enterText(field, 'Thanks');
+      await t.pumpAndSettle();
+      final editable = t.state<EditableTextState>(field).renderEditable;
+      final caret = editable.localToGlobal(
+        editable.getLocalRectForCaret(const TextPosition(offset: 6)).bottomLeft,
+      );
+      final screen = t.view.physicalSize.height / t.view.devicePixelRatio;
+      expect(caret.dy, lessThanOrEqualTo(screen - keyboard));
+    });
+
     testWidgets('a Parent deletes any Kudos after confirming', (t) async {
       await addKudos(db, 'k1', from: 'kai', to: 'mia', text: 'Hi Mia');
       final l = await openJar(t, uid: 'mom');
