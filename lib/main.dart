@@ -14,6 +14,7 @@ import 'data/repositories/auth_repository.dart';
 import 'data/repositories/challenge_repository.dart';
 import 'data/repositories/content_repository.dart';
 import 'data/repositories/family_repository.dart';
+import 'data/repositories/kudos_repository.dart';
 import 'data/repositories/mood_weather_repository.dart';
 import 'data/repositories/profile_repository.dart';
 import 'data/repositories/reminder_repository.dart';
@@ -58,6 +59,7 @@ Future<void> main() async {
       content: ContentRepository(),
       reminders: ReminderRepository(LocalNotificationService()),
       talks: TalkRepository(FirebaseFirestore.instance),
+      kudos: KudosRepository(FirebaseFirestore.instance),
       assistant: AssistantRepository(
         WorkerAssistantService(
           // The emulators' demo project has no Worker.

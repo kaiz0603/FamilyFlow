@@ -9,6 +9,7 @@ import 'package:familyflow/data/repositories/auth_repository.dart';
 import 'package:familyflow/data/repositories/challenge_repository.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
 import 'package:familyflow/data/repositories/family_repository.dart';
+import 'package:familyflow/data/repositories/kudos_repository.dart';
 import 'package:familyflow/data/repositories/mood_weather_repository.dart';
 import 'package:familyflow/data/repositories/profile_repository.dart';
 import 'package:familyflow/data/repositories/reminder_repository.dart';
@@ -145,6 +146,9 @@ class TestApp {
   final google = FakeGoogleAuthService();
   final assistant = FakeAssistantService();
 
+  /// Replaces the repository on [db], e.g. with one that fails.
+  KudosRepository? kudos;
+
   Widget widget({Locale? locale}) => FamilyFlowApp(
     auth: AuthRepository(auth, google),
     profiles: ProfileRepository(db),
@@ -156,6 +160,7 @@ class TestApp {
     reminders: ReminderRepository(notifications),
     assistant: AssistantRepository(assistant),
     talks: TalkRepository(db),
+    kudos: kudos ?? KudosRepository(db),
     locale: locale,
   );
 }
