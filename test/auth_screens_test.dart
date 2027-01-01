@@ -349,5 +349,33 @@ void main() {
       await tester.pumpAndSettle();
       expect((await app.db.doc('users/u1').get()).exists, isFalse);
     });
+
+    testWidgets('takes their Talk Deck answers out of the Family', (
+      tester,
+    ) async {
+      await openDialog(tester);
+      await app.db.doc('families/f1').set({'name': 'Lins', 'createdBy': 'mom'});
+      for (final uid in ['mom', 'u1']) {
+        await app.db.doc('families/f1/members/$uid').set({
+          'role': 'parent',
+          'displayName': uid,
+        });
+      }
+      final round = app.db.doc('families/f1/talkRounds/r1');
+      await round.set({
+        'cardId': 'w1',
+        'startedBy': 'u1',
+        'responses': {'mom': 'From mom', 'u1': 'From u1'},
+        'createdAt': DateTime(2026),
+      });
+      await app.db.doc('users/u1').update({'familyId': 'f1'});
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).last, 'secret-pass');
+      await tester.tap(confirm());
+      await tester.pumpAndSettle();
+      expect((await app.db.doc('users/u1').get()).exists, isFalse);
+      expect((await round.get())['responses'], {'mom': 'From mom'});
+    });
   });
 }

@@ -1,7 +1,7 @@
 import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
-  deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc,
+  arrayRemove, deleteDoc, deleteField, doc, getDoc, serverTimestamp, setDoc, updateDoc, writeBatch,
 } from 'firebase/firestore';
 import { testEnv } from './helpers.js';
 
@@ -61,4 +61,73 @@ test('parent or starter can delete a talk round', async () => {
   await seedFamily();
   await seedRound({ startedBy: 'kid' });
   await assertSucceeds(deleteDoc(ref('mom')));
+});
+
+// ---- removing an answer (leaving, removal, account deletion) ----
+const answers = { mom: 'Mom text', kid: 'Kid text', teen: 'Teen text' };
+const clear = (by, uid, id = 'r1') => updateDoc(ref(by, id), { [`responses.${uid}`]: deleteField() });
+
+test('a member removes their own answer, and the re-sent write still passes', async () => {
+  await seedFamily();
+  await seedRound({ responses: answers });
+  await assertSucceeds(clear('kid', 'kid'));
+  await assertSucceeds(clear('kid', 'kid')); // lost acknowledgement
+});
+
+test('a child cannot remove another answer; an outsider cannot remove any', async () => {
+  await seedFamily();
+  await seedRound({ startedBy: 'kid', responses: { ...answers, stranger: 'Left behind' } });
+  await assertFails(clear('kid', 'mom'));
+  await assertFails(clear('kid', 'teen'));
+  await assertFails(clear('stranger', 'kid'));
+  await assertFails(clear('stranger', 'stranger'));
+});
+
+test('a parent removes another answer, and the re-sent write still passes', async () => {
+  await seedFamily();
+  await seedRound({ responses: answers });
+  await assertSucceeds(clear('mom', 'kid'));
+  await assertSucceeds(clear('mom', 'kid')); // lost acknowledgement
+});
+
+test('removing an answer can change nothing else', async () => {
+  await seedFamily();
+  await seedRound({ responses: answers });
+  const mom = ref('mom');
+  await assertFails(updateDoc(mom, { 'responses.kid': '' }));
+  await assertFails(updateDoc(mom, { 'responses.kid': null }));
+  await assertFails(updateDoc(mom, { 'responses.kid': deleteField(), 'responses.teen': 'Edited' }));
+  await assertFails(updateDoc(mom, { 'responses.kid': deleteField(), 'responses.dad': 'Made up' }));
+  await assertFails(updateDoc(mom, { 'responses.kid': deleteField(), cardId: 'w2' }));
+  await assertFails(updateDoc(mom, { responses: {} })); // one answer per write
+  await assertFails(updateDoc(mom, { responses: deleteField() }));
+  await assertFails(updateDoc(mom, { responses: 'gone' }));
+});
+
+// What the app sends: many rounds, then the member doc and memberIds, in one batch.
+const leaveBatch = (by, uid, rounds) => {
+  const b = writeBatch(db(by));
+  for (let i = 0; i < rounds; i++) b.update(ref(by, `m${i}`), { [`responses.${uid}`]: deleteField() });
+  b.delete(doc(db(by), `families/f1/members/${uid}`));
+  b.update(doc(db(by), 'families/f1'), { memberIds: arrayRemove(uid) });
+  return b.commit();
+};
+const seedRounds = async (n) => {
+  await seedFamily();
+  await seed({
+    'families/f1': { name: 'F', createdBy: 'mom', createdAt: new Date(), memberIds: ['mom', 'kid'] },
+    ...Object.fromEntries(Array.from({ length: n }, (_, i) =>
+      [`families/f1/talkRounds/m${i}`, { ...round({ responses: answers }), createdAt: new Date() }])),
+  });
+};
+
+test('a member clears a full batch of rounds while leaving', async () => {
+  await seedRounds(450);
+  await assertSucceeds(leaveBatch('kid', 'kid', 450));
+});
+
+test('a parent clears a full batch of rounds while removing, and can re-send it', async () => {
+  await seedRounds(450);
+  await assertSucceeds(leaveBatch('mom', 'kid', 450));
+  await assertSucceeds(leaveBatch('mom', 'kid', 450)); // lost acknowledgement
 });
