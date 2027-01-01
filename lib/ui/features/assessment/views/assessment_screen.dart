@@ -1,9 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router.dart';
+import '../../../../domain/assessment/scoring.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../core/advice_card.dart';
@@ -372,6 +374,10 @@ class _Result extends StatelessWidget {
             ],
           ),
         ),
+        if (vm.previous case final previous?) ...[
+          const SizedBox(height: 16),
+          _SinceLastTime(previous: previous, latest: s),
+        ],
         const SizedBox(height: 22),
         SectionHeader(title: l.tryThis),
         for (final (i, a) in vm.advice.indexed)
@@ -394,6 +400,55 @@ class _Result extends StatelessWidget {
           child: Text(l.done),
         ),
       ],
+    );
+  }
+}
+
+/// What changed since [previous], without calling it better or worse.
+class _SinceLastTime extends StatelessWidget {
+  const _SinceLastTime({required this.previous, required this.latest});
+
+  final Assessment previous;
+  final Scores latest;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+
+    String change(String dimension, int from, int to) =>
+        gapBand(to - from) == GapBand.same
+        ? l.sinceLastSame(dimension)
+        : l.sinceLastDiff(dimension, to > from ? 'higher' : 'lower', from, to);
+
+    return SoftCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.sinceLastTitle(
+              DateFormat.yMMMd(locale).format(previous.createdAt),
+            ),
+            style: text.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            change(l.dimWarmth, previous.warmth, latest.warmth),
+            style: text.bodyMedium,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            change(
+              l.dimDemandingness,
+              previous.demandingness,
+              latest.demandingness,
+            ),
+            style: text.bodyMedium,
+          ),
+        ],
+      ),
     );
   }
 }

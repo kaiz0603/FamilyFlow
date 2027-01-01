@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../../../app/session.dart';
 import '../../../../data/repositories/assessment_repository.dart';
 import '../../../../data/repositories/content_repository.dart';
+import '../../../../domain/assessment/pulse.dart';
 import '../../../../domain/assessment/scoring.dart';
 import '../../../../domain/models/assessment.dart';
 import '../../../../utils/result.dart';
@@ -20,6 +23,9 @@ class AssessmentViewModel extends ChangeNotifier {
     required this.subjectParentId,
     required this.subjectName,
   }) {
+    if (_session.profile?.familyId case final fid?) {
+      _sub = _assessments.watchFamily(fid).listen((a) => _family = a);
+    }
     _load();
   }
 
@@ -28,6 +34,11 @@ class AssessmentViewModel extends ChangeNotifier {
   final AssessmentRepository _assessments;
   final String subjectParentId;
   final String subjectName;
+
+  StreamSubscription<List<Assessment>>? _sub;
+
+  /// The Family's Assessments, newest first. Empty until the list arrives.
+  List<Assessment> _family = const [];
 
   AssessmentStep _step = AssessmentStep.loading;
   AssessmentStep get step => _step;
@@ -49,6 +60,11 @@ class AssessmentViewModel extends ChangeNotifier {
 
   Scores? _scores;
   Scores? get scores => _scores;
+
+  /// The Assessment this one can be compared with. Null for a first one, or
+  /// when the list had not arrived yet: submitting never waits for it.
+  Assessment? _previous;
+  Assessment? get previous => _previous;
 
   List<Advice> _advice = const [];
   List<Advice> get advice => _advice;
@@ -107,6 +123,13 @@ class AssessmentViewModel extends ChangeNotifier {
       return;
     }
     final scores = score(_items, _answers);
+    // Before saving: afterwards the list holds the new Assessment itself.
+    _previous = previousComparable(
+      _family,
+      raterId: profile.uid,
+      subjectParentId: subjectParentId,
+      contentVersion: _form.version,
+    );
     _step = AssessmentStep.saving;
     _error = null;
     notifyListeners();
@@ -134,5 +157,11 @@ class AssessmentViewModel extends ChangeNotifier {
     _scores = scores;
     _step = AssessmentStep.result;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
   }
 }

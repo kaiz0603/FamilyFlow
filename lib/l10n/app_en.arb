@@ -179,6 +179,39 @@
   },
   "dimWarmth": "Warmth",
   "dimDemandingness": "Demandingness",
+  "sinceLastTitle": "Since last time ({date})",
+  "@sinceLastTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sinceLastSame": "{dimension}: about the same",
+  "@sinceLastSame": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "sinceLastDiff": "{dimension}: {direction, select, higher{higher} other{lower}} than last time ({from} → {to})",
+  "@sinceLastDiff": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
   "styleAuthoritative": "Authoritative",
   "styleAuthoritarian": "Authoritarian",
   "stylePermissive": "Permissive",
@@ -200,6 +233,14 @@
       },
       "date": {
         "type": "String"
+      }
+    }
+  },
+  "pulseDue": "Last time was {days} days ago. See what changed",
+  "@pulseDue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
       }
     }
   },

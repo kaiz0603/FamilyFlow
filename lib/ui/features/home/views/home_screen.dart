@@ -835,6 +835,7 @@ class _AssessmentCard extends StatelessWidget {
               name: me.displayName,
               title: l.selfCheckTitle,
               latest: vm.latestSelf,
+              pulseDays: vm.pulseDaysFor(vm.latestSelf),
             ),
           ]
         : [
@@ -844,6 +845,7 @@ class _AssessmentCard extends StatelessWidget {
                 name: p.displayName,
                 title: p.displayName,
                 latest: vm.latestByMeFor(p.uid),
+                pulseDays: vm.pulseDaysFor(vm.latestByMeFor(p.uid)),
               ),
           ];
 
@@ -878,7 +880,9 @@ class _AssessmentCard extends StatelessWidget {
                       Text(r.title, style: text.titleMedium),
                       const SizedBox(height: 2),
                       Text(
-                        r.latest == null && !vm.isParent
+                        r.pulseDays != null
+                            ? l.pulseDue(r.pulseDays!)
+                            : r.latest == null && !vm.isParent
                             ? l.notRatedYet
                             : status(r.latest),
                         style: text.bodySmall,
@@ -887,10 +891,15 @@ class _AssessmentCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                FilledButton.tonal(
+                FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: scheme.primaryContainer,
-                    foregroundColor: scheme.onPrimaryContainer,
+                    // Filled in the primary colour when a Pulse Check is due.
+                    backgroundColor: r.pulseDays == null
+                        ? scheme.primaryContainer
+                        : null,
+                    foregroundColor: r.pulseDays == null
+                        ? scheme.onPrimaryContainer
+                        : null,
                     minimumSize: const Size(48, 48),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,
