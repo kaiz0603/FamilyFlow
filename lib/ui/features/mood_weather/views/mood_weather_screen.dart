@@ -172,16 +172,25 @@ class _MoodWeatherScreenState extends State<MoodWeatherScreen> {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    TextField(
-                      controller: _noteController,
-                      enabled: !vm.busy,
-                      maxLength: MoodCheckIn.maxNoteLength,
-                      maxLines: 2,
-                      minLines: 1,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        labelText: l.moodNoteLabel,
-                        hintText: l.moodNoteHint,
+                    // No maxLength: it counts an emoji as 1, the rules as 2 or more.
+                    ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: _noteController,
+                      builder: (context, value, _) => TextField(
+                        controller: _noteController,
+                        enabled: !vm.busy,
+                        maxLines: 2,
+                        minLines: 1,
+                        textCapitalization: TextCapitalization.sentences,
+                        decoration: InputDecoration(
+                          labelText: l.moodNoteLabel,
+                          hintText: l.moodNoteHint,
+                          counterText:
+                              '${value.text.trim().length}/${MoodCheckIn.maxNoteLength}',
+                          errorText: MoodCheckIn.isValidNote(value.text)
+                              ? null
+                              : l.textTooLong,
+                          errorMaxLines: 10,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -198,15 +207,21 @@ class _MoodWeatherScreenState extends State<MoodWeatherScreen> {
                                 : () => _clear(context, vm),
                             child: Text(l.moodClearToday),
                           ),
-                        FilledButton.icon(
-                          onPressed: vm.busy || _selectedMood == null
-                              ? null
-                              : () => _save(context, vm),
-                          icon: const Icon(Icons.check_rounded, size: 19),
-                          label: Text(
-                            vm.hasCheckedInToday
-                                ? l.moodUpdateAction
-                                : l.moodSaveAction,
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _noteController,
+                          builder: (context, value, _) => FilledButton.icon(
+                            onPressed:
+                                vm.busy ||
+                                    _selectedMood == null ||
+                                    !MoodCheckIn.isValidNote(value.text)
+                                ? null
+                                : () => _save(context, vm),
+                            icon: const Icon(Icons.check_rounded, size: 19),
+                            label: Text(
+                              vm.hasCheckedInToday
+                                  ? l.moodUpdateAction
+                                  : l.moodSaveAction,
+                            ),
                           ),
                         ),
                       ],

@@ -130,6 +130,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordTooShort => 'Use at least 8 characters';
 
   @override
+  String get textTooLong => 'Too long. Please shorten it';
+
+  @override
   String nameTooLong(int max) {
     return '$max characters at most';
   }

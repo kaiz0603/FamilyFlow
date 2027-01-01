@@ -39,7 +39,7 @@ class _TalkDeckScreenState extends State<TalkDeckScreen> {
   }
 
   Future<void> _seal(TalkDeckViewModel vm) async {
-    if (_answer.text.trim().isEmpty) return;
+    if (!TalkRound.isValidAnswer(_answer.text)) return;
     HapticFeedback.mediumImpact();
     final ok = await vm.seal(_answer.text);
     if (ok && mounted) {
@@ -546,17 +546,28 @@ class _AnswerComposer extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextField(
-                controller: controller,
-                minLines: 2,
-                maxLines: 4,
-                maxLength: TalkRound.maxAnswerLength,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => onSubmit(),
-                decoration: InputDecoration(
-                  hintText: l.talkAnswerHint,
-                  fillColor: p.canvas,
-                ),
+              // No maxLength: it counts an emoji as 1, the rules as 2 or more.
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: controller,
+                builder: (context, value, _) {
+                  final length = value.text.trim().length;
+                  return TextField(
+                    controller: controller,
+                    minLines: 2,
+                    maxLines: 4,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => onSubmit(),
+                    decoration: InputDecoration(
+                      hintText: l.talkAnswerHint,
+                      fillColor: p.canvas,
+                      counterText: '$length/${TalkRound.maxAnswerLength}',
+                      errorText: length > TalkRound.maxAnswerLength
+                          ? l.textTooLong
+                          : null,
+                      errorMaxLines: 10,
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 10),
               ValueListenableBuilder<TextEditingValue>(
@@ -565,7 +576,9 @@ class _AnswerComposer extends StatelessWidget {
                   label: l.talkSealAnswer,
                   icon: Icons.lock_outline_rounded,
                   busy: busy,
-                  onPressed: value.text.trim().isEmpty ? null : onSubmit,
+                  onPressed: TalkRound.isValidAnswer(value.text)
+                      ? onSubmit
+                      : null,
                 ),
               ),
             ],

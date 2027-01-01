@@ -53,6 +53,7 @@
   "fieldRequired": "Required",
   "invalidEmailField": "Enter a valid email",
   "passwordTooShort": "Use at least 8 characters",
+  "textTooLong": "Too long. Please shorten it",
   "nameTooLong": "{max} characters at most",
   "@nameTooLong": {
     "placeholders": {

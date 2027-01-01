@@ -151,16 +151,19 @@ class MoodWeatherViewModel extends ChangeNotifier {
     required MoodWeather mood,
     MoodNeed? need,
     String note = '',
-  }) => _run(
-    () => _moods.saveCheckIn(
-      fid: me!.familyId!,
-      uid: me!.uid,
-      date: today,
-      mood: mood,
-      need: need,
-      note: note,
-    ),
-  );
+  }) async {
+    if (!MoodCheckIn.isValidNote(note)) return false;
+    return _run(
+      () => _moods.saveCheckIn(
+        fid: me!.familyId!,
+        uid: me!.uid,
+        date: today,
+        mood: mood,
+        need: need,
+        note: note,
+      ),
+    );
+  }
 
   Future<bool> clearToday() => _run(
     () => _moods.deleteCheckIn(fid: me!.familyId!, uid: me!.uid, date: today),

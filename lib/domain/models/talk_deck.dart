@@ -77,7 +77,14 @@ class TalkRound {
     required this.createdAt,
   });
 
+  /// In UTF-16 units, as the Firestore rules count (an emoji is 2 or more).
   static const int maxAnswerLength = 160;
+
+  /// False for an answer the rules would reject.
+  static bool isValidAnswer(String text) {
+    final length = text.trim().length;
+    return length > 0 && length <= maxAnswerLength;
+  }
 
   final String id;
   final String cardId;

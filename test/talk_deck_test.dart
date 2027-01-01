@@ -2,8 +2,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:familyflow/data/repositories/content_repository.dart';
 import 'package:familyflow/data/repositories/family_repository.dart';
 import 'package:familyflow/domain/models/talk_deck.dart';
+import 'package:familyflow/ui/features/talk_deck/view_models/talk_deck_view_model.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'compare_test.dart' show addAssessment, seedFamily;
 import 'helpers.dart';
@@ -29,6 +32,15 @@ void main() {
       }
     });
 
+    test('an answer holds 1 to 160 UTF-16 units after trimming', () {
+      expect(TalkRound.isValidAnswer('a' * 160), isTrue);
+      expect(TalkRound.isValidAnswer('a' * 161), isFalse);
+      expect(TalkRound.isValidAnswer('🎉' * 80), isTrue);
+      expect(TalkRound.isValidAnswer('🎉' * 81), isFalse);
+      expect(TalkRound.isValidAnswer(' ${'a' * 160} '), isTrue);
+      expect(TalkRound.isValidAnswer('   '), isFalse);
+    });
+
     test('recommendedThemeForGap picks the larger gap or appreciation', () {
       expect(
         recommendedThemeForGap((warmth: -25, demandingness: 5)),
@@ -46,6 +58,76 @@ void main() {
   });
 
   group('TalkDeckScreen mutual-reveal flow', () {
+    Future<TestApp> openTalkDeck(WidgetTester tester) async {
+      final app = TestApp(signedInUid: 'mom');
+      await seedFamily(app.db);
+      await tester.pumpWidget(app.widget(locale: const Locale('en')));
+      await tester.pumpAndSettle();
+      final entry = find.text("Tonight's Talk Card");
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      return app;
+    }
+
+    Future<void> tapSeal(WidgetTester tester) async {
+      await tester.ensureVisible(find.text('Seal my thought'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Seal my thought'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<List<Object?>> storedAnswers(TestApp app) async => [
+      for (final d
+          in (await app.db.collection('families/f1/talkRounds').get()).docs)
+        ...(d['responses'] as Map).values,
+    ];
+
+    for (final (name, text, units) in [
+      ('161 letters', 'a' * 161, 161),
+      // 100 characters on screen, but the rules count 200 UTF-16 units.
+      ('100 emoji', '🎉' * 100, 200),
+    ]) {
+      testWidgets('$name: too long to seal, and nothing is lost', (
+        tester,
+      ) async {
+        final app = await openTalkDeck(tester);
+        await tester.enterText(find.byType(TextField), text);
+        await tester.pump();
+        await tapSeal(tester);
+        expect(await storedAnswers(app), isEmpty);
+        await tester.showKeyboard(find.byType(TextField));
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        final vm = tester
+            .element(find.byType(TextField))
+            .read<TalkDeckViewModel>();
+        expect(await vm.seal(text), isFalse);
+        expect(await storedAnswers(app), isEmpty);
+        expect(find.text(text), findsOneWidget);
+        expect(find.text('$units/160'), findsOneWidget);
+        expect(find.text('Too long. Please shorten it'), findsOneWidget);
+      });
+    }
+
+    testWidgets('exactly 160 UTF-16 units can be sealed', (tester) async {
+      final app = await openTalkDeck(tester);
+      final text = '🎉' * 80;
+      await tester.enterText(find.byType(TextField), '  $text  ');
+      await tester.pump();
+      expect(find.text('160/160'), findsOneWidget);
+      expect(find.text('Too long. Please shorten it'), findsNothing);
+
+      await tapSeal(tester);
+      expect(await storedAnswers(app), [text]);
+    });
+
     testWidgets(
       'sealing hides until a second member answers, then reveals both',
       (tester) async {
@@ -225,6 +307,26 @@ void main() {
 
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        // The "too long" message shows in full and is readable too.
+        await tester.scrollUntilVisible(
+          find.byType(TextField),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.enterText(find.byType(TextField), '🎉' * 100);
+        await tester.pumpAndSettle();
+        final tooLong = find.text(
+          lang == 'zh' ? '太长了，请删短一点' : 'Too long. Please shorten it',
+        );
+        await tester.ensureVisible(tooLong);
+        await tester.pumpAndSettle();
+        expect(
+          tester.renderObject<RenderParagraph>(tooLong).didExceedMaxLines,
+          isFalse,
+        );
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
         semantics.dispose();
       });

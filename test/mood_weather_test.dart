@@ -13,6 +13,7 @@ import 'package:familyflow/ui/features/mood_weather/views/mood_weather_screen.da
 import 'package:familyflow/ui/features/mood_weather/view_models/mood_weather_view_model.dart';
 import 'package:familyflow/utils/result.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,6 +22,13 @@ import 'helpers.dart';
 
 void main() {
   group('MoodWeather domain', () {
+    test('a note holds up to 120 UTF-16 units after trimming', () {
+      expect(MoodCheckIn.isValidNote(''), isTrue);
+      expect(MoodCheckIn.isValidNote(' ${'a' * 120} '), isTrue);
+      expect(MoodCheckIn.isValidNote('a' * 121), isFalse);
+      expect(MoodCheckIn.isValidNote('🎉' * 61), isFalse);
+    });
+
     test('docId combines date and uid deterministically', () {
       expect(MoodCheckIn.docId('2026-12-27', 'kid'), '2026-12-27_kid');
     });
@@ -272,6 +280,14 @@ void main() {
       expect(vm.myToday?.mood, MoodWeather.sunny);
       expect(vm.myToday?.need, MoodNeed.listen);
       expect(vm.myToday?.note, 'Busy week');
+
+      // A note the rules would reject is refused, and the saved one stays.
+      expect(
+        await vm.saveToday(mood: MoodWeather.sunny, note: '🎉' * 61),
+        isFalse,
+      );
+      await pumpEventQueue();
+      expect(vm.myToday?.note, 'Busy week');
     });
   });
 
@@ -360,6 +376,47 @@ void main() {
       expect(find.text('1/2'), findsOneWidget);
     });
 
+    testWidgets('a note over 120 UTF-16 units is refused, not cut', (
+      tester,
+    ) async {
+      final app = await seedApp();
+      Future<Object?> momNote() async =>
+          (await app.db
+                  .collectionGroup('moodCheckIns')
+                  .where('uid', isEqualTo: 'mom')
+                  .get())
+              .docs
+              .single['note'];
+      await tester.pumpWidget(app.widget());
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Sunny'));
+      await tester.tap(find.text('Sunny'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Add note & 7-day history'));
+      await tester.tap(find.text('Add note & 7-day history'));
+      await tester.pumpAndSettle();
+
+      Future<void> update(String note) async {
+        await tester.enterText(find.byType(TextField), note);
+        await tester.pump();
+        await tester.ensureVisible(find.text('Update weather'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Update weather'));
+        await tester.pumpAndSettle();
+      }
+
+      // 61 characters on screen, 122 UTF-16 units in the rules.
+      await update('🎉' * 61);
+      expect(await momNote(), '');
+      expect(find.text('122/120'), findsOneWidget);
+      expect(find.text('Too long. Please shorten it'), findsOneWidget);
+
+      await update('🎉' * 60);
+      expect(await momNote(), '🎉' * 60);
+      expect(find.text('120/120'), findsOneWidget);
+      expect(find.text('Too long. Please shorten it'), findsNothing);
+    });
+
     for (final lang in ['en', 'zh']) {
       testWidgets(
         '$lang: Home MoodWeatherCard & MoodWeatherScreen pass 200% a11y',
@@ -387,6 +444,22 @@ void main() {
           expect(find.byType(MoodWeatherScreen), findsOneWidget);
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+          // The "too long" message shows in full and is readable too.
+          await tester.ensureVisible(find.byType(TextField));
+          await tester.enterText(find.byType(TextField), '🎉' * 61);
+          await tester.pumpAndSettle();
+          final tooLong = find.text(
+            lang == 'zh' ? '太长了，请删短一点' : 'Too long. Please shorten it',
+          );
+          await tester.ensureVisible(tooLong);
+          await tester.pumpAndSettle();
+          expect(
+            tester.renderObject<RenderParagraph>(tooLong).didExceedMaxLines,
+            isFalse,
+          );
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           await expectLater(tester, meetsGuideline(textContrastGuideline));
           semantics.dispose();
         },

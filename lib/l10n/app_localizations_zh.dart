@@ -125,6 +125,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordTooShort => '至少 8 个字符';
 
   @override
+  String get textTooLong => '太长了，请删短一点';
+
+  @override
   String nameTooLong(int max) {
     return '最多 $max 个字符';
   }
