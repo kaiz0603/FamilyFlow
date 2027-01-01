@@ -268,13 +268,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get removeMemberBody => '对方将无法再查看这个家庭的结果和挑战。';
+  String get removeMemberBody => '对方将无法再查看这个家庭的结果和挑战。对方发出和收到的夸夸也会被删除。';
 
   @override
   String get leaveFamily => '退出家庭';
 
   @override
-  String get leaveFamilyBody => '你将不再看到这个家庭的结果和挑战，你在这里的结果也会被删除。';
+  String get leaveFamilyBody => '你将不再看到这个家庭的结果和挑战。你在这里的结果，以及你发出和收到的夸夸，都会被删除。';
 
   @override
   String get leaveFamilyLastParentBody => '如果你是最后一位家长，这个家庭会对所有人删除。';
@@ -855,6 +855,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get talkNoFamily => '加入或创建家庭后，就能和家人一起玩破冰卡。';
+
+  @override
+  String get kudosTitle => '夸夸罐';
+
+  @override
+  String get kudosEmpty => '还没有夸夸，写下第一句感谢吧';
+
+  @override
+  String get kudosGive => '夸一夸';
+
+  @override
+  String get kudosRecipient => '想夸谁？';
+
+  @override
+  String get kudosHint => '对方哪里做得好？';
+
+  @override
+  String get kudosNotice => '家里每个人都能看到';
+
+  @override
+  String get kudosTooLong => '太长了，请删短一点';
+
+  @override
+  String kudosFromTo(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String kudosFromToLabel(String from, String to) {
+    return '$from 夸 $to';
+  }
+
+  @override
+  String get kudosDeleteTitle => '删除这句夸夸？';
+
+  @override
+  String get kudosStarterHelp => '谢谢你帮忙……';
+
+  @override
+  String get kudosStarterListen => '谢谢你听我说……';
+
+  @override
+  String get kudosStarterRemember => '谢谢你记得……';
+
+  @override
+  String get kudosStarterEffort => '你很努力地……';
+
+  @override
+  String get kudosStarterLaugh => '你逗我笑了，因为……';
+
+  @override
+  String get kudosStarterPatient => '谢谢你耐心地……';
 
   @override
   String get moodWeatherTitle => '今日情绪天气';

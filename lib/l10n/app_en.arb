@@ -126,9 +126,9 @@
       }
     }
   },
-  "removeMemberBody": "They lose access to this family's results and challenges.",
+  "removeMemberBody": "They lose access to this family's results and challenges. Kudos they sent or received are deleted.",
   "leaveFamily": "Leave family",
-  "leaveFamilyBody": "You'll stop seeing this family's results and challenges. Your own results here are removed.",
+  "leaveFamilyBody": "You'll stop seeing this family's results and challenges. Your own results here are removed, and so are the Kudos you sent or received.",
   "leaveFamilyLastParentBody": "If you are the last parent, the family is removed for everyone.",
   "deleteAccountGoogleNote": "Next, confirm with your Google account.",
   "deleteAccountFamilyNote": "You will also leave your family. If you are its last parent, the family is removed for everyone.",
@@ -526,6 +526,42 @@
   "talkRevealedTitle": "Revealed together",
   "talkDrawAnother": "Draw another card",
   "talkNoFamily": "Join or create a family to share Talk Cards together.",
+  "kudosTitle": "Kudos Jar",
+  "kudosEmpty": "No Kudos yet. Write the first thank-you",
+  "kudosGive": "Give Kudos",
+  "kudosRecipient": "Who is it for?",
+  "kudosHint": "What did they do well?",
+  "kudosNotice": "Everyone in your family can see this",
+  "kudosTooLong": "Too long. Please shorten it",
+  "kudosFromTo": "{from} → {to}",
+  "@kudosFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kudosFromToLabel": "From {from} to {to}",
+  "@kudosFromToLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kudosDeleteTitle": "Delete this Kudos?",
+  "kudosStarterHelp": "Thank you for helping with …",
+  "kudosStarterListen": "Thank you for listening when …",
+  "kudosStarterRemember": "Thank you for remembering …",
+  "kudosStarterEffort": "You worked hard on …",
+  "kudosStarterLaugh": "You made me laugh when …",
+  "kudosStarterPatient": "Thank you for being patient with …",
   "moodWeatherTitle": "Today's mood weather",
   "moodWeatherHomePrompt": "How does your sky feel today? Tap to share.",
   "moodWeatherCheckedCount": "{checked} of {total} checked in today",

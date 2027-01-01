@@ -10,13 +10,17 @@ import 'package:familyflow/data/repositories/profile_repository.dart';
 import 'package:familyflow/domain/models/family.dart';
 import 'package:familyflow/domain/models/kudos.dart';
 import 'package:familyflow/domain/models/user_profile.dart';
+import 'package:familyflow/l10n/app_localizations.dart';
 import 'package:familyflow/ui/features/kudos/view_models/kudos_view_model.dart';
+import 'package:familyflow/ui/features/kudos/views/kudos_screen.dart';
 import 'package:familyflow/utils/result.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'compare_test.dart' show seedFamily;
+import 'helpers.dart';
 
 /// A Member list that arrives only when the test says so.
 class _SlowFamilies extends FamilyRepository {
@@ -219,6 +223,262 @@ void main() {
       expect(vm.others, isEmpty);
       expect(vm.error, isNull);
       expect(vm.loaded, isFalse);
+    });
+  });
+
+  group('Kudos UI', () {
+    setUp(() => seedFamily(db));
+
+    final send = find.widgetWithText(FilledButton, 'Send');
+    bool enabled(WidgetTester t, Finder button) =>
+        t.widget<FilledButton>(button).onPressed != null;
+
+    Future<void> openHome(WidgetTester t, TestApp app, String lang) async {
+      await t.pumpWidget(app.widget(locale: Locale(lang)));
+      await t.pumpAndSettle();
+    }
+
+    Future<void> showCard(WidgetTester t, AppLocalizations l) async {
+      final title = find.text(l.kudosTitle);
+      await t.scrollUntilVisible(
+        title,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.ensureVisible(title);
+      await t.pumpAndSettle();
+    }
+
+    Future<AppLocalizations> openJar(
+      WidgetTester t, {
+      String uid = 'kai',
+      String lang = 'en',
+      KudosRepository? kudos,
+    }) async {
+      final l = lookupAppLocalizations(Locale(lang));
+      await openHome(t, TestApp(signedInUid: uid, db: db)..kudos = kudos, lang);
+      await showCard(t, l);
+      await t.tap(find.text(l.kudosTitle));
+      await t.pumpAndSettle();
+      expect(find.byType(KudosScreen), findsOneWidget);
+      return l;
+    }
+
+    Future<void> openSheet(WidgetTester t, AppLocalizations l) async {
+      await t.tap(find.text(l.kudosGive));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('the card is hidden in a Family of one', (t) async {
+      await db.doc('families/f1/members/kai').delete();
+      await db.doc('families/f1/members/mia').delete();
+      await openHome(t, TestApp(signedInUid: 'mom', db: db), 'en');
+      await t.scrollUntilVisible(
+        find.text('Recent activity'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Kudos Jar', skipOffstage: false), findsNothing);
+    });
+
+    for (final lang in ['en', 'zh']) {
+      testWidgets('$lang: the card invites, then shows the newest', (t) async {
+        final l = lookupAppLocalizations(Locale(lang));
+        await openHome(t, TestApp(signedInUid: 'mom', db: db), lang);
+        await showCard(t, l);
+        expect(find.text(l.kudosEmpty), findsOneWidget);
+
+        await addKudos(db, 'old', from: 'mom', to: 'kai', text: 'Older one');
+        await addKudos(
+          db,
+          'new',
+          from: 'kai',
+          to: 'mom',
+          text: 'Newer one',
+          at: DateTime(2026, 12, 20),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Kai → Mom'), findsOneWidget);
+        expect(find.text('Newer one'), findsOneWidget);
+        expect(find.text('Older one'), findsNothing);
+        expect(find.text(l.kudosEmpty), findsNothing);
+      });
+
+      testWidgets('$lang: the jar and the sheet are accessible at 200% text', (
+        t,
+      ) async {
+        final semantics = t.ensureSemantics();
+        phoneAt200(t);
+        Future<void> meetsGuidelines() async {
+          await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(t, meetsGuideline(textContrastGuideline));
+        }
+
+        await addKudos(db, 'k1', from: 'mom', to: 'kai', text: 'Thanks ' * 17);
+        final l = await openJar(t, lang: lang);
+        expect(
+          find.bySemanticsLabel(RegExp('^${l.kudosFromToLabel('Mom', 'Kai')}')),
+          findsOne,
+        );
+        await meetsGuidelines();
+        await openSheet(t, l);
+        expect(find.text(l.kudosRecipient), findsOneWidget);
+        await meetsGuidelines();
+        semantics.dispose();
+      });
+    }
+
+    testWidgets('lists the newest first, also from a former Member', (t) async {
+      await addKudos(db, 'old', from: 'gone', to: 'kai', text: 'Older one');
+      await addKudos(
+        db,
+        'new',
+        from: 'mom',
+        to: 'mia',
+        text: 'Newer one',
+        at: DateTime(2026, 12, 20),
+      );
+      await openJar(t);
+      expect(find.text('Former member → Kai'), findsOneWidget);
+      expect(find.text('Mom → Mia'), findsOneWidget);
+      expect(find.text('Dec 1, 2026'), findsOneWidget);
+      expect(find.text('Dec 20, 2026'), findsOneWidget);
+      expect(
+        t.getTopLeft(find.text('Newer one')).dy,
+        lessThan(t.getTopLeft(find.text('Older one')).dy),
+      );
+    });
+
+    testWidgets('a Child thanks a Parent, helped by a starter', (t) async {
+      final l = await openJar(t);
+      expect(find.text(l.kudosEmpty), findsOneWidget);
+      await openSheet(t, l);
+      expect(find.text(l.kudosNotice), findsOneWidget);
+      expect(enabled(t, send), isFalse);
+
+      await t.tap(find.widgetWithText(ChoiceChip, 'Mom'));
+      await t.tap(find.text('Thank you for helping with …'));
+      await t.pumpAndSettle();
+      final field = find.byType(TextField);
+      expect(
+        t.widget<TextField>(field).controller!.text,
+        'Thank you for helping with ',
+      );
+      expect(enabled(t, send), isFalse, reason: 'the starter is unfinished');
+
+      await t.enterText(field, 'Thank you for helping with maths');
+      await t.pumpAndSettle();
+      expect(enabled(t, send), isTrue);
+      await t.ensureVisible(send);
+      await t.tap(send);
+      await t.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text('Kai → Mom'), findsOneWidget);
+      expect(find.text('Thank you for helping with maths'), findsOneWidget);
+      final doc = (await db.collection('families/f1/kudos').get()).docs.single;
+      expect((doc['fromUid'], doc['toUid']), ('kai', 'mom'));
+    });
+
+    testWidgets('two quick taps send one Kudos', (t) async {
+      final l = await openJar(t);
+      await openSheet(t, l);
+      await t.tap(find.widgetWithText(ChoiceChip, 'Mom'));
+      await t.enterText(find.byType(TextField), 'Thanks');
+      await t.pumpAndSettle();
+      await t.ensureVisible(send);
+      // On a slow frame both taps are handled in one go, before the sheet
+      // closes; tester.tap leaves a gap between them.
+      t.widget<FilledButton>(send).onPressed!
+        ..call()
+        ..call();
+      await t.pumpAndSettle();
+      expect(await stored(), 1);
+      expect(find.byType(KudosScreen), findsOneWidget);
+    });
+
+    testWidgets('starters never replace own words', (t) async {
+      final l = await openJar(t);
+      await openSheet(t, l);
+      Iterable<ActionChip> starters() =>
+          t.widgetList<ActionChip>(find.byType(ActionChip));
+      expect(starters(), hasLength(6));
+      expect(starters().every((c) => c.onPressed != null), isTrue);
+
+      // An untouched starter can be swapped for another one.
+      await t.tap(find.text(l.kudosStarterHelp));
+      await t.pumpAndSettle();
+      expect(starters().every((c) => c.onPressed != null), isTrue);
+
+      await t.enterText(find.byType(TextField), 'My words');
+      await t.pumpAndSettle();
+      expect(starters().every((c) => c.onPressed == null), isTrue);
+
+      await t.enterText(find.byType(TextField), '');
+      await t.pumpAndSettle();
+      expect(starters().every((c) => c.onPressed != null), isTrue);
+    });
+
+    testWidgets('a text the rules would refuse cannot be sent', (t) async {
+      final l = await openJar(t);
+      await openSheet(t, l);
+      await t.tap(find.widgetWithText(ChoiceChip, 'Mom'));
+      await t.enterText(find.byType(TextField), '🎉' * 60);
+      await t.pumpAndSettle();
+      expect(find.text('120/120'), findsOneWidget);
+      expect(enabled(t, send), isTrue);
+
+      await t.enterText(find.byType(TextField), '🎉' * 61);
+      await t.pumpAndSettle();
+      expect(find.text('122/120'), findsOneWidget);
+      expect(find.text(l.kudosTooLong), findsOneWidget);
+      expect(enabled(t, send), isFalse);
+    });
+
+    testWidgets('the only other Member is already chosen', (t) async {
+      await db.doc('families/f1/members/mia').delete();
+      final l = await openJar(t);
+      await openSheet(t, l);
+      expect(t.widget<ChoiceChip>(find.byType(ChoiceChip)).selected, isTrue);
+      await t.enterText(find.byType(TextField), 'Thanks');
+      await t.pumpAndSettle();
+      expect(enabled(t, send), isTrue);
+    });
+
+    testWidgets('a Parent deletes any Kudos after confirming', (t) async {
+      await addKudos(db, 'k1', from: 'kai', to: 'mia', text: 'Hi Mia');
+      final l = await openJar(t, uid: 'mom');
+      Finder inDialog(String label) => find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text(label),
+      );
+      await t.tap(find.byTooltip(l.delete));
+      await t.pumpAndSettle();
+      expect(inDialog(l.kudosDeleteTitle), findsOneWidget);
+      await t.tap(inDialog(l.cancel));
+      await t.pumpAndSettle();
+      expect(find.text('Hi Mia'), findsOneWidget);
+
+      await t.tap(find.byTooltip(l.delete));
+      await t.pumpAndSettle();
+      await t.tap(inDialog(l.delete));
+      await t.pumpAndSettle();
+      expect(find.text('Hi Mia'), findsNothing);
+      expect(find.text(l.kudosEmpty), findsOneWidget);
+    });
+
+    testWidgets("nobody else's Kudos can be deleted by a Child", (t) async {
+      await addKudos(db, 'k1', from: 'mom', to: 'kai', text: 'Hi Kai');
+      final l = await openJar(t, uid: 'mia');
+      expect(find.text('Hi Kai'), findsOneWidget);
+      expect(find.byTooltip(l.delete), findsNothing);
+    });
+
+    testWidgets('a read error is shown, not an endless spinner', (t) async {
+      final l = await openJar(t, kudos: _DeniedKudos(db));
+      expect(find.text(l.errPermissionDenied), findsOneWidget);
+      expect(find.text(l.kudosEmpty), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
     });
   });
 }
