@@ -46,8 +46,11 @@ class MoodCheckIn {
     required this.updatedAt,
   });
 
+  /// In UTF-16 units, as the Firestore rules count (an emoji is 2 or more).
   static const maxNoteLength = 120;
   static const historyDays = 7;
+
+  static bool isValidNote(String note) => note.trim().length <= maxNoteLength;
 
   /// Deterministic document ID enforcing one check-in per member per day.
   static String docId(String date, String uid) => '${date}_$uid';

@@ -38,6 +38,7 @@
   "fieldRequired": "必填",
   "invalidEmailField": "请输入有效的邮箱",
   "passwordTooShort": "至少 8 个字符",
+  "textTooLong": "太长了，请删短一点",
   "nameTooLong": "最多 {max} 个字符",
   "settingsProfile": "个人资料",
   "settingsLanguage": "语言",

@@ -326,6 +326,12 @@ abstract class AppLocalizations {
   /// **'Use at least 8 characters'**
   String get passwordTooShort;
 
+  /// No description provided for @textTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long. Please shorten it'**
+  String get textTooLong;
+
   /// No description provided for @nameTooLong.
   ///
   /// In en, this message translates to:

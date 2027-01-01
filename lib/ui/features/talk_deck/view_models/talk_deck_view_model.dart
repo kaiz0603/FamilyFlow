@@ -210,7 +210,10 @@ class TalkDeckViewModel extends ChangeNotifier {
     final fid = _fid;
     final uid = me?.uid;
     final card = activeCard;
-    if (trimmed.isEmpty || fid == null || uid == null || card == null) {
+    if (!TalkRound.isValidAnswer(text) ||
+        fid == null ||
+        uid == null ||
+        card == null) {
       return false;
     }
 
