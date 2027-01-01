@@ -199,14 +199,17 @@ class _Question extends StatelessWidget {
           ),
           ErrorLine(vm.error),
           const SizedBox(height: 8),
-          Row(
+          // Wraps instead of overflowing at large text sizes.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 8,
             children: [
               TextButton.icon(
                 onPressed: vm.index == 0 ? null : vm.back,
                 icon: const Icon(Icons.arrow_back_rounded, size: 19),
                 label: Text(l.previousQuestion),
               ),
-              const Spacer(),
               if (vm.isLast)
                 FilledButton(
                   onPressed: vm.allAnswered

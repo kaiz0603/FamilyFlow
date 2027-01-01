@@ -36,6 +36,7 @@ class AssessmentViewModel extends ChangeNotifier {
   final String subjectName;
 
   StreamSubscription<List<Assessment>>? _sub;
+  bool _disposed = false;
 
   /// The Family's Assessments, newest first. Empty until the list arrives.
   List<Assessment> _family = const [];
@@ -91,7 +92,7 @@ class AssessmentViewModel extends ChangeNotifier {
     _index = _items.indexWhere((i) => !_answers.containsKey(i.id));
     if (_index < 0) _index = _items.length - 1;
     _step = AssessmentStep.intro;
-    notifyListeners();
+    _notify();
   }
 
   void start() {
@@ -145,7 +146,7 @@ class AssessmentViewModel extends ChangeNotifier {
     if (result case Err(:final error)) {
       _error = error;
       _step = AssessmentStep.answering;
-      notifyListeners();
+      _notify();
       return;
     }
     await _assessments.clearDraft(profile.uid, subjectParentId);
@@ -156,11 +157,17 @@ class AssessmentViewModel extends ChangeNotifier {
         .toList();
     _scores = scores;
     _step = AssessmentStep.result;
-    notifyListeners();
+    _notify();
+  }
+
+  /// [_load] and [submit] can finish after the screen is gone.
+  void _notify() {
+    if (!_disposed) notifyListeners();
   }
 
   @override
   void dispose() {
+    _disposed = true;
     _sub?.cancel();
     super.dispose();
   }

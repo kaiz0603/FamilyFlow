@@ -103,6 +103,7 @@ void main() {
     String subject,
     String name, {
     AssessmentRepository? assessments,
+    bool settle = true,
   }) async {
     final session = Session(
       auth: AuthRepository(
@@ -118,7 +119,7 @@ void main() {
       subjectParentId: subject,
       subjectName: name,
     );
-    await pumpEventQueue();
+    if (settle) await pumpEventQueue();
     return vm;
   }
 
@@ -196,6 +197,28 @@ void main() {
     expect(silent.list.hasListener, isTrue);
     vm.dispose();
     expect(silent.list.hasListener, isFalse);
+  });
+
+  test('leaving while submitting still saves, without notifying', () async {
+    final vm = await runFor('kid', 'mom', 'Mom');
+    answerAll(vm, 3);
+    final submitting = vm.submit();
+    vm.dispose();
+    await submitting;
+    await pumpEventQueue(); // submit does not wait for the write
+    expect(
+      (await db.collection('families/f1/assessments').get()).docs,
+      hasLength(1),
+    );
+    expect(await repo.loadDraft('kid', 'mom'), isEmpty);
+  });
+
+  test('leaving while loading does not notify', () async {
+    final vm = await runFor('kid', 'mom', 'Mom', settle: false);
+    expect(vm.step, AssessmentStep.loading);
+    vm.dispose();
+    await pumpEventQueue();
+    expect(vm.step, AssessmentStep.intro); // it did finish, after dispose
   });
 
   test('clearDrafts removes the drafts of one user only', () async {
