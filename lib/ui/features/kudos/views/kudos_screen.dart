@@ -23,7 +23,12 @@ class KudosScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(title: Text(l.kudosTitle)),
-        body: !vm.loaded
+        body: !vm.hasFamily
+            ? Padding(
+                padding: const EdgeInsets.all(20),
+                child: Text(l.kudosNoFamily),
+              )
+            : !vm.loaded
             ? const Center(child: CircularProgressIndicator())
             : ListView(
                 padding: EdgeInsets.fromLTRB(

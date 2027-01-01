@@ -36,6 +36,9 @@ class KudosViewModel extends ChangeNotifier {
 
   UserProfile? get _me => _session.profile;
 
+  /// False once this user is removed while the Kudos Jar is open.
+  bool get hasFamily => _fid != null;
+
   /// Waits for the Members too, so no name shows as a former Member by mistake.
   bool get loaded => _members != null && (_kudos != null || _error != null);
   AppError? get error => _error;

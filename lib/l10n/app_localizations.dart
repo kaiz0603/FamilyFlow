@@ -1658,6 +1658,18 @@ abstract class AppLocalizations {
   /// **'Everyone in your family can see this'**
   String get kudosNotice;
 
+  /// No description provided for @kudosFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the sentence, then send it'**
+  String get kudosFinish;
+
+  /// No description provided for @kudosNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family to give Kudos.'**
+  String get kudosNoFamily;
+
   /// No description provided for @kudosTooLong.
   ///
   /// In en, this message translates to:

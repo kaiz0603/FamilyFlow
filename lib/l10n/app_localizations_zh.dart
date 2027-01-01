@@ -875,6 +875,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kudosNotice => '家里每个人都能看到';
 
   @override
+  String get kudosFinish => '把这句话写完再发送';
+
+  @override
+  String get kudosNoFamily => '加入或创建家庭后，就能互相夸一夸。';
+
+  @override
   String get kudosTooLong => '太长了，请删短一点';
 
   @override

@@ -532,6 +532,8 @@
   "kudosRecipient": "Who is it for?",
   "kudosHint": "What did they do well?",
   "kudosNotice": "Everyone in your family can see this",
+  "kudosFinish": "Finish the sentence, then send it",
+  "kudosNoFamily": "Join or create a family to give Kudos.",
   "kudosTooLong": "Too long. Please shorten it",
   "kudosFromTo": "{from} → {to}",
   "@kudosFromTo": {

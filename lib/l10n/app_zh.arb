@@ -259,6 +259,8 @@
   "kudosRecipient": "想夸谁？",
   "kudosHint": "对方哪里做得好？",
   "kudosNotice": "家里每个人都能看到",
+  "kudosFinish": "把这句话写完再发送",
+  "kudosNoFamily": "加入或创建家庭后，就能互相夸一夸。",
   "kudosTooLong": "太长了，请删短一点",
   "kudosFromTo": "{from} → {to}",
   "kudosFromToLabel": "{from} 夸 {to}",

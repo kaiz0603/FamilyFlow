@@ -936,6 +936,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kudosNotice => 'Everyone in your family can see this';
 
   @override
+  String get kudosFinish => 'Finish the sentence, then send it';
+
+  @override
+  String get kudosNoFamily => 'Join or create a family to give Kudos.';
+
+  @override
   String get kudosTooLong => 'Too long. Please shorten it';
 
   @override

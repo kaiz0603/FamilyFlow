@@ -366,6 +366,7 @@ void main() {
         'Thank you for helping with ',
       );
       expect(enabled(t, send), isFalse, reason: 'the starter is unfinished');
+      expect(find.text(l.kudosFinish), findsOneWidget);
 
       await t.enterText(field, 'Thank you for helping with maths');
       await t.pumpAndSettle();
@@ -443,6 +444,47 @@ void main() {
       await t.enterText(find.byType(TextField), 'Thanks');
       await t.pumpAndSettle();
       expect(enabled(t, send), isTrue);
+    });
+
+    testWidgets('Kudos never move to another Member when theirs leaves', (
+      t,
+    ) async {
+      final l = await openJar(t);
+      await openSheet(t, l);
+      await t.tap(find.widgetWithText(ChoiceChip, 'Mia'));
+      await t.enterText(find.byType(TextField), 'Thanks, Mia');
+      await t.pumpAndSettle();
+      expect(enabled(t, send), isTrue);
+
+      await db.doc('families/f1/members/mia').delete();
+      await t.pumpAndSettle();
+      expect(t.widget<ChoiceChip>(find.byType(ChoiceChip)).selected, isFalse);
+      expect(enabled(t, send), isFalse);
+    });
+
+    testWidgets('losing the Family is explained, not an endless spinner', (
+      t,
+    ) async {
+      final l = await openJar(t);
+      await openSheet(t, l);
+      await db.doc('users/kai').update({'familyId': null});
+      // Not pumpAndSettle: a spinner never settles.
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(send, findsNothing);
+      expect(find.text(l.kudosNoFamily), findsNWidgets(2));
+    });
+
+    testWidgets('Send stays above the system navigation bar', (t) async {
+      t.view.padding = FakeViewPadding(bottom: 48 * t.view.devicePixelRatio);
+      addTearDown(t.view.reset);
+      final l = await openJar(t);
+      await openSheet(t, l);
+      await t.ensureVisible(send);
+      await t.pumpAndSettle();
+      final screen = t.view.physicalSize.height / t.view.devicePixelRatio;
+      expect(t.getBottomLeft(send).dy, lessThanOrEqualTo(screen - 48));
     });
 
     testWidgets('a Parent deletes any Kudos after confirming', (t) async {

@@ -57,9 +57,16 @@ class _GiveKudosSheetState extends State<_GiveKudosSheet> {
     final vm = context.watch<KudosViewModel>();
     final text = Theme.of(context).textTheme;
     final others = vm.others;
-    final toUid = others.length == 1
+    // Never moves on to somebody else when the chosen Member leaves.
+    final toUid = _toUid == null && others.length == 1
         ? others.single.uid
         : others.where((m) => m.uid == _toUid).firstOrNull?.uid;
+    if (!vm.hasFamily) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 48),
+        child: Text(l.kudosNoFamily),
+      );
+    }
     final starters = [
       l.kudosStarterHelp,
       l.kudosStarterListen,
@@ -75,7 +82,9 @@ class _GiveKudosSheetState extends State<_GiveKudosSheet> {
         20,
         0,
         20,
-        20 + MediaQuery.viewInsetsOf(context).bottom,
+        20 +
+            MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
       ),
       child: ValueListenableBuilder(
         valueListenable: _text,
@@ -128,6 +137,7 @@ class _GiveKudosSheetState extends State<_GiveKudosSheet> {
                   labelText: l.kudosHint,
                   // Not maxLength: that counts an emoji as 1, the rules as 2+.
                   counterText: '${written.length}/${Kudos.maxTextLength}',
+                  helperText: onlyStarter ? l.kudosFinish : null,
                   errorText: tooLong ? l.kudosTooLong : null,
                 ),
               ),

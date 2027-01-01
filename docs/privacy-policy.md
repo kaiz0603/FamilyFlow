@@ -48,7 +48,7 @@ In Google Firebase (Authentication, Cloud Firestore and Crashlytics), operated b
 - Crash and error reports: 90 days.
 
 ## Your choices
-You can delete your account and all your data inside the app at any time: Settings → Delete account. You can leave a family at any time: Settings → Leave family. You can clear today's mood weather check-in at any time from the Mood Weather screen. You can delete Kudos you sent or received at any time from the Kudos Jar.
+You can delete your account and all your data inside the app at any time: Settings → Delete account. You can leave a family at any time: Settings → Leave family. You can clear today's mood weather check-in at any time from the Mood Weather screen. You can delete Kudos you sent or received from the Kudos Jar, which lists the 50 newest. Older ones are deleted when you leave the family.
 
 ## Children
 FamilyFlow is not for children under 13. Sign-up asks for the birth year and stops if the user is under 13. Because only the year is asked, someone a few months short of 13 could get through. If you believe a child under 13 has an account, contact us and we will delete it.
