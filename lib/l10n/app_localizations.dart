@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// No description provided for @removeMemberBody.
   ///
   /// In en, this message translates to:
-  /// **'They lose access to this family\'s results and challenges.'**
+  /// **'They lose access to this family\'s results and challenges. Kudos they sent or received are deleted.'**
   String get removeMemberBody;
 
   /// No description provided for @leaveFamily.
@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// No description provided for @leaveFamilyBody.
   ///
   /// In en, this message translates to:
-  /// **'You\'ll stop seeing this family\'s results and challenges. Your own results here are removed.'**
+  /// **'You\'ll stop seeing this family\'s results and challenges. Your own results here are removed, and so are the Kudos you sent or received.'**
   String get leaveFamilyBody;
 
   /// No description provided for @leaveFamilyLastParentBody.
@@ -1621,6 +1621,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join or create a family to share Talk Cards together.'**
   String get talkNoFamily;
+
+  /// No description provided for @kudosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kudos Jar'**
+  String get kudosTitle;
+
+  /// No description provided for @kudosEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No Kudos yet. Write the first thank-you'**
+  String get kudosEmpty;
+
+  /// No description provided for @kudosGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Kudos'**
+  String get kudosGive;
+
+  /// No description provided for @kudosRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it for?'**
+  String get kudosRecipient;
+
+  /// No description provided for @kudosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did they do well?'**
+  String get kudosHint;
+
+  /// No description provided for @kudosNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in your family can see this'**
+  String get kudosNotice;
+
+  /// No description provided for @kudosFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the sentence, then send it'**
+  String get kudosFinish;
+
+  /// No description provided for @kudosNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a family to give Kudos.'**
+  String get kudosNoFamily;
+
+  /// No description provided for @kudosTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long. Please shorten it'**
+  String get kudosTooLong;
+
+  /// No description provided for @kudosFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String kudosFromTo(String from, String to);
+
+  /// No description provided for @kudosFromToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String kudosFromToLabel(String from, String to);
+
+  /// No description provided for @kudosDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this Kudos?'**
+  String get kudosDeleteTitle;
+
+  /// No description provided for @kudosStarterHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for helping with …'**
+  String get kudosStarterHelp;
+
+  /// No description provided for @kudosStarterListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for listening when …'**
+  String get kudosStarterListen;
+
+  /// No description provided for @kudosStarterRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for remembering …'**
+  String get kudosStarterRemember;
+
+  /// No description provided for @kudosStarterEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'You worked hard on …'**
+  String get kudosStarterEffort;
+
+  /// No description provided for @kudosStarterLaugh.
+  ///
+  /// In en, this message translates to:
+  /// **'You made me laugh when …'**
+  String get kudosStarterLaugh;
+
+  /// No description provided for @kudosStarterPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for being patient with …'**
+  String get kudosStarterPatient;
 
   /// No description provided for @moodWeatherTitle.
   ///

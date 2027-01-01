@@ -241,8 +241,9 @@ class FamilyRepository {
 
   // ---- leaving ----
 
-  /// Removing, like leaving, takes the Member's Assessments, mood check-ins
-  /// and Talk Deck answers with them (docs/PRIVACY.md).
+  /// Removing, like leaving, takes the Member's Assessments, mood check-ins,
+  /// Talk Deck answers and the Kudos they sent or received with them
+  /// (docs/PRIVACY.md).
   Future<Result<void>> removeMember(String fid, String byUid, String uid) =>
       guard(() async {
         final batch = await _withoutMember(fid, uid);
@@ -257,9 +258,10 @@ class FamilyRepository {
     await batch.commit();
   });
 
-  /// A batch that deletes what [uid] shared and their members doc, and drops
-  /// [uid] from `memberIds`. Anything over [_batchLimit] is committed first,
-  /// while [uid] is still a Member, so an interrupted run can be repeated.
+  /// A batch that deletes what [uid] shared, the Kudos addressed to them and
+  /// their members doc, and drops [uid] from `memberIds`. Anything over
+  /// [_batchLimit] is committed first, while [uid] is still a Member, so an
+  /// interrupted run can be repeated.
   ///
   /// Talk Deck rounds stay, even empty or started by [uid]: deleting one could
   /// take along an answer somebody else seals at the same moment.
@@ -272,10 +274,19 @@ class FamilyRepository {
         .collection('moodCheckIns')
         .where('uid', isEqualTo: uid)
         .get();
+    final kudos = _family(fid).collection('kudos');
+    // No overlap: nobody can send Kudos to themselves.
+    final sent = await kudos.where('fromUid', isEqualTo: uid).get();
+    final received = await kudos.where('toUid', isEqualTo: uid).get();
     // Map keys cannot be queried without an index per uid, so read every round.
     final rounds = await _family(fid).collection('talkRounds').get();
     final writes = <void Function(WriteBatch)>[
-      for (final d in [...theirs.docs, ...moods.docs])
+      for (final d in [
+        ...theirs.docs,
+        ...moods.docs,
+        ...sent.docs,
+        ...received.docs,
+      ])
         (b) => b.delete(d.reference),
       for (final d in rounds.docs)
         if ((d['responses'] as Map).containsKey(uid))
@@ -311,6 +322,7 @@ class FamilyRepository {
         'challenges',
         'moodCheckIns',
         'talkRounds',
+        'kudos',
       ])
         for (final d in (await _family(fid).collection(sub).get()).docs)
           d.reference,

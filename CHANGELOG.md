@@ -5,6 +5,7 @@ Versions follow `MAJOR.MINOR.PATCH`; the build number in `pubspec.yaml` goes up 
 ## 1.3.0 — not released yet
 
 - Pulse Check: 30 days after an Assessment, Home invites you to repeat it. After any retake, the result shows what changed since last time.
+- Kudos Jar: thank one family member in a short note that the whole family can see. The sender, the recipient or a parent can delete it.
 
 ## 1.2.0 — 2026-12-27
 

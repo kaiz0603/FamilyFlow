@@ -284,14 +284,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeMemberBody =>
-      'They lose access to this family\'s results and challenges.';
+      'They lose access to this family\'s results and challenges. Kudos they sent or received are deleted.';
 
   @override
   String get leaveFamily => 'Leave family';
 
   @override
   String get leaveFamilyBody =>
-      'You\'ll stop seeing this family\'s results and challenges. Your own results here are removed.';
+      'You\'ll stop seeing this family\'s results and challenges. Your own results here are removed, and so are the Kudos you sent or received.';
 
   @override
   String get leaveFamilyLastParentBody =>
@@ -916,6 +916,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get talkNoFamily =>
       'Join or create a family to share Talk Cards together.';
+
+  @override
+  String get kudosTitle => 'Kudos Jar';
+
+  @override
+  String get kudosEmpty => 'No Kudos yet. Write the first thank-you';
+
+  @override
+  String get kudosGive => 'Give Kudos';
+
+  @override
+  String get kudosRecipient => 'Who is it for?';
+
+  @override
+  String get kudosHint => 'What did they do well?';
+
+  @override
+  String get kudosNotice => 'Everyone in your family can see this';
+
+  @override
+  String get kudosFinish => 'Finish the sentence, then send it';
+
+  @override
+  String get kudosNoFamily => 'Join or create a family to give Kudos.';
+
+  @override
+  String get kudosTooLong => 'Too long. Please shorten it';
+
+  @override
+  String kudosFromTo(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String kudosFromToLabel(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get kudosDeleteTitle => 'Delete this Kudos?';
+
+  @override
+  String get kudosStarterHelp => 'Thank you for helping with …';
+
+  @override
+  String get kudosStarterListen => 'Thank you for listening when …';
+
+  @override
+  String get kudosStarterRemember => 'Thank you for remembering …';
+
+  @override
+  String get kudosStarterEffort => 'You worked hard on …';
+
+  @override
+  String get kudosStarterLaugh => 'You made me laugh when …';
+
+  @override
+  String get kudosStarterPatient => 'Thank you for being patient with …';
 
   @override
   String get moodWeatherTitle => 'Today\'s mood weather';

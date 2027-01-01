@@ -16,6 +16,7 @@ import '../../../core/theme.dart';
 import '../../../core/ui_components.dart';
 import '../../../core/validators.dart';
 import '../../challenge/views/challenge_card.dart';
+import '../../kudos/views/kudos_card.dart';
 import '../../wrapped/view_models/weekly_wrapped_view_model.dart';
 import '../../wrapped/views/weekly_wrapped_card.dart';
 import '../../mood_weather/views/mood_weather_card.dart';
@@ -340,6 +341,10 @@ class _FamilyView extends StatelessWidget {
               );
             },
           ),
+        ),
+        const FadeSlideIn(
+          delay: Duration(milliseconds: 105),
+          child: KudosCard(),
         ),
         const SizedBox(height: 12),
         const FadeSlideIn(

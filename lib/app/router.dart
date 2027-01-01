@@ -18,6 +18,8 @@ import '../ui/features/compare/view_models/compare_view_model.dart';
 import '../ui/features/compare/views/compare_screen.dart';
 import '../ui/features/home/view_models/home_view_model.dart';
 import '../ui/features/home/views/home_screen.dart';
+import '../ui/features/kudos/view_models/kudos_view_model.dart';
+import '../ui/features/kudos/views/kudos_screen.dart';
 import '../ui/features/mood_weather/view_models/mood_weather_view_model.dart';
 import '../ui/features/mood_weather/views/mood_weather_screen.dart';
 import '../ui/features/onboarding/view_models/auth_view_model.dart';
@@ -51,6 +53,7 @@ abstract final class Routes {
   static String sandboxTab([String? tab]) =>
       tab == null ? sandbox : '$sandbox?tab=$tab';
   static const moodWeather = '/mood-weather';
+  static const kudos = '/kudos';
   static String assistant([int? focus]) =>
       focus == null ? '/assistant' : '/assistant?focus=$focus';
 
@@ -213,6 +216,17 @@ GoRouter createRouter(Session session) => GoRouter(
       ),
     ),
     GoRoute(
+      path: Routes.kudos,
+      builder: (context, _) => ChangeNotifierProvider(
+        create: (c) => KudosViewModel(
+          session: c.read(),
+          families: c.read(),
+          kudos: c.read(),
+        ),
+        child: const KudosScreen(),
+      ),
+    ),
+    GoRoute(
       path: '/talk-deck',
       builder: (context, state) => ChangeNotifierProvider(
         create: (c) => TalkDeckViewModel(
@@ -285,6 +299,14 @@ GoRouter createRouter(Session session) => GoRouter(
                       assessments: c.read(),
                       moods: c.read(),
                       talks: c.read(),
+                    ),
+                  ),
+                  ChangeNotifierProvider(
+                    create: (c) => KudosViewModel(
+                      session: c.read(),
+                      families: c.read(),
+                      kudos: c.read(),
+                      limit: 1,
                     ),
                   ),
                 ],

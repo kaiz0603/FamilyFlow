@@ -225,6 +225,49 @@ void main() {
     });
   });
 
+  group('Kudos of a Member who goes', () {
+    late String fid;
+
+    Future<List<String>> left() async => [
+      for (final d in (await db.collection('families/$fid/kudos').get()).docs)
+        d.id,
+    ];
+
+    setUp(() async {
+      fid = await createFamily();
+      for (final (uid, role) in [('kid', 'child'), ('dad', 'parent')]) {
+        await db.doc('families/$fid/members/$uid').set({
+          'role': role,
+          'displayName': uid,
+        });
+      }
+      for (final (id, from, to) in [
+        ('sent', 'kid', 'mom'),
+        ('received', 'mom', 'kid'),
+        ('other', 'mom', 'dad'),
+      ]) {
+        await db.doc('families/$fid/kudos/$id').set({
+          'fromUid': from,
+          'toUid': to,
+          'text': 'Thanks',
+          'createdAt': Timestamp.now(),
+        });
+      }
+    });
+
+    test('go when they leave', () async {
+      final me = profile('kid', Role.child, familyId: fid);
+      expect(await families.leaveFamily(fid, me), isA<Ok<void>>());
+      expect(await left(), ['other']);
+      expect(await read('families/$fid/members/kid'), isNull);
+    });
+
+    test('go when a Parent removes them', () async {
+      expect(await families.removeMember(fid, 'mom', 'kid'), isA<Ok<void>>());
+      expect(await left(), ['other']);
+    });
+  });
+
   test('a child or a non-last parent just leaves', () async {
     final fid = await createFamily();
     await db.doc('families/$fid/members/dad').set({
@@ -248,11 +291,24 @@ void main() {
       'displayName': 'kid',
     });
     await db.doc('families/$fid/challenges/c1').set({'status': 'active'});
+    await db.doc('families/$fid/kudos/k1').set({'fromUid': 'mom'});
+    // The fake drops subcollections with the family doc, the real database
+    // does not. Only a delete of the Kudos itself reaches this listener.
+    var kudosLeft = -1;
+    final sub = db
+        .collection('families/$fid/kudos')
+        .snapshots()
+        .listen((q) => kudosLeft = q.docs.length);
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+    expect(kudosLeft, 1);
 
     await families.leaveFamily(fid, profile('mom', Role.parent, familyId: fid));
     expect(await read('families/$fid'), isNull);
     expect(await count('families/$fid/members'), 0);
     expect(await count('families/$fid/challenges'), 0);
+    await pumpEventQueue();
+    expect(kudosLeft, 0);
     expect(await count('families/$fid/activity'), 0);
     expect(await count('invites'), 0);
     expect((await read('users/mom'))!['familyId'], isNull);
