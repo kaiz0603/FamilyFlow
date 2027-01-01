@@ -392,6 +392,29 @@ service cloud.firestore {
         allow delete: if isParentMember(fid)
           || (signedIn() && resource.data.uid == request.auth.uid);
       }
+
+      // A thank-you from one Member to another. Never edited.
+      // shortcut: nothing limits how many a Member sends. Upgrade with a per-day
+      // document id if someone floods the jar.
+      match /kudos/{kudosId} {
+        function validKudos(k) {
+          return exactKeys(k, ['fromUid', 'toUid', 'text', 'createdAt'])
+            && k.fromUid == request.auth.uid
+            && k.toUid is string && k.toUid != request.auth.uid
+            && validName(k.text, 120)
+            && k.createdAt == request.time
+            && exists(memberPath(fid, k.toUid));
+        }
+
+        allow read: if isMember(fid);
+        allow create: if isMember(fid) && validKudos(request.resource.data);
+        allow update: if isMember(fid)
+          && resource.data.fromUid == request.auth.uid
+          && isReplay();
+        // The two uids first: deleting your own needs no extra read.
+        allow delete: if (signedIn() && request.auth.uid in [resource.data.fromUid, resource.data.toUid])
+          || isParentMember(fid);
+      }
     }
   }
 }
